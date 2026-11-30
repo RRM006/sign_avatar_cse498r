@@ -1,5 +1,15 @@
 # Project Progress
 
+## All visible pending files committed and pushed - 2026-11-30
+
+- Committed 169 remaining non-ignored files as `9918b78ff2cbf03a6b1fa271c236655cfa3fdc6f` and
+  verified `origin/main` points to the same SHA. This includes the report bundle/archive, font
+  files, workspace AGENTS.md, transport-recovery kit and report captures after owner confirmation.
+- Ignored dataset/work/model artifacts remain local and uncommitted under repository protections.
+  CSE499 project directory was not present in the workspace.
+- Credential checks passed; no runtime tests were run. Kaggle repair/V2 remain **NOT_RUN**.
+- NEXT: follow the owner's next direction.
+
 ## Scoped project changes committed and pushed - 2026-11-30
 
 - Committed 139 project files as `fcd649f46f45d27652228634f35aae1c3aa854e3` and pushed `main`

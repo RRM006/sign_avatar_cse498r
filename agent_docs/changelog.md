@@ -1,5 +1,18 @@
 # changelog.md — Session-by-Session History
 
+## Session 44 - 2026-11-30 - All visible pending files published
+- Did: Committed the remaining 169 visible files as `9918b78` and pushed to `origin/main`.
+  Verified the remote ref equals local HEAD. Owner confirmed public release of report contributors'
+  names/IDs and the bundled Times fonts/report materials.
+- Decided: The latest "commit everything" direction supersedes the earlier report exclusion. No new
+  research or model decision was made. Ignored work/data/model assets remain excluded by repo policy.
+- Broke / problem: No commit/push error. Credential checks passed; the decoded 142-entry source
+  snapshot had no secret-file names or credential-pattern matches. No runtime tests were run.
+- Deferred: Kaggle repair/V2 execution remains NOT_RUN. The CSE499 folder was absent from the
+  current workspace, so it was not part of this commit.
+- Next: Follow the owner's next instruction; if Kaggle is selected, inspect actual inputs/outputs
+  before preflight.
+
 ## Session 43 - 2026-11-30 - Scoped full-study commit pushed
 - Did: Committed 139 staged project files as `fcd649f` and pushed to `origin/main`.
   Verified the remote branch points to the same commit. Staged whitespace and credential-pattern

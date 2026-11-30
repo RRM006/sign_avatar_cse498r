@@ -1,5 +1,22 @@
 # current_task.md — What We Are Doing RIGHT NOW
 
+## Authoritative all-visible-files follow-up - 2026-11-30 (Asia/Dhaka)
+
+Owner broadened the earlier scoped request to all visible pending local files. The remaining 169
+non-ignored files were committed as `9918b78ff2cbf03a6b1fa271c236655cfa3fdc6f` and pushed to
+`origin/main`; remote ref verification matched local HEAD. Owner confirmed public release of report
+contributor names/IDs and the report/font materials.
+
+The decoded 142-entry transport source snapshot had no secret-file names or credential-pattern
+matches. No runtime tests were run. Ignored work, dataset, feature, checkpoint, video and model
+artifacts remain uncommitted under repository protections. CSE499 was absent from the workspace.
+
+### Single next-session step
+
+Follow the owner's next instruction. Kaggle transport repair/V2 are still NOT_RUN; if selected,
+inspect actual inputs/outputs before preflight. No upload, installation, notebook execution, training,
+or final-test attempt is implied.
+
 ## Authoritative Git publication follow-up - 2026-11-30 (Asia/Dhaka)
 
 Owner requested commit and push of the pending local project changes. Scoped project changes were
