@@ -1,4 +1,157 @@
-# codebase_map.md — Where Everything Lives
+# codebase_map.md - Where Everything Lives
+
+## 2026-11-30 - Paused Kaggle repair/V2 restart map
+
+Both kits are prepared but NOT_RUN on Kaggle, confirmed by the owner at session close.
+Existing locations inspected in this session; no kit/source/package file added, moved or changed.
+
+- `KAGGLE_TRANSPORT_REPAIR_20261129/`: extracted repair kit at the project root, with README,
+  source recovery text, repair manifest and notebooks. ZIP also under `work/export/full_v1/`.
+- `work/export/full_v1/KAGGLE_READY_V2_20261129.zip`: existing V2 delivery archive.
+- `work/export/full_v1/KAGGLE_READY_V2_20261129/`: extracted V2, retaining exact-byte source
+  recovery and adding runtime dependency setup across ten wrappers. Contains `README.md`,
+  `PROJECT_EXPLANATION.md`, `runtime_setup.py`, `runtime_tests.json`, `VERIFICATION.json`,
+  `RUN_LOCAL_DEMO.ps1`, source recovery text and delivery manifest.
+- V2 `notebooks/00_preflight.ipynb`: suggested restart if the owner resumes Kaggle; later
+  notebooks 01-09 cover training, validation, freeze, final, render export and return transport.
+- `agent_docs/current_task.md`: authoritative 2026-11-30 pause and next-session instruction;
+  previous launch/monitor instructions are retained as historical snapshots.
+
+## 2026-11-29 - Kaggle transport recovery wrappers
+
+- versions/full_v1/notebooks_transport_recovery/: ten additional importable notebook wrappers;
+  original immutable notebook/package files retained.
+- work/export/full_v1/KAGGLE_TRANSPORT_REPAIR_20261129/: SOURCE_SNAPSHOT_BASE64.txt (encoded
+  original pinned code only), repaired notebooks, README and hash manifest; ZIP beside the folder.
+- work/full_v1/transport_recovery/: stdlib recovery function, builder, fourteen fixture results and
+  saved delivery identity. Test fixtures under work/junk/transport_repair_tests_20261129.
+
+## 2026-11-29 - Work cleanup and retained runtime inputs
+
+- work/README.md: current purpose of kept work folders and exact ready Kaggle upload ZIP.
+- work/junk/20261129T210831882/: generated/superseded copies moved reversibly, no deletions.
+- work/cleanup_records/20261129T210831882/: MOVE_RESULTS.csv, per-file MOVE_MANIFEST.csv,
+  skipped paths, protected hashes, RESULT.json and optional RESTORE.ps1.
+- tools/quarantine_work_junk.ps1: explicit -Apply cleanup with path/reparse checks, no deletes;
+  default dry run. Current package, paired sources, reports and registry stay at original paths.
+- Report QA PNGs and copied test fixture trees moved; source/templates/check JSONs remain.
+
+## 2026-11-29 morning - Overnight recovery helpers
+
+- tools/audit_full_v1_features.ps1: read-only installed-Node ZIP/NPY schema/finite/provenance audit.
+- tools/test_full_feature_audit.ps1: valid/corrupt derived-fixture tests; original features protected.
+- tools/run_full_v1.ps1: ResumeAndPackage, timing preservation, live phase status, scoped KeepAwake.
+- tools/start_full_v1_background.ps1: independent hidden owner PowerShell launch + PID/log receipt.
+- tools/status_full_v1.ps1: read-only file counts and latest phase/final-report status.
+- agent_docs/OVERNIGHT_RECOVERY_2026-11-29.md: actual audit/reboot evidence and one-command handoff.
+- work/full_v1/recovery/: ignored audit reports/fixtures/background logs; no dataset source copies.
+
+## 2026-11-29 - Full-scope completion and manifest recovery
+
+- src/bdsl/io.py: bounded retry for Windows replacement denials; permanent errors remain failures.
+- src/bdsl/full/data.py: batched manifest cache persistence/resume; six new recovery tests across
+  tests/test_io.py and tests/test_full_study.py (NOT_RUN after patch).
+- tools/run_full_v1.ps1: PrepareAndPackage runs current verification and all local data/package steps.
+- versions/full_v1/P16_COMPLETE_KAGGLE_GUIDE.md: full upload/training/resume/results/avatar guide.
+- agent_docs/P00_P16_REMAINING_WORK_STATUS.md: actual evidence and pending work for every part.
+
+## 2026-11-28 - New full-study implementation (runtime unverified)
+
+- src/bdsl/full/: original-Names adapter, connected splits, fresh-process full extraction, strict
+  derived targets, train-only preprocessing/dataset, three motion families, shared resumable trainer,
+  metrics/comparison/once-only protocol, local LaBSE references, VRM preparation/localhost recorder,
+  optional Gradio UI, feature-only packaging and result verification. CLI: python -m bdsl.full.
+- configs/full_v1/study.yaml: explicit approved starting settings, labelled estimates.
+- versions/full_v1/notebooks/: ten generated operational notebooks, no stored outputs; final notebook disabled.
+- versions/full_v1/README_KAGGLE.md: owner PC -> private Kaggle -> resume -> verified results -> PC avatar.
+- web/avatar_viewer/comparison.html and comparison_viewer.js: shared Panel retargeter, labelled
+  real/model panels, native durations, one-pass local WebM save. Legacy viewer still enters its old main.
+- tools/run_full_v1.ps1: Verify / Prepare / Package, no implicit install/cloud/Git/final scoring.
+- tools/build_full_notebooks.ps1 and verify_full_notebooks.py: reproducible notebook generation/checks.
+- tools/export_full_code_bundle.ps1: hash-verified code/notebook handoff (not the feature dataset).
+- tests/test_full_study.py: synthetic engineering checks; current Python execution NOT_RUN.
+- agent_docs/FULL_V1_IMPLEMENTATION_STATUS.md: exact part acceptance and technical runtime gap.
+
+## 2026-11-28 - Active workflow and tracking additions
+
+- tools/p01_native.ps1: captures native stderr text with actual exit-code status for verification.
+- tools/test_p01_native.ps1: five actual PS/native regressions, including real whitespace failure.
+- work/full_v1/foundation/completion_20261128/: cumulative P01 PASS record and current source ZIP/
+  receipt (100 payloads); original failed owner report remains unchanged in its dated run folder.
+- agent_docs/inspection_logs/2026-11-28_p01_git_warning_fix.md: commands/component evidence for
+  owner 266-pass suite, wrapper correction, native checks and cumulative P01 acceptance.
+
+- agent_docs/inspection_logs/2026-11-28_p01_b1_logging_fix.md: actual owner 265-pass/one-fail log,
+  empty-B1 summary/logger correction, attempted focused verification and protected-hash checks.
+- work/full_v1/foundation/p01_b1_logging_fix_2026-11-28.json: ignored patch fingerprint/owner-run
+  receipt; post-fix runtime verification pending. Previous source/review archives stay frozen.
+
+- .gitattributes: LF text/binary policy; no historical renormalisation performed.
+- src/bdsl/full/: P01 foundation CLI, source snapshot/content-byte hashes, environment report,
+  final-state/output manifest ordering and compatible per-seed registry. Owner Python checks PASS.
+- src/bdsl/retrieval.py: shared no-related-candidate filter; train/eval report unavailable coverage.
+- tests/test_full_foundations.py: P01 regressions included in the owner's 266-pass suite.
+- tools/verify_p01.ps1: owner-PC offline/no-install verification and private real logs/report.
+- tools/snapshot_p01_review.ps1: PowerShell/.NET fallback source review ZIP/hash receipt; executed.
+- agent_docs/P01_IMPLEMENTATION_REPORT.md: actual changes, failures, boundaries and owner command.
+- agent_docs/inspection_logs/2026-11-28_p01_commands.md: exact commands and observed outcomes.
+- work/full_v1/foundation/: ignored verification failure, static checks, source ZIP and receipt.
+- work/export/BDSL_P01_DELIVERY_2026-11-28_v2.zip: corrected consolidated source/plan/paired-data/review
+  bundle; actual payload hashes verified. It is not an implemented Kaggle training package.
+
+- agent_docs/KAGGLE_OWNER_WALKTHROUGH.md: beginner operation/delivery explanation before plan
+  approval. Lists proposed notebook roles, durable output transfer/resume and local demo workflow;
+  does not provide or claim existing full-dataset training notebooks.
+- agent_docs/inspection_logs/2026-11-28_kaggle_walkthrough_commands.md: inspection commands,
+  actual missing-tool/path findings and walkthrough documentation checks.
+
+- research/design_proposals/06_full_dataset_kaggle_execution_plan.md: complete consolidated review
+  draft with eighteen part contracts and exact command-status/test/recovery/Kaggle/evaluation gates.
+  Its proposed CLI interfaces/notebooks are not implemented by this document.
+- work/export/BDSL_PLANNING_REVIEW_2026-11-28.zip and matching receipt/staging directory:
+  local ignored review bundle of proposal 06 and existing paired data/review/split artifacts;
+  hash verified, not a completed full-data Kaggle training package.
+
+- agent_docs/inspection_logs/2026-11-28_phase2_followups_commands.md: continued Phase 2
+  decision/tracking reads: ADR-0041 full sequences, ADR-0042 reviewer availability and ADR-0043
+  owner-only package choice/optional-input-ablation discussion.
+
+- agent_docs/inspection_logs/2026-11-28_avatar_length_commands.md: ADR-0040 rendering-choice
+  tracking and saved-duration/config audit for the still-pending sequence-length discussion.
+
+- agent_docs/inspection_logs/2026-11-28_model_selection_rendering_commands.md: ADR-0039 family
+  selection tracking, actual viewer/export source inspection and rendering-scope discussion.
+
+- agent_docs/inspection_logs/2026-11-28_quota_model_recommendation_commands.md: current quota
+  record, actual source/saved-run inspection and primary-source model discussion; no new experiment.
+
+- agent_docs/inspection_logs/2026-11-28_deadline_window_commands.md: documentation-only readback
+  for ADR-0037 one-week window; current Kaggle compute is the next Phase 2 topic.
+
+- agent_docs/inspection_logs/2026-11-28_model_count_scope_commands.md: decision/tracking-only
+  readback for ADR-0036; no data or model experiment.
+
+- agent_docs/PHASE2_DISCUSSION_PLAN.md: confirmed synthetic-pairing route, measured counts,
+  draft split, reporting limits and remaining Phase 2 topics; not proposal 06.
+- work/paired_dataset/ (ignored): FinalSheet2_paired.xlsx/CSV, paired_split.csv, review CSVs,
+  metadata/verification, build_paired.mjs, conservative_catalog.mjs, individual_rewrites.json
+  and verify_saved_files.ps1. Local derived data; never public Git content. No trainer integration yet.
+- agent_docs/inspection_logs/2026-11-28_paired_dataset_commands.md: exact executed commands/results.
+
+- agent_docs/inspection_logs/2026-11-28_phase2_topic1_commands.md: Phase 2 first-topic orientation
+  commands and documentation verification; active question is in current_task/open_questions.
+
+- agent_docs/PHASE1_FIX_FIRST_2026-11-28.md: Phase 1 evidence/impact/proposed-fix/effort assessment;
+  not proposal 06 and not approved implementation.
+- agent_docs/inspection_logs/2026-11-28_phase1_commands.md: exact Phase 1 inspection/verification scripts.
+
+- PROGRESS.md: dated done/in-progress/next/blocked status and Phase 0 inspection findings.
+- agent_docs/full_dataset_workflow_requirements.md: accepted owner requirements, phase order,
+  language/source/blocker amendments and future package requirements; not a plan.
+- agent_docs/inspection_logs/2026-11-28_phase0_commands.md: exact read-only inspection scripts/results.
+- work/registry.csv: new header-only global experiment registry, ignored by existing work/ rule.
+  This tracking folder does not restore legacy execution/output roots. Version-local registries remain.
+- ADR-0032 to ADR-0044 are current. Proposal 06 is a review draft; no new model implementation.
 
 **Last updated:** 2026-10-23 (Session 9: run-1 results in `kaggle/outputs/` + `kaggle/processed/qc/`, notebook-07 safety stop, new `.gitignore` rules, committed as `b705768`; Session 8: `kaggle/` folder + kaggle400 code; Step B: copies, lock, commit `933e903`, upload zip)
 
@@ -177,3 +330,40 @@ Old work/ and root notebooks/ have been removed after all unique data/notebooks 
 kaggle/data/{train,val,test}/videos and kaggle/work/upload/bdsl-k400-933e9032.zip remain protected external raw-data locations. Ignored old helper Python caches may remain in kaggle/src/. Shared reviewer register/convention stay in annotations/; pilot CSV is in versions/pilot50/annotations/.
 
 Actual validation output folders and browser URLs are in versions/RUN_AND_SHOW.md. Default demo roots are versions/pilot50/demo and versions/k400/demo; explicit --out-root wins. k600 has not been created.
+
+## 2026-11-28 - Report deliverables
+
+- CSE499_LaTeX_project/: owner-supplied separate medical capstone report; reused only its
+  provided identity/advisor details, NSU logo and bundled Bengali font/licence for the new report.
+- CSE498R_LaTeX_project/: new self-contained directed-research manuscript; main.tex/preamble.tex,
+  frontmatter/, five chapters and appendices, references.tex/references.bib, vector/PNG figures,
+  aggregate data tables, source manifest and independently typeset CSE498R_Final_Report.pdf.
+- CSE498R_LaTeX_project.zip: complete report project for Overleaf upload, generated after checks.
+- work/report_build/: ignored manuscript, report/figure builders, source/PDF QA and page renders.
+  TeX compilation is unverified; BUILD_STATUS.txt and README_OVERLEAF.md state the actual build route.
+
+## 2026-11-28 - Revised report map (supersedes earlier report layout)
+
+- CSE498R_LaTeX_project/: five template chapters, original-style front matter, 21 figures,
+  18 tables, 17 references, 65-page independently typeset PDF and native editable DOCX.
+  No appendix or separate abbreviations source remains in the active report.
+- figures/actual_outputs/: eight untouched saved k400 plots, five decoded saved-video plates and
+  two paired-data preparation previews. data/actual_image_provenance.json maps source hashes.
+- fonts/: actual Times New Roman files for the owner's private report and existing Bengali font.
+- data/template_format_specification.json: extracted section/default/style measurements.
+  data/report_validation.json and FILE_MANIFEST.json: checks and final payload hashes.
+- work/report_revision/: ignored manuscript/builders/template inspection, output inventory,
+  65-page QA renders and final verification. v1_checkpoint/ retains the preceding report archive.
+
+## 2026-11-28 - Actual VRM report output map
+
+- versions/report_captures/2026-11-28/: 15 actual PNG canvas captures plus per-image JSON metadata,
+  covering saved k400 test indices 1255,1863,2513,3061,3232 at three times each.
+- CSE498R_LaTeX_project/figures/avatar_outputs/: original PNG copies, five paired avatar/skeleton
+  plates and a temporal plate. data/avatar_capture_provenance.json retains source hashes.
+- CSE498R_LaTeX_project/frontmatter/: editable positioned TeX based on original template paragraph
+  order and spacing; data/front_layout_validation.json records the placements.
+- CSE498R_LaTeX_project/ and ZIP: requested PDF plus Overleaf source/assets only; unrendered native
+  DOCX is retained internally in work/report_final3/native_reference.docx, not delivered.
+- work/report_final3/: ignored builders, original/template comparison, report-only capture server,
+  final 68-page renders/QA and prior report checkpoint. Project viewer/source remains unchanged.

@@ -200,6 +200,8 @@ STRATA = ("length_bucket", "question", "negation", "oov", "minimal_pair_sibling_
 
 # ---------------------------------------------------------------- Model B family
 def _flat_body(xs: list[np.ndarray], n: int = 32) -> np.ndarray:
+    if not xs:
+        return np.empty((0, n * 27), dtype=float)
     return np.stack([resample(x[:, PARTS["body"]], n).ravel() for x in xs])
 
 
@@ -262,6 +264,10 @@ def _baselines(cfg, std: Standardizer, items: list[dict], train: list[dict]) -> 
         out["B0"]["raw"][it["index"]] = b0_raw
         out["B0"]["items"][it["index"]] = item_metrics(b0_raw, _gt(it, std), it["mask"], fps, dtw=True)
         pool = b1_pool(it, train)
+        if not pool:
+            out["B1"]["items"][it["index"]] = {k: float("nan") for k in B_METRICS}
+            out["B1"]["source"][it["index"]] = None
+            continue
         src = pool[b1_retrieve(it["gloss"], [t["gloss"] for t in pool], [t["index"] for t in pool])]
         x = _gt(src, std)   # the real recording; its missing parts → training mean (as in training)
         out["B1"]["raw"][it["index"]] = x
@@ -328,13 +334,20 @@ def evaluate_motion(cfg, frozen, split: str, device) -> dict:
     Dg = _pairwise(_flat_body([gt[i]["x"] for i in order]))
     for b in ("B0", "B1"):
         items = base[b]["items"]
-        Dp = _pairwise(_flat_body([base[b]["raw"][i] for i in order]))
+        available = [i for i in order if i in base[b]["raw"]]
+        Dp = _pairwise(_flat_body([base[b]["raw"][i] for i in available]))
+        Dg_available = _pairwise(_flat_body([gt[i]["x"] for i in available]))
         res["methods"][b] = {
             "description": "B0 mean motion of the training clips" if b == "B0" else
                            "B1 retrieval: real motion of the most similar training sentence (no exact copies, no shared-segment partners)",
-            "summary": {k: float(np.nanmean([items[i].get(k, np.nan) for i in order])) for k in B_METRICS},
+            "n_total": len(order), "n_available": len(available),
+            "coverage": len(available) / len(order) if order else 0.0,
+            "unavailable_indices": [i for i in order if i not in base[b]["raw"]],
+            "summary": {k: float(np.nanmean([items[i].get(k, np.nan) for i in order]))
+                        if np.isfinite([items[i].get(k, np.nan) for i in order]).any() else float("nan")
+                        for k in B_METRICS},
             "items_ci95": _summ_b(items, order, boot, 100 if b == "B0" else 200),
-            "diversity_ratio": bootstrap_stat(len(order), _diversity_stat(Dp, Dg), boot["resamples"], boot["ci"],
+            "diversity_ratio": bootstrap_stat(len(available), _diversity_stat(Dp, Dg_available), boot["resamples"], boot["ci"],
                                               boot["seed"] + (300 if b == "B0" else 400)),
         }
         per_item_tables[b] = items
@@ -355,6 +368,9 @@ def evaluate_motion(cfg, frozen, split: str, device) -> dict:
         for k in B_METRICS:
             per_item[f"{m}__{k}"] = [tab[i].get(k, np.nan) for i in per_item["index"]]
     per_item["B1_source_index"] = [base["B1"]["source"][i] for i in per_item["index"]]
+    per_item["B1_available"] = [i in base["B1"]["raw"] for i in per_item["index"]]
+    per_item["B1_unavailable_reason"] = ["" if i in base["B1"]["raw"] else "no_unrelated_training_candidate"
+                                         for i in per_item["index"]]
     per_item["gt_frames"] = [len(gt[i]["x"]) for i in per_item["index"]]
     raws["real_recording"] = {i: gt[i]["x"] for i in order}
     for r, out in runs.items():

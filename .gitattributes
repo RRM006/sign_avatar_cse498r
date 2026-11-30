@@ -1,0 +1,40 @@
+# New source checkouts use LF. Do not renormalize historical data or locks.
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.ipynb text eol=lf
+*.js text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.ps1 text eol=lf
+*.xlsx -text
+*.xls -text
+*.npz -text
+*.npy -text
+*.pt -text
+*.pth -text
+*.ckpt -text
+*.mp4 -text
+*.webm -text
+*.mov -text
+*.avi -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.pdf -text
+*.docx -text
+*.vrm -text
+*.glb -text
+*.task -text
+*.zip -text

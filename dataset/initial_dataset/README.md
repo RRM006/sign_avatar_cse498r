@@ -1,5 +1,16 @@
 # Initial Dataset Directory
 
+> Active owner amendment, 2026-11-28 (ADR-0032): FinalSheet2.xlsx Names joined by Index is the
+> real dataset gloss source for every subset of this corpus. This does not fabricate an expert
+> review or relabel historical G0/mock outputs. Source files stay unchanged. A separate Model A
+> natural-language/gloss pair is not present in the observed workbook schema.
+
+> ADR-0035 update: the owner confirms no separate ordinary-Bangla source and requested synthetic
+> pairs. The separate ignored work/paired_dataset/FinalSheet2_paired.xlsx contains Index, original
+> Gloss (Names), Bangla_Sentence and Sentence_Type. MEASURED: 5,010 rows, no blanks, 1,548 expanded
+> and 3,462 same_as_gloss. Source bytes are unchanged. These are unreviewed synthetic inputs;
+> report their two types separately. See agent_docs/PHASE2_DISCUSSION_PLAN.md for the draft split.
+
 ## Purpose
 
 This directory holds the project's local working/sample dataset for Vibe Coding. It contains a small video sample, the current sentence-text/index spreadsheet, related duplicate-group information, and the separate full video set. The full set is kept locally and ignored by Git; do not add it to Git.

@@ -1,10 +1,11 @@
 """Where the code of a run came from, the full software environment, and the run registry.
 
-Owner rules (2026-10-23): a result run must come from committed code. Locally the git working tree
+Historical kaggle400 rules (2026-10-23): a result run must come from committed code. Locally the git working tree
 must be clean; on Kaggle the code comes from a `git archive` of a clean commit, described by
 `CODE_VERSION.json` (commit + SHA-256 of every file) at the code root. A run that cannot prove clean
 code is refused, or — only with the explicit `--not-for-paper` option — named `NFP_…` and marked
-`for_paper: false` everywhere.
+`for_paper: false` everywhere. ADR-0033 supersedes this refusal for the new FinalSheet2 Names source:
+record actual dirty state and the executed-source snapshot rather than requiring a commit.
 """
 
 from __future__ import annotations
@@ -60,11 +61,18 @@ def code_provenance(root: str | os.PathLike) -> dict:
             "dirty_files": ["no .git folder and no CODE_VERSION.json"]}
 
 
-def result_run_policy(prov: dict, not_for_paper: bool) -> tuple[bool, str]:
+def result_run_policy(prov: dict, not_for_paper: bool, *, label_source: str = "legacy") -> tuple[bool, str]:
     """(for_paper, run-name prefix). `--not-for-paper` always gives an NFP_ run (engineering checks such as
-    the resume test use it too); without it, uncommitted code raises DirtyCodeError."""
+    the resume test use it too). The explicitly selected new Names adapter has no dirty/review gate.
+    This flag is not a scientific-quality judgement. Legacy adapter behaviour remains identifiable.
+    The full-study caller must separately record its source snapshot and synthetic-input provenance.
+    """
+    if label_source not in ("legacy", "finalsheet2_names"):
+        raise ValueError(f"Unsupported label source: {label_source}")
     if not_for_paper:
         return False, "NFP_"
+    if label_source == "finalsheet2_names":
+        return True, ""
     if not prov["dirty"]:
         return True, ""
     raise DirtyCodeError(
@@ -100,18 +108,35 @@ def write_env_json(run_dir: Path, record: dict) -> Path:
     return atomic_write_json(run_dir / "env.json", record)
 
 
-def append_registry(path: Path, row: dict) -> Path:
-    """Add one line per run (re-writes the file atomically; an existing run_id line is replaced)."""
-    rows = []
+def append_registry(path: Path, row: dict, *, key_fields: tuple[str, ...] | None = None) -> Path:
+    """Atomic single-writer upsert; retain unknown columns, unrelated seeds and legacy/report rows.
+
+    Historical callers still use run_id; a registry carrying a seed column uses a per-seed key.
+    Parallel jobs should keep individual registries and merge after completion, not share this file.
+    """
+    rows, columns = [], []
     if path.exists():
         with open(path, encoding="utf-8-sig", newline="") as f:
-            rows = [r for r in csv.DictReader(f) if r.get("run_id") != row.get("run_id")]
-    rows.append({k: row.get(k, "") for k in REGISTRY_COLUMNS})
+            reader = csv.DictReader(f)
+            columns = list(reader.fieldnames or [])
+            rows = list(reader)
+    if not row.get("run_id"):
+        raise ValueError("Registry row requires a run_id")
+    if key_fields is None:
+        key_fields = ("run_id", "model", "seed") if "seed" in columns or "seed" in row else ("run_id",)
+    def same_key(old):
+        return all(str(old.get(k, "")) == str(row.get(k, "")) for k in key_fields)
+    matches = [r for r in rows if same_key(r)]
+    if len(matches) > 1:
+        raise ValueError("Duplicate registry keys; reconcile before updating")
+    merged = {**(matches[0] if matches else {}), **row}
+    rows = [r for r in rows if not same_key(r)] + [merged]
+    columns = list(dict.fromkeys([*columns, *REGISTRY_COLUMNS, *row.keys()]))
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=REGISTRY_COLUMNS, lineterminator="\n")
+    w = csv.DictWriter(buf, fieldnames=columns, lineterminator="\n")
     w.writeheader()
     for r in rows:
-        w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in REGISTRY_COLUMNS})
+        w.writerow({k: ("" if r.get(k) is None else r.get(k)) for k in columns})
     return atomic_write_text(path, buf.getvalue())
 
 

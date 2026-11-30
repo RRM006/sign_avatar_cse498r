@@ -3,7 +3,67 @@
 > Claude Code (and any AI assistant) reads this file at the start of every session.
 > Keep it SHORT. The detailed, living docs are in `agent_docs/` (listed at the bottom).
 
-## What this project is
+## Active owner instructions - 2026-11-28 (ADR-0032 to ADR-0047)
+
+These instructions supersede conflicting older policy text below and historical handoffs.
+- Latest 2026-11-29 Kaggle source_snapshot.zip transport error: original local package hashes PASS.
+  Exact-byte code supplement + ten wrappers at versions/full_v1/notebooks_transport_recovery ready;
+  14 local tests PASS. Keep immutable data/package; user attaches original feature data plus private
+  SOURCE_SNAPSHOT_BASE64.txt input, runs repaired 00. Actual cloud retry remains pending.
+- Latest 2026-11-29 21:09 cleanup (ADR-0048): 1,554 generated/superseded work files moved to
+  work/junk/20261129T210831882, no deletions. Current data/packages/logs/registry retained.
+  Read work/README.md and cleanup_records before moving anything else; five locked test dirs kept.
+- Latest 2026-11-29 13:24: owner ResumeAndPackage final PASS, all 3,456 features and QC/freeze/
+  preprocessing/package verified. Do not rerun preparation. Ready local upload ZIP under work/export/
+  full_v1/BDSL_FULL_V1_KAGGLE_UPLOAD_20261129T083704617.zip. Next: user private Kaggle upload + 00.
+- Session 38 2026-11-29: older PID 11216 / operator 083704617 is extracting. Newer PID 5072 failed
+  with WinError 32; do not relaunch. Monitor/discovery and duplicate guards fixed; seven checks PASS.
+  Independent 1,326-feature integrity audit PASS. tools/watch_full_v1.ps1 selects the live job.
+- Morning 2026-11-29: owner 310 tests PASS; manifest/split complete; reboot interrupted extraction.
+  1,103 saved features independently audit PASS; 2,353 remain. Extractor version must stay unchanged.
+  Next normal-terminal tools/start_full_v1_background.ps1; monitor tools/status_full_v1.ps1.
+  Actual resume not started; full feature package/models/results still pending. No new go needed.
+- Latest 2026-11-29: all remaining P00-P16 work requested; no new go. Owner Prepare P02 PASS,
+  manifest WinError 5; retry/cache batching patch written, new tests NOT_RUN. Next owner-terminal
+  tools/run_full_v1.ps1 -Action PrepareAndPackage. See P00_P16_REMAINING_WORK_STATUS.md.
+- Runtime evidence 2026-11-29: owner-PC Verify PASS, 304 tests in 51.35s, ten notebook schema/code
+  compilation checks PASS (zero cells executed). Next is owner-PC -Action Prepare, then Package.
+  Agent Python remains denied; full features/Kaggle/training/final results are not yet measured.
+- Current scope (ADR-0047): finish remaining implementation through P16, including notebooks/guide.
+  Source/notebook handoff written; current Python runtime acceptance pending. Do not ask another go.
+  See agent_docs/FULL_V1_IMPLEMENTATION_STATUS.md and versions/full_v1/README_KAGGLE.md.
+- Current go (ADR-0046): implement P02-P13 as one batch; do not ask for go between those parts.
+  Kaggle notebooks/package are P15; upload/training/resume/return guidance is P16. Record actual
+  implementation versus runtime readiness; external-action permissions and test-once rule remain.
+- Latest go (ADR-0045): proposal 06 approved after the Kaggle explanation; implement P01 only.
+  P01 cumulative checks PASS: owner-PC Python/imports/snapshot and 266 pytest tests passed;
+  Git stderr-warning handling fixed and five native regressions passed. P02 requires its next go.
+  Preserve explicit later-step and external-action gates; never label unrun checks PASS.
+- Working format (ADR-0044): provide planning together; stop serial questions. Proposal 06 was
+  approved by ADR-0045; later per-step and explicit external-action permissions still apply.
+- Treat `dataset/initial_dataset/FinalSheet2.xlsx`, `Names` joined by `Index`, as the
+  owner-confirmed real dataset gloss source for every subset/version of this corpus.
+  This designation does not invent an independent expert review or change historical G0/mock artifacts.
+- Model A uses synthetic `Bangla_Sentence` -> original `Names` (ADR-0035). Never invent content or
+  leave inputs blank. Retain short/uncertain/near-copy phrases as `same_as_gloss`; grammar-corrected
+  rows are `expanded`. Report synthetic-input metrics and split counts separately by both types.
+  Derived workbook: `work/paired_dataset/FinalSheet2_paired.xlsx`; source workbook stays unchanged.
+- No inherited project blocking condition is a prerequisite to newly authorised work. Missing
+  reviews, a dirty tree, old minimum-review counts, the old assistant-Python restriction and the
+  old post-cleanup-test handoff must not halt inspection/planning or another approved step.
+  Record actual technical failures and provenance honestly; never pretend a failed check passed.
+- Follow the owner's CURRENT phase order and approval gates: Phase 0 inspection only; then
+  fix-first list, topic-by-topic discussion, an approved proposal 06, one approved implementation
+  step at a time, and the Kaggle package. See `agent_docs/full_dataset_workflow_requirements.md`.
+- The owner's explicit permissions for install/download/upload/commit/push are still required;
+  source data stays unchanged, test is used once, and public artifact exclusions still apply.
+- Speak in simple Banglish in chat; write files, code and plans in English.
+- Update `PROGRESS.md` and project memory after each step; record commands/results in
+  `agent_docs/test_log.md` and runs in the ignored `work/registry.csv`.
+- Phase 0 changes documentation/tracking only. Existing executable guards and historical results
+  are not silently edited or relabelled; report code/policy mismatches for the fix-first stage.
+
+## What this project is (historical overview; active amendments above take precedence)
 
 An initial research project, **"Bangla Text-to-Bangla Sign Language (BdSL) Translation Using a 3D
 Avatar"**, by a beginner ML/NLP team (CSE498R, inferred from folder and file names). The goal is to

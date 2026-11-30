@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BdSL model comparison</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.5/lib/three-vrm.module.min.js"}}</script>
+<style>body{margin:20px;font:14px system-ui,"Nirmala UI",sans-serif;background:#f4f4f2}canvas#out{width:100%;height:auto;background:white}#gl,video{display:none}button{padding:9px;margin:8px}#status{white-space:pre-wrap}</style></head>
+<body><h1>BdSL model comparison</h1><p>Research prototype trained with synthetic Bangla inputs. Nearest references are not ground truth. Meaning review: NOT_PERFORMED.</p>
+<canvas id="out"></canvas><canvas id="gl"></canvas><video id="reference" muted playsinline preload="auto"></video>
+<button id="restart">Restart</button><button id="record">Record and save one pass</button><pre id="status">Loading…</pre>
+<script type="module" src="./comparison_viewer.js"></script></body></html>

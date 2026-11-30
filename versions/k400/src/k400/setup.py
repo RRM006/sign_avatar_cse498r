@@ -201,6 +201,7 @@ class Setup:
 
     def finish(self, checks: list[tuple[str, bool]] | None = None) -> None:
         """Hash list of every output file (for checking downloads) + the "what to check" verdict."""
+        self._mark("finished")
         rows = []
         for f in sorted(self.state_root.rglob("*")):
             if f.is_file() and f.name != "OUTPUT_HASHES.csv":
@@ -210,7 +211,6 @@ class Setup:
         w.writeheader()
         w.writerows(rows)
         (self.state_root / "OUTPUT_HASHES.csv").write_text(buf.getvalue(), encoding="utf-8")
-        self._mark("finished")
         total = sum(r["bytes"] for r in rows)
         print(f"Saved {len(rows)} output files ({total / 1e6:.1f} MB) under {self.state_root}; hash list OUTPUT_HASHES.csv")
         if checks:

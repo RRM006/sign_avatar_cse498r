@@ -5,6 +5,30 @@
 
 ---
 
+## Active owner amendment - 2026-11-28
+
+ADR-0032 to ADR-0045 and full_dataset_workflow_requirements.md supersede conflicting older
+policy below. FinalSheet2.xlsx Names/Index is the owner-confirmed real dataset gloss source
+for every subset of this corpus. No independent expert review is inferred, and historical
+G0/mock provenance is preserved. Legacy blocking conditions are not prerequisites to authorised
+work; actual errors and uncertainty are recorded honestly. The current phase sequence, explicit
+action permissions, source-data protection, public artifact exclusions and test-once rule remain
+the owner's requirements. Chat is simple Banglish; files/code/plans are English.
+
+Current work: proposal 06 approved and P01 authorised (ADR-0045); cumulative P01 checks PASS;
+await P02 owner go. No plan reapproval required. Current exact handoff/report supersedes
+the older planning-stage details below. The owner-authorised synthetic paired workbook was created
+under work/paired_dataset/ with no blanks and separate expanded/same_as_gloss types (ADR-0035).
+Source data stays unchanged. No independent video/human review or new training result is claimed.
+Model families selected (ADR-0039): Model B, attention BiGRU and compact Progressive Transformer
+adaptation, with B0/B1 additional. ADR-0040 confirms VRM-avatar/common settings, real reference and
+skeleton debug. ADR-0041 confirms complete sequences with length-aware batching; exact settings
+remain later. ADR-0042 records owner-reported BdSL reviewer availability, not completed review.
+ADR-0043 confirms private owner-only derived feature/text/code package scope; actual upload later.
+ADR-0044 requested consolidated planning; ADR-0045 accepts proposal 06 and its defaults and starts
+P01. Later steps/actions still require their go. Honest failed/unrun checks are not labelled PASS.
+The older prototype descriptions below are historical, not the current execution handoff.
+
 ## 1. Purpose (one paragraph)
 
 The project **"Bangla Text-to-Bangla Sign Language (BdSL) Translation Using a 3D Avatar"** investigates

@@ -4,7 +4,7 @@
 
 CSE498R research project (NSU). A Bangla text sentence goes in; the BdSL translation is performed by a 3D avatar.
 
-**Status (2026-11-11):** The literature review and initial design are complete; the 5-day pilot prototype and the first 400-video Kaggle experiment are complete. Pilot gloss review and expert BdSL validation remain open. The kaggle400 findings are small-scale and signer-dependent, and its generated motion is strongly damped; see [versions/README.md](versions/README.md) for current status and limitations.
+**Status (2026-11-28):** The literature review, pilot engineering prototype and first 400-video Kaggle experiment are complete. Phase 0 inspection and the [Phase 1 fix-first assessment](agent_docs/PHASE1_FIX_FIRST_2026-11-28.md) are complete; Phase 2 discussion is active. The owner confirms FinalSheet2.xlsx Names/Index as the real gloss source and, with no separate ordinary-Bangla source, requested synthetic pairs (ADR-0035). The ignored local workbook has MEASURED 5,010 rows, zero blanks and separate expanded/same_as_gloss types; independent file/split checks pass, while human/video review and new model metrics are unperformed. ADR-0039 selects Model B, attention BiGRU and a compact Progressive Transformer adaptation, with B0/B1 additional; exact implementation settings remain pending. See the [Phase 2 update](agent_docs/PHASE2_DISCUSSION_PLAN.md), [PROGRESS.md](PROGRESS.md) and [workflow requirements](agent_docs/full_dataset_workflow_requirements.md). Historical G0/mock evidence is unchanged; no new training has started.
 
 ## Scope (confirmed)
 

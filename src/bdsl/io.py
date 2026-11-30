@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import time
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +24,16 @@ def atomic_write_bytes(path: str | os.PathLike, data: bytes) -> Path:
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(tmp, target)
+        # A Windows reader may briefly deny replacement. Retry only these Win32 failures,
+        # keeping the existing destination intact; persistent denial still raises normally.
+        for attempt in range(10):
+            try:
+                os.replace(tmp, target)
+                break
+            except OSError as exc:
+                if getattr(exc, "winerror", None) not in (5, 32, 33) or attempt == 9:
+                    raise
+                time.sleep(min(0.01 * 2 ** attempt, 0.25))
     finally:
         if tmp.exists():
             tmp.unlink()

@@ -1,4 +1,175 @@
-# open_questions.md — Undecided Questions + Candidate Options
+# open_questions.md - Undecided Questions + Candidate Options
+
+## Session-close status - 2026-11-30
+
+Owner confirms both repair kits (`KAGGLE_TRANSPORT_REPAIR_20261129` and
+`KAGGLE_READY_V2_20261129`) are NOT_RUN on Kaggle. This resolves whether a successful
+repair retry may be assumed: it may not. Remote source transport recovery, dependency/CUDA
+compatibility, measured GPU timings and actual model outcomes remain unverified.
+The next task is intentionally open: resume this Kaggle work or follow another owner instruction.
+No new design question requires an answer before this session can close. Preserve earlier evidence;
+if Kaggle resumes, obtain actual V2 notebook-00 logs and current input state first.
+
+## Kaggle source transport issue - 2026-11-29
+
+Confirmed owner bootstrap fails source_snapshot.zip integrity predicate, but local release remains
+byte-correct. Unknown remote condition: missing file, directory, wrong size or changed hash. Kaggle
+ZIP ingestion can extract archives, but the exact mounted contents have not been observed.
+Prepared exact-byte source recovery and patched wrappers with 14 local tests PASS. No data/model
+identity change or weakened checks. Next evidence: actual patched notebook 00 output with both
+private datasets attached. No cloud training or final evaluation is claimed complete.
+
+## Work cleanup result - 2026-11-29 21:09
+
+Reversible cleanup completed for 1,554 readable generated/superseded files; five old pytest_tmp
+directories were permission-denied and retained, exact paths in cleanup_records SKIPPED.csv.
+No permission changes or escalation attempted. These retained test temp folders do not alter
+the verified dataset/package. Current cloud upload/preflight status is still not inspected.
+Suggested dataset title BdSL Full V1 Derived Features; owner has not separately confirmed title.
+An extra historical paired-artifact check found verification_report.json has a stale digest in
+its old ARTIFACT_MANIFEST.csv (report last edited 2026-11-28 23:56, manifest 11:13). Thirteen other
+paired artifacts match. Canonical XLSX and the actual Kaggle package manifest pass; cleanup did
+not change this report. Recorded for future provenance maintenance, no manifest rewritten here.
+
+## Local preparation resolved - 2026-11-29 13:24
+
+ResumeAndPackage final PASS. All 3,456 targets, QC/freeze/train-only preprocessing and actual
+Kaggle feature package verified. Local upload ZIP is ready; no preparation restart needed.
+Remaining unknowns: actual Kaggle environment/GPU/quota/performance, model learning/metrics,
+rendered full-study comparisons and real human review. QC signer-disjointness remains UNKNOWN;
+segment recall is not exhaustive. No cloud training or final scoring has occurred.
+
+## Latest monitor incident resolved - 2026-11-29 Session 38
+
+The stopped message referred to newer PID 5072 only. Its actual report now exists: extract_full
+failed on WinError 32. Older PID 11216 remains active. Two operators shared generated intermediate
+paths; precise Windows file-handle owner was not captured. Do not infer a new reboot from this.
+Monitor/discovery and duplicate guards corrected, seven regressions PASS, independent 1,326-file
+audit PASS. Current next action is monitoring the existing 08:37 job, not launching another copy.
+Overall QC/freeze/package/model outcomes and remaining completion time are still unmeasured.
+
+## Owner run confirmed and handoff delivered - 2026-11-29
+
+Owner resume is now RUNNING, no longer pending launch. PID 5072 and increasing saved feature counts
+confirmed; 310 resumed tests PASS in 53.55 seconds. Full extraction finish time remains ESTIMATE,
+later QC/preprocessing/package duration UNKNOWN. Final package/model results still absent.
+Crash notification resolved as optional local monitor and best-effort beep; no phone/offline alert.
+After reboot the owner checks status and relaunches once if absent/uncompleted. Standalone runbook
+and durable Word/PDF/code-ZIP download identities delivered. No new model/design decision or ADR.
+Underlying overnight reboot cause, actual current Kaggle quota and actual linguistic review remain
+UNKNOWN. Native Word pagination unverified; independent PDF pages visually verified.
+
+## Morning overnight status - 2026-11-29
+
+Previous manifest replacement recovery is now verified by owner 310-test PASS and complete manifest.
+Current gap is extraction interrupted by an unclean Windows reboot near 02:59. Exact underlying
+cause UNKNOWN. Saved 1,103 features pass independent integrity audit; no need to discard/re-extract.
+2,353 remain. New background/resume helpers are ready but actual owner launch/recovery is pending.
+No new approval needed; keep original test/asset/privacy boundaries. Full package/model/cloud
+results and real human review remain unmeasured.
+
+## Latest actual runtime issue - 2026-11-29
+
+Prepare run 20261129T001658703 reaches P02 PASS but fails manifest cache replacement with WinError 5.
+1,342 valid cache entries remain. Windows retry/batched-cache patches written; actual recovery and
+new Python tests are pending owner execution. Do not assume the external denial cause from the code.
+Scope question resolved by owner clarification: all remaining P00-P16 work, not only a guide;
+existing ADR-0047 applies, no new go. Next normal-terminal command: -Action PrepareAndPackage.
+
+## Current runtime evidence - 2026-11-29
+
+Owner-PC Verify is resolved PASS: 304 pytest tests, CLI/Python and ten notebook schema/Python
+compilation checks passed. Current code matches the handoff archive; no new approval is needed.
+The assistant connection still cannot launch Python; run preparation in the working owner terminal.
+Full extraction/QC/device/throughput/package/model quality and actual human review remain unmeasured.
+Next evidence needed: tools/run_full_v1.ps1 -Action Prepare report and its actual derived artifacts.
+
+## Active implementation amendment - 2026-11-28
+
+- ADR-0047 answers remaining implementation scope through P16; do not ask for another go.
+- Current runtime gap: agent Python launch denied; owner-PC current Verify result is needed.
+  New pytest/notebook/feature/training checks are NOT_RUN, not inherited from the old P01 pass.
+- Full extraction throughput/QC/eligible split, Kaggle device/versions/VRAM/epoch time and model
+  quality remain UNKNOWN. Feature-upload package has not been built.
+- Pinned local LaBSE and optional Gradio availability UNKNOWN; no dependencies/assets downloaded.
+- Actual linguistic/hand-side/mirroring/segment review remains NOT_PERFORMED. Reviewer availability
+  does not answer those measurements. No back-translation score is supplied without an independent evaluator.
+- Final test remains NOT_ATTEMPTED; exact freeze/ticket action is deliberately separate from code checks.
+
+## Active owner-policy update - 2026-11-28
+
+Latest: proposal 06 approved, P01 go supplied (ADR-0045). Do not ask for plan approval again.
+P01 technical acceptance is complete from cumulative evidence: owner suite 266 passed, Python/imports/
+snapshot PASS, actual Git exit 0 and five native wrapper regressions PASS. Original warning-induced
+FAIL report preserved; separate completion.json records the evidence. P02 awaits its owner go.
+
+ADR-0032: FinalSheet2.xlsx Names/Index is the real corpus gloss source. G10 is superseded as a
+mandatory training/planning gate; an independent human/expert review has not thereby occurred.
+ADR-0033 removes inherited blockers, including the old review/dirty-tree/post-cleanup handoffs.
+Current implementation still contains the old guards; this mismatch belongs in the fix-first list.
+Explicit new phase approvals, test-once protocol, source protection and action permissions remain.
+G14's old clean-tree refusal is superseded as policy; actual provenance must still be recorded.
+G21's demo engineering acceptance and G22's selective publication scope were completed on
+2026-11-11; older pending statements below are historical. Post-cleanup pytest is still unmeasured
+and optional for starting this workflow. G2/G8/G9 are unresolved technical measurements, not new
+administrative gates. Current owner-reported Kaggle quota is 30h available of 30h (ADR-0038);
+exact accelerator/throughput remains UNKNOWN. The older October snapshot below stays historical.
+
+### G26. B1 no-safe-candidate fallback and historical impact
+
+Phase 1 MEASURED source inspection: train_gloss2motion.py::b1_pool falls back to different-index
+clips/all train items if no unrelated candidates exist. Hash/shared-segment exclusions can thereby
+be undone. The non-pilot demo adds a later check; shared helper and evaluator paths need separate
+inspection/tests during approved implementation. Historical branch activation and score impact
+UNKNOWN; no observed leakage is claimed. Proposed correction: explicit unavailable retrieval
+with coverage, without substituting related motion. Not a phase gate.
+
+### G24. Separate natural-language source versus FinalSheet2 gloss target - ANSWERED
+
+Answered 2026-11-28 (ADR-0035): owner chose B, no separate normal-Bangla source. Synthetic
+Bangla_Sentence -> original Names is the intended Model A task. No blanks or invented content;
+short/incomplete/uncertain phrases remain same_as_gloss, with grammar corrections labelled expanded.
+Report both types separately and declare synthetic-input results. Derived workbook and review lists
+created under work/paired_dataset/; source unchanged. Do not ask this source question again.
+Human/video review is unperformed; natural-human-input generalization cannot be claimed.
+
+### G25. Final full-dataset comparison and package scope details
+
+Latest clarification (2026-11-28): owner requests a practical Kaggle/notebook/results/demo explanation
+before plan approval. See KAGGLE_OWNER_WALKTHROUGH.md. No approval was received by this request;
+after explaining, ask once for Plan approved - P01 go. Do not restart serial design questions.
+
+The owner requested feasibility assessment of attention RNN, Progressive Transformer, pretrained
+Bangla encoder/decoder and diffusion/VQ-VAE candidates, retaining Model B/B0/B1. The core family set
+is now selected in ADR-0039; avatar rendering chosen in ADR-0040 and full-sequence strategy in
+ADR-0041. Exact sizes/settings, export/UI
+details and final study freeze remain
+open. A duplicate-aware paired-data draft split
+exists (PHASE2_DISCUSSION_PLAN.md); unknown shared segments remain a limitation. Deadline (G6), current Kaggle quota (G3),
+review availability and exact approved upload contents are Phase 2 discussion topics. Existing
+kaggle400 test results cannot serve as an unseen final evaluation for modified models.
+
+The requested order and package contents are in full_dataset_workflow_requirements.md (ADR-0034).
+Model-count scope ANSWERED (2026-11-28, ADR-0036): owner accepted the recommendation to include
+existing Model B in the three/four learned motion models. B0/B1 remain additional baselines.
+Family set ANSWERED (ADR-0039): owner accepted the recommended core three, Model B + attention
+BiGRU + compact Progressive Transformer adaptation; B0/B1 additional, Model A separate.
+No required fourth pretrained model. G6 one-week window and current quota are already answered.
+Rendering ANSWERED (ADR-0040): owner chose A, VRM avatar with common settings, model labels,
+real-video reference and skeleton debug. No photorealistic generated-human scope selected.
+Length strategy ANSWERED (ADR-0041): owner chose full sentences, length-aware batching/masks and
+smaller long-clip batches; no arbitrary cuts or silent truncation. Exact memory/batch/limit settings
+and full-data GPU fit remain UNKNOWN. Reviewer availability ANSWERED (ADR-0042): owner reports a
+BdSL-competent reviewer available this week. Actual review NOT_PERFORMED; role/count/protocol and
+text-review capability TBD, without public personal identifiers or invented qualification evidence.
+Private-package scope ANSWERED (ADR-0043): derived motion + Names/synthetic Bangla/type/split
+metadata + pinned code/config/notebooks; no raw video/image/face mesh or personal reviewer data;
+private owner-only access. Actual prepared/verified upload still needs later explicit OK.
+LATEST OWNER UPDATE, ADR-0044: supply all remaining recommendations/full plan together now;
+do not ask further serial A/B questions. Proposal 06 includes proposed defaults for optional direct
+input/UI/retrieval, technical settings/evaluation/review protocol and timeline, for one review.
+These are not accepted until the owner approves/changes the concrete plan. Actual runtime, final
+QC/split and reviewer protocol details retain their documented UNKNOWN/proposed status.
 
 > Everything still **unclear, missing or undecided**. An AI must **ask rather than guess** on any of
 > these. When the owner answers one, record the decision in `decisions.md` (ADR) and move the item to
@@ -195,6 +366,10 @@ is report + literature review + trained model + results, aimed at a publishable 
 
 ### G3. Kaggle limits
 - Weekly GPU hours, session length and disk: record the numbers shown in the owner's account.
+- 2026-11-28 owner reports "GPU 30h available of 30h" (ADR-0038). Remaining-quota question answered.
+  Exact current GPU/VRAM, throughput and reset time UNKNOWN; do not infer them from this number.
+  The October account snapshot below remains historical. No current account/browser/API check or
+  benchmark was run. Do not repeat the answered quota question before continuing model discussion.
 - **Account-specific values** (owner, read in the own Kaggle account on 2026-10-23; settings only — no code
   run, no accelerator selected): GPU offered **NVIDIA T4 x2**; TPU offered **TPU v5e-8**; weekly GPU quota
   **30 h** (used 0 h, remaining 30 h on 2026-10-23).
@@ -223,8 +398,11 @@ is report + literature review + trained model + results, aimed at a publishable 
   three-vrm 3.5.5 loads it as VRM 0.x; with `rotateVRM0` and x/z-negated quaternions, the round-trip
   error is ≤ 3.4° (`test_log.md`).
 
-### G6. Deadline of the one-month deliverable
-- Plan 03 assumed a buffer to 2026-11-20; not confirmed. **Status:** Open (owner input).
+### G6. Delivery window - ANSWERED
+- Owner answered "1 week" on 2026-11-28; recorded in ADR-0037. The available window is confirmed.
+- ESTIMATE calendar endpoint around 2026-12-05, based on the discussion date in Asia/Dhaka.
+  Exact institutional due date/cutoff time UNKNOWN; do not invent it or repeat the answered question.
+- Plan 03's assumed 2026-11-20 buffer was never confirmed and is not a current deadline.
 
 ### G7. End users of the system
 - Not stated (ADR-0007). **Status:** Open, not blocking.

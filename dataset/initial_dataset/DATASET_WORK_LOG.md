@@ -1,5 +1,63 @@
 # Dataset Work Log
 
+## 2026-11-28 - Consolidated planning review bundle
+
+- Copied existing derived paired artifacts into an ignored local review bundle with proposal 06.
+  No source workbook/video copy, raw image/face mesh or model checkpoint included.
+- Rehashed original FinalSheet2.xlsx, paired workbook and historical test lock; each matched its
+  saved expected SHA-256. Original source hash remains
+  15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c.
+- All review ZIP payloads verified against its manifest. Source videos were not opened/probed/
+  copied/rehashed. Actual human review, full extraction and new training remain NOT_PERFORMED.
+- Commands/results: consolidated section of agent_docs/inspection_logs/2026-11-28_phase2_followups_commands.md.
+
+## 2026-11-28 - Saved duration audit for Phase 2 length discussion
+
+- Task: Inspect saved manifest durations to inform the next discussion after avatar choice ADR-0040.
+- Read: shared/dataset_index/manifests/manifest_v1.csv only, plus source/config padding and caps.
+  No workbook/raw video opened, decoded, copied, re-probed or rehashed. No data artifact changed.
+- MEASURED from saved metadata: 5,010 rows; min/median/max 1.300/6.3515/47.731s; over 20/24/30s
+  counts 24/10/2. Distinct stored-video-hash pool 3,456; min/median/max 1.300/6.654/47.731s;
+  over 20/24/30s counts 16/7/1. Video-hash count is not unique sentence count.
+- MEASURED code/config: existing 15fps grid, base/k400 generation caps 300/360 frames (20/24s),
+  actual-length padded training batches. Historical cap-hit impact and full feature counts UNKNOWN.
+- Discussed proposal: retain full sentence pairs with length-aware batching, or separately aligned
+  segmentation. No policy selected from avatar approval; no new features/training/evaluation.
+- Commands/results: agent_docs/inspection_logs/2026-11-28_avatar_length_commands.md.
+
+## 2026-11-28 - Owner-authorised synthetic paired dataset
+
+- Task: Create synthetic Bangla inputs from unique Names without changing source gloss/video files.
+- Owner's latest rule: no blanks or invented content; expanded grammar corrections versus retained
+  same_as_gloss phrases. This supersedes the interim blank preference (ADR-0035).
+- Created: ignored work/paired_dataset/FinalSheet2_paired.xlsx/CSV, draft split, random review sample,
+  complete same-as-gloss review list, provenance and independent saved-file verification.
+- MEASURED: 5,010 rows; 3,378 normalized glosses; expanded 1,548; same_as_gloss 3,462; blanks 0.
+  Train/val/test = 4,051/583/376. Known duplicates/blocks and identical inputs stay split-disjoint;
+  unknown shared segments/signers remain limitations. Stored video hashes used, not refreshed.
+- Source workbook SHA-256 unchanged:
+  15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c.
+  Historical final-test lock unchanged. No raw video payload decoded or copied in this step.
+- Checks: independent saved-XLSX/CSV/ID/type checks PASS after correcting CSV whitespace quoting.
+  Previewed every workbook sheet. No video/human/expert review or model metric is claimed.
+- Commands/results: agent_docs/inspection_logs/2026-11-28_paired_dataset_commands.md.
+- Next: continue Phase 2 model discussion; later approved loader/QC/training work remains pending.
+
+## 2026-11-28 - Phase 0 read-only workbook and filename inspection
+
+- Task: Verify the schema/ID mapping while recording the owner's real-gloss source amendment.
+- Inspected: FinalSheet2.xlsx via .NET ZIP/XML; SIGN_LANGUAGE_DATA filename/size listing only;
+  saved shared/dataset_index manifest/split metadata and CSVs. No video payload decoded or rehashed.
+- MEASURED: 5,010 rows, 5,010 unique Index values, zero empty Names, 5,010 MP4 files totaling
+  71,206,505,652 bytes; zero missing or extra IDs. Named headers Names/Index plus a blank third header.
+- Workbook SHA-256 before/after: 15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c;
+  unchanged. Saved manifest/split hashes match their metadata; stored video hashes were not refreshed.
+- Owner decision: Names/Index is the real dataset gloss source across all subsets (ADR-0032).
+  Independent expert validation is not claimed; historical G0/mock artifacts stay unchanged.
+- Changed: Documentation/tracking only, including this log and the two dataset README amendments.
+  Dataset workbook, videos and existing annotation/feature/model artifacts changed: none.
+- Exact commands and actual results: agent_docs/inspection_logs/2026-11-28_phase0_commands.md.
+
 ## 2026-09-28
 
 - Computer: Desktop
@@ -234,3 +292,24 @@
   (owner's Kaggle username) is kept out of Git (owner, ADR-0029).
 - Errors/warnings: None.
 - Next step: one local commit of the small results (owner's OK given; no push).
+
+## 2026-11-28 - P01 protected-input hash checks only
+
+Owner approved proposal 06/P01 (ADR-0045). Read byte SHA-256 only for the source/paired workbook
+and historical split/final-test locks; all remain identical to their pre-step values, recorded in
+agent_docs/P01_IMPLEMENTATION_REPORT.md. No workbook edited, raw video opened/copied/decoded/
+rehashed or new feature/training/evaluation run. No source data included in the code review ZIP.
+Current P01 go does not authorise a Git commit/push or infer permission from the historical entry.
+
+## 2026-11-28 - Empty-B1 regression correction: protected hashes unchanged
+
+Read saved owner verification and checked the four recorded byte hashes again after code/test
+changes. Original/paired workbook and historical split/final-test locks match their recorded values.
+No workbook contents or raw videos were processed/modified; no extraction or research test scoring.
+
+## 2026-11-28 - P01 cumulative closure: protected inputs still unchanged
+
+Compared current source/paired workbook and split/final-test lock byte hashes to the owner's saved
+verification. All four match. Python suite and source snapshot passed on the owner PC; native/Git
+checks passed separately after the wrapper warning fix. No source workbook, raw video or old lock
+was edited; no new extraction/training or actual held-out research scoring.

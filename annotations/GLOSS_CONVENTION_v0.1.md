@@ -1,4 +1,10 @@
-# Gloss convention v0.1 — PROVISIONAL
+# Gloss convention v0.1 - PROVISIONAL
+
+> 2026-11-28 amendment (ADR-0032/0033): FinalSheet2.xlsx Names/Index is the
+> owner-confirmed real dataset gloss source. This guide/convention documents the historical
+> G0 review workflow; completing it is not a prerequisite to newly approved work. G0 outputs
+> remain automatic and mock records remain mock. Use actual review statuses only for reviews
+> that occurred; the owner source designation does not imply independent expert validation.
 
 > **Status: provisional.** Accepted in principle by the owner (ADR-0015, 2026-10-22). It has **not**
 > been checked by a BdSL-competent person. It is a working agreement for writing pseudo-glosses, not

@@ -32,7 +32,7 @@ import torch
 
 from ..device import rng_state, set_rng_state
 from ..eval.motion_metrics import item_metrics, summarize
-from ..features.normalize import Standardizer, clip_motion, expand_mask
+from ..features.normalize import PARTS, Standardizer, clip_motion, expand_mask
 from ..io import atomic_write_bytes, atomic_write_json, atomic_write_text
 from .baselines import b0_mean_motion, b1_retrieve, g0_gloss, g0_tags
 from .gloss2motion import Gloss2Motion, masked_loss, value_weights
@@ -72,11 +72,9 @@ def load_items(df: pd.DataFrame, features_dir: Path | None, mode: str, max_gap: 
 def b1_pool(query: dict, train: list[dict]) -> list[dict]:
     """Training items B1 may retrieve for `query`: never the item itself, an exact copy (same SHA-256)
     or a known shared-segment partner (same link group)."""
-    def related(t):
-        return (t["index"] == query["index"]
-                or (query.get("sha256") and t.get("sha256") == query.get("sha256"))
-                or (query.get("link_group", -1) >= 0 and t.get("link_group", -1) == query.get("link_group")))
-    return [t for t in train if not related(t)] or [t for t in train if t["index"] != query["index"]] or train
+    from ..retrieval import unrelated_pool
+
+    return unrelated_pool(query, train)
 
 
 def _sha_bytes(b: bytes) -> str:
@@ -234,19 +232,38 @@ def predict_items(model, items: list[dict], vocab: Vocab, max_frames: int, devic
     return out
 
 
-def evaluate_all(by_split, preds_z: dict, std: Standardizer, fps: float) -> tuple[dict, dict]:
+def evaluate_all(by_split, preds_z: dict, std: Standardizer, fps: float,
+                 *, allow_unavailable: bool = False) -> tuple[dict, dict]:
     """Metrics per split for one method; preds_z maps Index → standardised frames."""
     out, per_item = {}, {}
     for s, items in by_split.items():
         rows, preds, gts = [], [], []
         for it in items:
+            if it["index"] not in preds_z:
+                if not allow_unavailable:
+                    raise KeyError(it["index"])
+                per_item[it["index"]] = {k: float("nan") for k in PER_ITEM}
+                continue
             raw_p = std.invert(preds_z[it["index"]])
             raw_g = std.invert(it["z"])
             rows.append(item_metrics(raw_p, raw_g, it["mask"], fps, dtw=s != "train"))
             per_item[it["index"]] = rows[-1]
             preds.append(raw_p)
             gts.append(raw_g)
-        out[s] = summarize(rows, preds, gts)
+        if rows:
+            out[s] = summarize(rows, preds, gts)
+        else:
+            # Keep the summary schema when B1 has no safe candidate. Missing errors are NaN,
+            # never zero scores or a replay of the query itself.
+            keys = [f"mpjpe_{part}" for part in PARTS]
+            keys += ["duration_err_s", "velocity_ratio", "jerk_ratio", "hand_energy_ratio", "diversity_ratio"]
+            if s != "train":
+                keys += [f"dtw_{part}" for part in PARTS]
+            out[s] = {**dict.fromkeys(keys, float("nan")), "n": 0}
+        if allow_unavailable:
+            out[s] |= {"n_total": len(items), "n_available": len(rows),
+                       "coverage": len(rows) / len(items) if items else 0.0,
+                       "unavailable_indices": [it["index"] for it in items if it["index"] not in preds_z]}
     return out, per_item
 
 
@@ -353,14 +370,19 @@ def run(cfg: dict, df: pd.DataFrame, *, mode: str, features_dir: Path | None, pi
     b1_src = {}
     for it in all_items:
         pool = b1_pool(it, train)
-        b1_src[it["index"]] = pool[b1_retrieve(it["gloss"], [t["gloss"] for t in pool], [t["index"] for t in pool])]
+        if pool:
+            b1_src[it["index"]] = pool[b1_retrieve(it["gloss"], [t["gloss"] for t in pool], [t["index"] for t in pool])]
     metrics = {"label": label, "run": run_dir.name, "input": mode, "splits": list(splits),
                "units": "body: shoulder widths; hands: mm; face: blendshape MAE"}
     metrics["B0"], b0_items = evaluate_all(by_split, {it["index"]: b0 for it in all_items}, std, fps)
-    metrics["B1"], b1_items = evaluate_all(by_split, {i: s["z"] for i, s in b1_src.items()}, std, fps)
+    metrics["B1"], b1_items = evaluate_all(by_split, {i: s["z"] for i, s in b1_src.items()}, std, fps,
+                                         allow_unavailable=True)
     rows = {it["index"]: {"label": label, "index": it["index"], "split": it["split"], "tokens": " ".join(it["tokens"]),
                           "gt_frames": len(it["z"]), "cov_lhand": float(it["mask"][:, 1].mean()),
-                          "cov_rhand": float(it["mask"][:, 2].mean()), "b1_source": b1_src[it["index"]]["index"],
+                          "cov_rhand": float(it["mask"][:, 2].mean()),
+                          "b1_source": b1_src.get(it["index"], {}).get("index"),
+                          "b1_available": it["index"] in b1_src,
+                          "b1_unavailable_reason": "" if it["index"] in b1_src else "no_unrelated_training_candidate",
                           **{f"B0_{k}": b0_items[it["index"]].get(k) for k in PER_ITEM},
                           **{f"B1_{k}": b1_items[it["index"]].get(k) for k in PER_ITEM}}
             for it in all_items}
@@ -395,10 +417,14 @@ def run(cfg: dict, df: pd.DataFrame, *, mode: str, features_dir: Path | None, pi
                       "﻿" + pd.DataFrame(list(rows.values())).to_csv(index=False, lineterminator="\n"))
     for s in by_split:
         b, b0m, b1m = metrics["model_b_mean_sd"][s], metrics["B0"][s], metrics["B1"][s]
-        dtw = f" | DTW body B {b['dtw_body']['mean']:.3f} B0 {b0m['dtw_body']:.3f} B1 {b1m['dtw_body']:.3f}" if "dtw_body" in b else ""
+        b1_n = b1m["n_available"]
+        b1_body = f"{b1m['mpjpe_body']:.3f}" if b1_n else "unavailable"
+        b1_diversity = f"{b1m['diversity_ratio']:.2f}" if b1_n else "unavailable"
+        b1_dtw = f"{b1m['dtw_body']:.3f}" if b1_n and "dtw_body" in b1m else "unavailable"
+        dtw = f" | DTW body B {b['dtw_body']['mean']:.3f} B0 {b0m['dtw_body']:.3f} B1 {b1_dtw}" if "dtw_body" in b else ""
         log.info(f"{s:5s} MPJPE body: B {b['mpjpe_body']['mean']:.3f}±{b['mpjpe_body']['sd']:.3f} B0 {b0m['mpjpe_body']:.3f} "
-                 f"B1 {b1m['mpjpe_body']:.3f}{dtw} | diversity B {b['diversity_ratio']['mean']:.2f} "
-                 f"B0 {b0m['diversity_ratio']:.2f} B1 {b1m['diversity_ratio']:.2f}")
+                 f"B1 {b1_body} ({b1_n}/{b1m['n_total']} available){dtw} | diversity B {b['diversity_ratio']['mean']:.2f} "
+                 f"B0 {b0m['diversity_ratio']:.2f} B1 {b1_diversity}")
     for h in log.handlers:
         h.close()
     return {"run_dir": str(run_dir), "finished": True, "metrics": metrics}

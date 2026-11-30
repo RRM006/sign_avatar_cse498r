@@ -144,6 +144,10 @@ def test_overfit_one_clip_and_outputs(tmp_path):
     curve = pd.read_csv(d / "seed1" / "curves.csv")
     assert curve["monitor_pos_l1"].iloc[-1] < 0.25 * curve["monitor_pos_l1"].iloc[0]
     assert (d / "seed1" / "predictions" / "0.npz").exists() and (d / "metrics.json").exists()
+    baseline = res["metrics"]["B1"]["train"]
+    assert baseline["n_available"] == 0 and baseline["n_total"] == 1 and baseline["coverage"] == 0
+    assert np.isnan(baseline["mpjpe_body"])
+    assert "B1 unavailable (0/1 available)" in (d / "train.log").read_text(encoding="utf-8")
     with np.load(d / "seed1" / "predictions" / "0.npz") as z:
         assert z["body"].shape[1:] == (9, 3) and z["rhand"].shape[1:] == (21, 3)
 

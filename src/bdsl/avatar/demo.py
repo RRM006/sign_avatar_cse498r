@@ -103,6 +103,8 @@ def run_demo(cfg: dict, sentence: str, out_root: Path, model_run: str, seed: int
         if matches and any(t["index"] == q["index"] or (q.get("sha256") and t.get("sha256") == q["sha256"])
                            or (q["link_group"] >= 0 and t["link_group"] == q["link_group"]) for q in matches for t in pool):
             raise ValueError("no unrelated training motion is available for B1 retrieval")
+    if not pool:
+        raise ValueError("B1 unavailable: no unrelated training motion is available for B1 retrieval")
     src = pool[b1_retrieve(g0_gloss(gloss_auto), [t["gloss"] for t in pool], [t["index"] for t in pool])]
     by_index = {int(r["index"]): r for r in df.to_dict("records")}
     pilot_match = [int(r["index"]) for r in df.to_dict("records") if r["sentence_norm"] == norm]

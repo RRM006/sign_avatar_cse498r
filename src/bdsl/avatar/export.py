@@ -100,12 +100,14 @@ def _panel(raw: np.ndarray, mask_row: np.ndarray, size: tuple[int, int], shoulde
 
 
 def skeleton_video(path: Path, panels: list[dict], fps: float, shoulder_w_m: float, footer: str,
-                   size: tuple[int, int] = (480, 540)) -> int:
+                   size: tuple[int, int] = (480, 540), codec: str = "mp4v") -> int:
     """Side-by-side front-view skeletons; a panel that ends early holds its last frame, marked "(ended)".
     panels: [{"raw": (T,208), "mask": (T,4), "title": str, "subtitle": str}]. Returns the frame count."""
     n = max(len(p["raw"]) for p in panels)
     w, h = size
-    out = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (w * len(panels), h + 30))
+    out = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*codec), fps, (w * len(panels), h + 30))
+    if not out.isOpened():
+        raise RuntimeError(f"Video writer unavailable for codec {codec}: {path}")
     for t in range(n):
         tiles = []
         for p in panels:

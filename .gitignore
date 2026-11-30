@@ -59,3 +59,16 @@ versions/**/*.task
 # These shared data indexes and model assets are not part of the public source tree.
 shared/dataset_index/
 shared/models/
+
+# New full-study state is private. Keep future notebook/source/docs publishable separately.
+versions/full_v1/data/
+versions/full_v1/qc/
+versions/full_v1/preprocessing/
+versions/full_v1/eval/
+versions/full_v1/render/
+versions/full_v1/review/
+versions/full_v1/state/
+versions/full_v1/returned/
+versions/full_v1/registry.csv
+versions/full_v1/retrieval/
+versions/full_v1/baselines/

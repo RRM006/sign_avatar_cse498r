@@ -1,5 +1,19 @@
 # Dataset
 
+## Active label policy - 2026-11-28 (ADR-0032)
+
+The owner confirms FinalSheet2.xlsx as the real dataset gloss source: Names joined by Index,
+for every pilot50/k400/future subset of this corpus. Preserve spelling and source bytes.
+This is owner-supplied annotation authority, not an invented independent expert-review event.
+Historical G0 outputs remain automatic transformations and historical mock reviews stay mock.
+MEASURED today: 5,010 rows/unique Index values, no empty Names, and exact video-filename ID match.
+Named workbook columns are Names and Index; no separate natural-language/gloss pair is present.
+ADR-0035: owner confirms no separate ordinary-Bangla source. Synthetic inputs paired to original
+Names are now in ignored work/paired_dataset/FinalSheet2_paired.xlsx, with expanded/same_as_gloss
+types and separate review lists. MEASURED: 5,010 rows, zero blank inputs. Source stays unchanged;
+video/human review and new model metrics remain unperformed. Report synthetic-input scores by type.
+Older path and review-policy statements below must be read with the current ADR amendments.
+
 Team-owned Bangla sentence → BdSL video dataset. Full permissions are secured, and the owner has permission to make the dataset publicly available (2026-10-22, ADR-0017); this repository is public by the owner's choice. Terms for reuse by others are not yet stated (`agent_docs/open_questions.md` G1). Each new distribution channel needs the owner's OK. Videos are primarily training data; a held-out evaluation split must be reserved (policy: ADR-0018; split S1 v0 created 2026-10-22, provisional until the shared-segment scan, in `work/splits/` — gitignored).
 
 **Do not modify the dataset files.** The spelling in the sentence text is intentional and stays unchanged unless a later research decision changes this.

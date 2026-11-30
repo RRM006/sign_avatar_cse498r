@@ -1,4 +1,7 @@
-# decisions.md — Decision Record (ADR style)
+# decisions.md - Decision Record (ADR style)
+
+> Latest owner amendments: ADR-0032 to ADR-0047 (2026-11-28). These supersede conflicting older
+> gloss-source and administrative-blocker policies as specified; historical experiment evidence remains.
 
 > A dated record of real design choices: what we chose, why, and what we rejected, so decisions
 > aren't silently re-opened later. **Only the owner confirms a decision.** Undecided items live in
@@ -491,3 +494,308 @@
 ## ADR-0031 implementation note — 2026-11-11
 
 The owner-approved local consolidation has been implemented and its requested duplicate cleanup executed after owner PC tests/demo evidence and independent viewer/hash checks. Exact removals: 2,053 reviewed redundant files; 194 verified-empty directories. No additional data/model/evaluation policy changed. The publishing/ignore policy and future full k600 training remain unresolved; no git mutation was performed.
+
+---
+
+## ADR-0032 - 2026-11-28 - FinalSheet2 is the real dataset gloss source
+
+- Decision (owner, chat): Treat `dataset/initial_dataset/FinalSheet2.xlsx` as the real gloss source for
+  every dataset subset/version derived from this corpus. Join `Names` to video `<Index>.mp4` by
+  `Index`; preserve spelling, workbook bytes and source videos.
+- Evidence: MEASURED workbook inspection found 5,010 data rows, 5,010 unique Index values, zero empty
+  Names values, and exact agreement with 5,010 raw-video filenames. The named columns are Names and
+  Index; a third header is blank. No separate text/gloss pair is present.
+- Provenance: "real dataset gloss" is the owner's annotation designation. It does not assert that an
+  independently documented expert review occurred. Do not invent reviewer identities or approval.
+- Historical boundary: G0 transformations stay automatic pseudo-glosses, mock annotation records stay
+  mock, and TEST/G0REF scores retain their original reference definitions. Existing checkpoints and
+  old results are not retroactively changed by a documentation amendment.
+- Consequence: A new input/target adapter and the separate Model A task need discussion and later
+  implementation; no code/data mutation is authorised by the Phase 0 inspection alone.
+- Supersedes: conflicting source-designation assumptions and mandatory review prerequisites in
+  ADR-0014/0015/0024/0025 for new work on this owner-confirmed source. Their historical evidence and
+  the rule against fabricated human/expert review remain valid.
+- Status: Accepted (owner requirement, not independent linguistic validation).
+
+## ADR-0033 - 2026-11-28 - Remove legacy blocking conditions; retain current explicit workflow gates
+
+- Decision (owner, chat): "no blocking condition apply for any things." Do not impose inherited project
+  blockers on newly authorised work, including a gloss-review requirement, minimum reviewed-pair
+  threshold, clean-tree prerequisite, the old assistant-Python restriction, or the old owner-PC
+  post-cleanup-test handoff. Technical issues are recorded and addressed, not turned into new
+  administrative prerequisites.
+- Current explicit scope: The same owner request says Phase 0 only now; wait between later phases
+  as instructed, get approval of proposal 06, and implement one approved step per go.
+  Install/download/upload/commit/push still require explicit OK; source data is never overwritten.
+- Evidence rules retained by the owner: use validation for tuning and test once after freeze; no
+  fabricated results/reviews/citations; no new work/raw videos/features/checkpoints/personal data
+  in public commits. Unknown or failed technical checks must not be called successful.
+- Implementation boundary: Documentation changes now do not remove executable guards. Record current
+  code/policy differences for the fix-first discussion and amend code only in an approved step.
+  Dirty provenance must still be recorded honestly; historical dirty runs are not relabelled clean.
+- Supersedes: prior administrative prerequisites in current_task/session handoffs, the review gates
+  referenced by ADR-0024/0025, and ADR-0028's clean-tree refusal requirement for future authorised work.
+  Preserves the explicit phase/action gates and test protocol in the owner's newer request.
+- Status: Accepted (owner working-policy amendment).
+
+## ADR-0034 - 2026-11-28 - Staged full-dataset comparison requirements and tracking
+
+- Decision (owner, chat): Start with Phase 0 inspection only, then Phase 1 fix-first list; Phase 2
+  topic-by-topic discussion; Phase 3 proposal 06 and approval; Phase 4 one implementation step per go;
+  Phase 5 a ready-to-upload Kaggle package.
+- Requirements: Generated motion and rendered video for Bangla input; compare candidate motion models
+  on the full eligible corpus while retaining Model B/B0/B1; three seeds, confidence intervals,
+  motion/text metrics where meaningful and subset analysis; side-by-side real-reference/model panels;
+  semantic nearest-sentence retrieval; optional Gradio/Streamlit UI; free Kaggle workflow.
+- Candidate architectures are discussion options, not decisions: attention RNN, Progressive
+  Transformer, pretrained Bangla encoder plus motion decoder, diffusion/VQ-VAE. This reopens
+  feasibility assessment of candidates previously set aside, without selecting them.
+- Source facts must come from current evidence: the existing corpus is not uniformly 10-30 seconds;
+  the saved manifest has 3,456 video hashes but 3,378 normalized sentences. These are different counts.
+- New Kaggle package scope: approved derived features, no raw videos or raw face mesh, upload hashes,
+  pinned source, requirements/configs, model/evaluation/rendering notebooks and exact operation/recovery
+  instructions. The earlier kaggle400 raw-video exception does not authorise raw videos in this package.
+- Communication: Simple Banglish chat; all files/code/plans in English. End every reply with done,
+  running/pending, and next step plus needed owner input.
+- Tracking: PROGRESS.md, current_task/changelog, decisions/open_questions/test_log and an ignored
+  work/registry.csv with run/model/seed/config/data/split/feature/code/metrics/status provenance.
+  Continue numbering after existing ADR-0031; do not reuse 0028-0031.
+- Full requirement record: `agent_docs/full_dataset_workflow_requirements.md`.
+- Status: Accepted requirements/process. No final model set, changed renderer, deadline or new
+  full-dataset split/training protocol has been selected.
+
+## ADR-0035 - 2026-11-28 - Synthetic Bangla inputs paired with original gloss, without blanks
+
+- Decision (owner): No separate normal-Bangla input sentences exist (option B). Generate synthetic
+  Bangla inputs from unique Names glosses, retaining Index, original gloss and sentence in a separate
+  FinalSheet2_paired.xlsx. Model A's intended direction is Bangla_Sentence -> original Names gloss.
+- Latest owner amendment: Never invent information, subjects, actions, objects or context. For short,
+  incomplete or uncertain glosses, retain a normalized near-copy; do not force a complete sentence
+  or leave blanks. Correct grammar only where the expressed structure supports it.
+- Required type: expanded for grammar/structure correction, same_as_gloss for retained/near-copy
+  content. Supply the complete same_as_gloss review list and random samples for later manual review.
+- Reporting (owner): Declare the inputs synthetic. Report split counts and WER/BLEU separately for
+  expanded and same_as_gloss; near-copy rows can inflate overall Model A scores. Human/expert/video
+  review and natural-human-input generalization must not be fabricated.
+- Split (owner): Duplicate-aware, block-disjoint assignment; related duplicates stay in one split.
+  Implementation details of the saved draft are evidence in PHASE2_DISCUSSION_PLAN.md, not a newly
+  confirmed final study freeze or a signer/session-disjoint claim. Test is still used once after freeze.
+- Supersedes: The owner's earlier absolute rule that input and target can never be the same, and
+  the interim preference to leave uncertain meanings blank. The latest near-copy exception governs.
+- Scoped authorisation: The owner explicitly requested this data-generation step and Phase 2 plan
+  update now. It does not authorise new model code/training, proposal 06 approval, or dependency,
+  upload or Git actions. Source workbook/videos and historical experiment identities remain unchanged.
+- Status: Accepted owner requirements. Independent linguistic validation remains unperformed.
+
+## ADR-0036 - 2026-11-28 - Count existing Model B within the learned motion-model total
+
+- Decision (owner): On the explicit count/scope question, the owner said "follow ewcommendation".
+  Accept the recommendation: the requested three or four learned motion models INCLUDE existing
+  Model B. B0 mean motion and B1 retrieval remain additional comparison baselines.
+- Boundary: This confirms how the requested model count is interpreted. It does not select the
+  remaining architectures, fix the final count at three versus four, or count Model A as a motion
+  model. It does not approve new training, downloads or proposal 06.
+- Next: Establish the actual deadline and current compute constraints, then assess the remaining
+  candidate families during Phase 2. Training time, available quota and final architecture set remain
+  UNKNOWN. Continue one topic at a time without asking for Phase 2 permission again.
+- Status: Accepted owner scope decision; no model experiment or new performance claim.
+
+## ADR-0037 - 2026-11-28 - One-week delivery window
+
+- Constraint (owner): In response to the deadline question, the owner answered "1 week".
+  Treat a one-week available delivery window as confirmed, rather than the old assumed deadline.
+- Calendar interpretation (ESTIMATE): Using 2026-11-28 in Asia/Dhaka as the discussion date gives
+  a planning endpoint around 2026-12-05. The exact institutional submission/defense date and cutoff
+  time remain UNKNOWN; the owner confirmed a window, not a precise timestamp.
+- Consequence: Assess the remaining model families against this window and current compute. The
+  existing Model B remains inside the requested three/four learned models (ADR-0036), with B0/B1
+  additional. No model family, seed reduction, evaluation shortcut or deadline-completion guarantee
+  is selected by this answer. Training/extraction duration and current Kaggle quota remain UNKNOWN.
+- Next: Ask current account-specific Kaggle GPU availability and remaining quota, one topic at a
+  time. Then discuss a feasible model-set recommendation. No reminder or future job was requested.
+- Status: Accepted owner time constraint; not proposal 06 approval or implementation authorisation.
+
+## ADR-0038 - 2026-11-28 - Current owner-reported Kaggle GPU budget
+
+- Resource constraint (owner): Free Kaggle account shows "GPU 30h available of 30h" on 2026-11-28.
+  Evidence classification: MEASURED account-UI snapshot reported by the owner; not independently
+  verified through an account/API session by the assistant. Use this current available budget,
+  rather than assuming that the October snapshot is still valid.
+- UNKNOWN: exact currently offered/allocated GPU, VRAM, realized throughput and account reset time.
+  Do not infer dual-GPU use or a particular accelerator from the quota text. Do not budget on an
+  unconfirmed future reset, an additional account or paid compute.
+- Boundary: Combined with the one-week window (ADR-0037), this informs the Phase 2 feasibility
+  discussion. It does not select the proposed learned model set, reduce the required seeds, approve
+  a dependency/model download, or authorise training/test evaluation or proposal 06 implementation.
+- Status: Accepted owner resource constraint. Remaining model recommendations are PROPOSED only.
+
+## ADR-0039 - 2026-11-28 - Select the recommended three learned motion families
+
+- Decision (owner): The owner answered "Recommended" to the explicit A/B model-set question.
+  Select option A: existing Model B NAR Transformer architecture, M1 attention BiGRU-based motion
+  seq2seq, and M2 compact Progressive Transformer-style adaptation. B0 mean motion and B1 retrieval
+  remain additional baselines. Model A remains the separate synthetic Bangla-to-Names front end.
+- Evaluation requirement retained: three seeds for each learned motion family; ESTIMATE planned
+  motion-training count is nine runs. No reduction of eligible full-corpus data or evaluation is
+  authorised by the one-week window or the model choice.
+- Scope: Frozen BanglaBERT-small is not a required fourth model for this delivery. Other candidate
+  families remain future options; this is not a scientific claim that they cannot work on this data.
+- Technical boundary: Family set is accepted. Exact architecture sizes, duration/stopping details,
+  sequence-length handling, losses/selection settings and quotas are not finalised by this answer.
+  The Progressive Transformer is an adaptation to project features, not a claimed faithful published
+  reproduction. Existing G0 checkpoints/results are not re-labelled as new Names-conditioned training.
+- Authorisation boundary: No implementation, training, downloads or proposal 06 approval implied.
+  Continue Phase 2 on intended rendered output; avatar-based scope remains accepted unless the
+  owner explicitly changes it. Other unresolved topics and per-step approvals still apply.
+- Status: Accepted family selection; implementation specifics pending later approved plan.
+
+## ADR-0040 - 2026-11-28 - Select the VRM-avatar comparison deliverable
+
+- Decision (owner): The owner chose "A - Recommended" in the rendering A/B question. Use the 3D
+  VRM avatar route for this delivery, with the same avatar/camera/render settings for all selected
+  motion models, labelled model panels, real-video reference and a skeleton debug view.
+- Reference rule retained: use an exact matching sentence's real video when available; otherwise
+  clearly label the nearest-sentence reference. Retrieval is not paired ground truth. All model
+  panels must use the same rendering/retargeting policy; do not disguise duration errors by stretching.
+- Scope: Photorealistic generated-human video is not selected. No new likeness-generation use,
+  generative-model download or extra GPU pipeline is authorised by this avatar choice.
+- Implementation boundary: Current viewer/export code is an existing starting point, not a completed
+  multi-model automatic comparison. Codec/automation/settings, local real-reference assembly under
+  derived-only Kaggle scope, and exact commands belong in the later approved proposal/steps.
+- Evidence boundary: Rendering does not establish linguistic BdSL correctness or intelligibility.
+  Independent video/human review remains unperformed; source data and historical results unchanged.
+- Status: Accepted output choice, consistent with ADR-0007/0019. No implementation/training,
+  dependency/upload/Git action or proposal 06 approval implied. Next topic is long-sequence handling.
+
+## ADR-0041 - 2026-11-28 - Preserve complete sentence/video pairs with length-aware batching
+
+- Decision (owner): The owner chose "A - Recommended" to the full-sequence versus aligned-cut
+  question. Preserve each complete source sentence/gloss/video pairing and timing. Batch similar
+  durations together, use variable-length padding/masks and smaller batches for long clips.
+- Data boundary: No arbitrary sentence/video cuts, invented chunk labels, silent text/motion
+  truncation or dropping long clips merely to satisfy inherited pilot limits. Source videos stay
+  unchanged. Retaining a complete pair does not constitute an independent linguistic validation.
+- Implementation implications: Address token/time positions and inherited inference caps in the
+  later approved pipeline step. Exact batch sizes, accumulation, stopping/safety limits and memory
+  strategy remain proposal 06 details. Use train/validation for tuning, predicted durations at
+  inference, and report safety-limit hits rather than hiding clipping or using held-out target lengths.
+- Scope: An aligned-segmentation annotation task is not selected for this delivery. The decision
+  does not claim all source clips have perfect sign boundaries or that full-data GPU fit is measured.
+  Runtime/memory and feature-readiness remain UNKNOWN; retain the existing seed/evaluation requirements.
+- Authorisation boundary: No code/config/data mutation, feature extraction, training, download,
+  upload or Git action authorised by this choice alone. Continue Phase 2 on reviewer availability.
+- Status: Accepted length-handling strategy; exact implementation and proposal 06 approval pending.
+
+## ADR-0042 - 2026-11-28 - Owner reports BdSL reviewer availability
+
+- Owner answer: "A" to the actual availability question, whose option A states that a BdSL-competent
+  reviewer is available during the delivery window. Record availability as OWNER-REPORTED.
+- Evidence boundary: This is not a completed review, independent qualification verification or a
+  rating. Exact reviewer role/count, review time, Bangla-text review capability, rubric, sample size
+  and agreement protocol remain UNKNOWN/TBD. Do not invent names, qualifications or approvals.
+- Next plan requirement: Include a genuine human-review protocol and actual review log in proposal
+  06. Report claims only for what is actually reviewed, and keep text-pair quality distinct from
+  sign-video meaning/intelligibility. Test-output review must not become test tuning.
+- Privacy/scope: No personal identifiers/contact details are required in public tracking. No reviewer
+  was contacted or given data by the assistant; sharing/contact permissions are not inferred.
+- Historical/data boundary: Existing synthetic pairs, sample forms and G0/mock artifacts remain
+  unchanged; human/video review status stays NOT_PERFORMED until actual evidence is recorded.
+- Status: Accepted owner resource/availability report; no new review prerequisite, implementation,
+  training, upload or proposal 06 approval. Next Phase 2 topic is planned Kaggle contents/audience.
+
+## ADR-0043 - 2026-11-28 - Owner-only private Kaggle package scope
+
+- Decision (owner): The owner chose A to the concrete package contents/access question. The new
+  package is PRIVATE and accessible only to the owner's account. No team collaborator or public
+  access is selected for this new package; old k400 sharing/settings are not changed.
+- Accepted planned categories: derived motion features and masks/timestamps; original Names gloss,
+  synthetic Bangla_Sentence/Sentence_Type, Index and split/block metadata; sanitized QC/provenance/
+  hashes; pinned code, configs, requirements, notebooks and guide. Preserve synthetic-label provenance.
+- Exclusions retained: no raw source video/image frames, raw dense face mesh, credentials or
+  personal reviewer details. Source data stays unchanged and excluded local artifacts stay out of
+  public Git. This scope is not a claim of anonymity or a completed export/schema/hash audit.
+- Action boundary: This is package-design scope only. No dataset creation, external upload,
+  permission/invitation change, contact or Git action now. Actual upload still requires the later
+  explicit OK on the prepared, reviewable file list and verified hashes.
+- Status: Accepted contents/audience for future packaging. No proposal 06 implementation/training
+  approval implied. Next is the optional direct-text-to-motion ablation scope.
+
+## ADR-0044 - 2026-11-28 - Supply all remaining planning together now
+
+- Owner instruction: supply everything together immediately, superseding serial remaining Phase 2
+  questions. Provide one full proposal 06 review draft with all recommendations and step contracts.
+- Remaining optional defaults/settings stay PROPOSED, not individually confirmed: direct ablation,
+  UI, retrieval encoder, technical settings, review protocol and resource schedule.
+- Deliverable: research/design_proposals/06_full_dataset_kaggle_execution_plan.md and a local
+  review bundle of the plan/existing paired artifacts. Not an implemented training/Kaggle package.
+- Boundary: prior source/data/model/render/seed/privacy choices retained. Plan/per-step approvals
+  and explicit install/download/upload/commit/push permissions are not cancelled.
+- Status: Accepted working-format/delivery amendment. Next is one consolidated plan review;
+  implementation begins with P01 only after the relevant owner approval/go.
+
+## ADR-0045 - 2026-11-28 - Approve proposal 06 and begin P01 after the Kaggle walkthrough
+
+- Context: the owner requested an explanation of notebook delivery, Kaggle operation, result return
+  and local demonstration before another approval prompt. The explanation and English walkthrough
+  were supplied, ending with the explicit plan/P01 request. The owner then replied "go . giver me all".
+- Decision: accept consolidated proposal 06 and its presented defaults/settings as the execution plan;
+  authorise P01 foundations now. All ESTIMATE settings/budgets remain estimates, not measured outcomes.
+  Retain the accepted model/data/seed/avatar/private-derived-data scope and current phase order.
+- Adopted defaults: omit extra direct-input motion training; optional local Gradio after core work;
+  frozen/pinned LaBSE reference retrieval subject to its separate model-download permission;
+  independent back-translation only when genuinely feasible, otherwise NOT_RUN with reason.
+- Scope: current working-source snapshots, line-ending/hash policy, compatible per-seed registry,
+  new Names-source nonblocking policy API, safe B1 empty-pool handling, final-state/hash ordering,
+  current-path command documentation and actual verification. The paired-source reader/training
+  integration remains P02 and later steps; it is not implemented merely by this approval.
+- Action boundary: no package installation, model/data download, upload, video copy, commit or push
+  is authorised by this reply. Do not infer that "all" cancels the owner's explicitly retained
+  one-step-per-go requirement. Finish/report P01 before another implementation step.
+- Status: accepted plan/P01 authorisation. Actual execution evidence and failures belong in the test
+  log and P01 report, not this decision record. No model result or completed human review inferred.
+
+## ADR-0046 - 2026-11-28 - Authorise P02 through P13 as one implementation batch
+
+- Owner instruction: "P02 theke p13 sob ek sathe dao go", with an initial explanation of when
+  Kaggle notebooks and upload/training guidance will be supplied.
+- Decision: authorise the approved P02-P13 implementation scope together, superseding individual
+  go prompts inside that range. Continue dependent work/checks without requesting another go
+  between these parts. Record each part's actual source/runtime/result status separately.
+- Delivery sequence retained: model/data/evaluation/render foundations P02-P13; optional UI P14;
+  tested Kaggle notebook/package delivery P15; operational upload/resume/return guide P16.
+  No calendar delivery guarantee is inferred; extraction/training/runtime remains measured later.
+- External boundary: no installation, model/data download, upload, collaborator access change,
+  video copying, commit or push is authorised. Use already available local assets/dependencies.
+- Research boundary: source workbooks remain unchanged; training/selection use train/validation.
+  Final-test execution still requires a complete verified freeze and deliberate once-only attempt
+  invocation; do not consume it while implementing or debugging. Untrained outputs/reviews are
+  never invented. The batch go does not claim models/data/features are already ready.
+- Scope status: accepted batch authorisation. P01 cumulative checks remain PASS; later outputs
+  are implemented/verified only when actual artifacts/checks exist.
+
+## ADR-0047 - 2026-11-28 - Continue all remaining implementation, including notebook delivery
+
+- Owner instruction after the interrupted connection: retry access and finish all parts; subsequent
+  retries preserve that authorisation. This extends ADR-0046's implementation scope through P16,
+  including the optional local UI source, Kaggle package/notebooks and operating guide.
+- Do not ask for another per-part go. Preserve original Names/synthetic/type/split/model/seed/VRM
+  choices, immutable source data and honest source-versus-runtime status.
+- Broad access permission is not a completed execution result. Actual technical launch/connection
+  failures remain documented; unrun tests/training, nonexistent packages and reviews are not PASS.
+- No installation, model/data download, upload, video copying, commit or push is performed merely
+  to claim completion. Deliberate final-test invocation still follows a concrete frozen study and
+  persistent PC attempt; no test is consumed during implementation or verification.
+- Status: accepted implementation-scope extension. Runtime acceptance, actual packaging and research
+  outcomes depend on their measured execution, not this decision entry.
+
+## ADR-0048 - 2026-11-29 - Authorise reversible cleanup of unused work files
+
+- Owner instruction: create a junk folder and move unneeded files from D:/sign_avatar_cse498r/work
+  there so the owner can delete them later.
+- Decision: authorize reversible moves of inspected generated/superseded work items into work/junk;
+  this instruction does not authorize deletion now. Preserve current datasets, verified packages,
+  experiment state, source data, useful provenance/logs and sources needed for report rebuilding.
+- Scope: work directory only, exact move map and content hashes retained. Do not change permissions
+  or move uncertain/reparse targets to force completion. No model/split/seed/research design change.
+- Status: accepted owner cleanup authorization. Actual item counts/results belong in the test log
+  and cleanup manifest. The proposed Kaggle dataset title is not recorded as an accepted decision.

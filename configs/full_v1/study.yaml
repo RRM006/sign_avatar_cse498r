@@ -1,0 +1,29 @@
+# ADR-0046 batch implementation. All starting hyperparameters are ESTIMATE, not measured results.
+schema: full_v1
+label_source: finalsheet2_names
+seeds: [42, 43, 44]
+fps: 15
+max_gap: 5
+max_source_tokens: 1024
+max_output_tokens: 128
+max_seconds: 60
+frame_budget: 1800
+physical_batch: 8
+effective_batch: 8
+epochs: 120
+patience: 12
+learning_rate: 0.0005
+weight_decay: 0.01
+clip_grad: 1.0
+checkpoint_steps: 10
+session_seconds: 7200
+teacher_forcing_start: 1.0
+teacher_forcing_end: 0.5
+loss: {hand_weight: 2.0, lambda_vel: 0.5, lambda_len: 0.1, lambda_counter: 1.0}
+selection: {position: 1.0, velocity: 0.5, log_duration: 0.1}
+model_a: {emb: 128, enc_hidden: 256, dec_hidden: 256, attn: 256, dropout: 0.2}
+model_b: {d: 192, heads: 4, enc_layers: 3, dec_layers: 3, ff: 512, dropout: 0.1}
+attn_bigru: {hidden: 128, layers: 2, dec_hidden: 256, attention: 128, dropout: 0.1}
+progressive: {d: 192, heads: 4, enc_layers: 2, dec_layers: 2, ff: 512, dropout: 0.1}
+bootstrap: {replicates: 2000, confidence: 95, seed: 1729}
+render: {width: 480, height: 540, fps: 30, smooth: {min_cutoff: 1.0, beta: 0.3, d_cutoff: 1.0}}

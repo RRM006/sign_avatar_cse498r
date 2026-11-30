@@ -1,5 +1,115 @@
 # changelog.md — Session-by-Session History
 
+## Session 42 - 2026-11-30 - Pause with transport repair and V2 still unrun
+- Did: Updated current task, milestone/progress, code map, open questions, implementation status
+  and check ledger for the owner's requested end-of-session handoff. Located both kits and read
+  the V2 README/verification record; the older active handoff had not recorded V2.
+- Decided: Owner wants to stop here. Both `KAGGLE_TRANSPORT_REPAIR_20261129` and
+  `KAGGLE_READY_V2_20261129` remain NOT_RUN on Kaggle. Next session can resume them or do
+  another owner-selected task. No new architecture/model/dataset decision or research ADR.
+- Broke / problem: Original Kaggle source-archive transport failure remains unresolved remotely;
+  current GPU/runtime/input-attachment state was not inspected. No new runtime failure observed.
+- Deferred: Actual repaired/V2 preflight, training, evaluation, returned results and full-study
+  avatar comparison. Prior local preparation PASS and saved local kit checks are historical evidence,
+  not new cloud acceptance. No code, data, package, installation, upload or Git mutation performed.
+- Next: Read the 2026-11-30 authoritative block in current_task.md and follow the owner's next
+  instruction. If Kaggle is selected, inspect V2 instructions and actual remote output/inputs first.
+
+## Session 41 - 2026-11-29 - Repair exact pinned source transport on Kaggle
+- Owner bootstrap fails source_snapshot.zip transport check. Local source bytes, receipt and full
+  upload ZIP rechecked PASS. Actual mounted missing/size/hash condition remains unidentified.
+- Built code-only supplement and ten notebook wrappers; exact original archive decoded with
+  original size/SHA pin, declared payload working copy, unchanged transport/package verification.
+  No feature extraction/model/split/source-code change, original immutable release retained.
+- Verified 14 transport regressions and ten JSON/code compilations PASS; nbformat unavailable,
+  no package installation. Code-only kit saved for direct download; actual cloud execution pending.
+- Next: owner attaches original features plus private code recovery input, imports patched 00.
+  Detailed ledger inspection_logs/2026-11-29_kaggle_transport_repair.md. No new research ADR.
+
+## Session 40 - 2026-11-29 21:09 - Reversible cleanup inside work
+- Owner authorized moving unneeded work files to junk for later deletion (ADR-0048). Suggested
+  private Kaggle title: BdSL Full V1 Derived Features; no cloud account action performed.
+- Moved 1,554 files / 90,207,488 bytes in 237 groups, zero deletions. All moved content hashes PASS;
+  actual Kaggle package 3,491 payload hashes and eight protected-file checks PASS.
+- Retained dataset/pairing provenance, reports/logs, latest actual package/upload/source ZIPs,
+  foundations, registry and report builders/templates. Five unreadable pytest_tmp folders left.
+- Added folder/junk guides, exact move records and optional restore helper. Full ledger:
+  inspection_logs/2026-11-29_work_cleanup.md. Next remains private upload and preflight notebook 00.
+
+## Session 39 - 2026-11-29 13:24 - Full local preparation and package verified
+- Actual owner operator finished ResumeAndPackage PASS: 3,456 unique targets, QC, frozen data,
+  train-only preprocessing, package and independent verify-package. All four protected hashes unchanged.
+- Built a local single-file upload ZIP from the immutable verified package and checked every archived
+  payload plus UPLOAD_MANIFEST SHA-256; PASS. No original package file edited or cloud upload performed.
+- Next: owner private Kaggle upload and notebook 00 preflight, then actual model training/evaluation.
+  No new training/checkpoint/final-test score/avatar output is implied by package readiness.
+
+## Session 38 - 2026-11-29 - Discover older live operator and fix false stopped indication
+- Found: 08:41 job FAIL/WinError 32 but 08:37 PID 11216 still extracting; complete counts increase.
+  Earlier PID-only launcher receipt and newest-folder monitor missed that older concurrent job.
+- Fixed: shared process-birth-validated operator discovery, live selection then most recent report,
+  duplicate guards on both launch routes, exclusive OS execution lock, qualified package completion.
+- Verified: seven PowerShell regression scenarios PASS, real duplicate launch rejected, all 1,326
+  audited saved features PASS. Active run preserved; four extractor source identities unchanged.
+- Pending: let the older run complete extraction/QC/freeze/preprocess/package. No new model score.
+  Details: inspection_logs/2026-11-29_monitor_duplicate_fix.md. No new ADR or design choice.
+
+## Session 37 - 2026-11-29 - Owner resume confirmed and standalone operating handoff
+- Verified: actual PID 5072 running extract_full; features increasing; resumed 310 tests PASS in
+  53.55 seconds. Existing job preserved. No new extractor/model code or final test execution.
+- Added: read-only watch helper with best-effort beep; actual once and parser PASS. English owner
+  Word guide plus 11-page PDF covering all operating and recovery steps, and refreshed source ZIP.
+- Checked: guide command syntax, DOCX construction, archive payload hashes; all PDF pages inspected.
+  Native Word preview unavailable (80070520), canonical renderer lacks bundled LibreOffice.
+- Delivery: three files saved with durable download identities; prepared helper reported capability
+  unavailable before transfer, then ordered direct create batch succeeded and identities applied.
+- Pending: existing extraction/QC/preprocess/package; user Kaggle upload/training/results and actual
+  avatar comparison. Detailed command/result ledger: inspection_logs/2026-11-29_owner_runbook.md.
+
+## Session 36 - 2026-11-29 morning - Recover reboot-interrupted full extraction
+- Did: Inspected requested operator/full_v1 folders and redacted relevant Windows reboot evidence.
+  Found 310-test PASS, full manifest/split complete, 1,103 saved features and interrupted extraction.
+- Verified: All 1,103 features independently audit PASS; source fingerprints unchanged; copied-fixture
+  corruption tests PASS. Original data/locks unchanged; no training/final evaluation occurred.
+- Implemented: ResumeAndPackage skips finished steps, preserves timing, audits/reuses features;
+  hidden background launcher, live status, read-only monitor and temporary scoped idle-sleep request.
+- Limits: New helpers parse/dry-run/audit tested; actual resumed job not started. Agent Python denied.
+  Underlying unclean reboot cause UNKNOWN. Full freeze/package/model results remain incomplete.
+- Next: Owner runs start_full_v1_background.ps1; monitor status_full_v1.ps1 until real PASS/package.
+
+## Session 35 - 2026-11-29 - Full P00-P16 scope; fix actual manifest failure
+- Did: Delivered complete P16 guide/notebooks, then applied the owner's clarification to all remaining
+  P00-P16 work. Found newer owner Prepare: 304 tests PASS, P02 actual adapter PASS, manifest FAIL.
+- Fixed in source: Bounded Win32 replacement retries preserving old bytes; batched cache checkpoints;
+  six new regressions; one-action PrepareAndPackage. New Python patch/tests NOT_RUN on agent.
+- Measured: 1,342 resumable cache records; original/paired/old-lock hashes unchanged. No complete
+  features/package/training/current final results. Exact external replacement-denial cause UNKNOWN.
+- Decided: No new design/ADR; existing bulk authorisation applies. No repeat per-part go.
+- Next: Owner normal terminal runs PrepareAndPackage; inspect actual recovery and package evidence.
+
+## Session 34 - 2026-11-29 - Accept actual owner verification; advance to preparation
+- Did: Read saved owner report/pytest/notebook logs. MEASURED 304 passed in 51.35s; Python, CLI,
+  ten notebook schema/cell-compilation checks PASS. Cells were compiled, not executed.
+- Verified: Four protected hashes unchanged; 130 source/config/helper/viewer/notebook files match
+  the delivered source ZIP. Saved acceptance receipt and engineering registry row (eight rows total).
+- Decided: No new design decision or ADR. Existing ADR-0047 authorises the pending preparation.
+- Problem: Agent Python remains permission-denied; normal owner terminal has measured working Python.
+- Pending: Full features/QC/freeze/preprocess, package, Kaggle runs/metrics/videos and actual review.
+- Next: Owner runs tools/run_full_v1.ps1 -Action Prepare; inspect its real logs before packaging.
+
+## Session 33 - 2026-11-28 - Full-study source, notebooks and operator handoff
+- Did: Continued the interrupted P02-P13 batch; implemented remaining CLI/freeze/final/reference/
+  common VRM recording plus optional UI and strict feature-only package/return transport; wrote ten
+  operational notebooks and the PC/Kaggle/resume/demo guide. Added synthetic engineering regressions.
+- Decided: Owner asked to retry access and finish all parts; ADR-0047 extends implementation through P16.
+- Measured: Ten notebook JSON files valid; both viewer JS syntax checks PASS; five native checks PASS;
+  Git diff whitespace exit zero; four protected original/paired/legacy-lock hashes unchanged.
+- Problem: Agent Python launch denied. Operator Verify FAIL at launch; no current pytest, notebook
+  cell execution, full extraction/training/test scoring, actual feature package or browser playback.
+- Deferred by actual runtime: Complete extraction, measured models/metrics/videos and actual Kaggle
+  preflight. No install/download/upload/commit/push or human-review outcome invented.
+- Next: Owner runs tools/run_full_v1.ps1 -Action Verify; repair real failures then Prepare and Package.
+
 > The running memory of the project. **Newest entry at the top.** One short entry per session.
 >
 > Template for each entry:
@@ -14,7 +124,286 @@
 
 ---
 
-## Session 11 (continued) — 2026-11-11 — Canonical version layout published
+## Session 32 - 2026-11-28 - Resolve Git stderr false failure; complete P01 checks
+- Did: Inspected owner saved run: MEASURED 266 pytest tests passed in 44.72s, Python/imports/
+  snapshot PASS. Original wrapper stopped on Git CRLF stderr warning; independent Git exit was 0.
+- Fixed/tested: Added native-result capture and exit-code handling for the Git step; five PS/native
+  regressions PASS, preserving true nonzero/launch/whitespace failures. First helper test exposed
+  a local LASTEXITCODE shadow; corrected scope, rerun passed. No Python code changed this step.
+- Evidence: Original FAIL verification JSON preserved. Fresh 100-source-payload archive verified;
+  completion_20261128/completion.json records cumulative PASS, with full wrapper replay NOT_RUN.
+  Owner tested Python files/configs unchanged; protected workbook/old-lock hashes unchanged.
+- Decided: No new design/ADR. P01 acceptance follows its approved checks; P02 still needs its go.
+- Deferred: P02/data/features/models/full notebooks/package; all dependency/cloud/Git mutations.
+- Next: Report P01 completion and request P02 go for the paired-source adapter/validation export.
+
+## Session 31 - 2026-11-28 - Fix empty-B1 logger after owner suite result
+- Did: Read saved owner verification/pytest logs: MEASURED Python/imports PASS, 265 passed and
+  one failed in 50.82s. Located KeyError at the one-clip B1-empty summary/logging boundary.
+- Fixed: Empty B1 summary retains error keys as NaN, zero availability/coverage and no fake motion;
+  logger prints unavailable and coverage. Existing one-clip integration test and P01 regression
+  assertions strengthened. No change to safe-candidate exclusions or saved research scores.
+- Decided: No new design decision; current P01 approval covers the correction.
+- Broke / problem: Post-fix focused attempt failed before Python starts in the assistant runtime.
+  Owner run demonstrates its normal PC environment works; post-fix test outcome remains UNKNOWN.
+  An initial tracking patch missed wrapped context; corrected patch succeeded.
+- Deferred: Acceptance until owner rerun; P02/later implementation and external/dependency/Git actions.
+- Next: Rerun tools/verify_p01.ps1 on the owner PC and inspect actual verification/logs. Earlier
+  v2 archive remains a pre-fix historical snapshot; use updated repository files for the rerun.
+
+## Session 30 - 2026-11-28 - Plan accepted; P01 foundations implemented, runtime incomplete
+- Did: Owner supplied go after the Kaggle explanation and plan/P01 prompt. Implemented LF/binary
+  attributes, current-source snapshot/hash helpers and CLI, per-seed preserving registry/status
+  checks, Names-source nonblocking policy API, safe B1 empty-pool coverage and final-state hash order.
+  Added focused Python regressions, local verification helper, state ignores and command report.
+- Decided: ADR-0045 approves proposal 06 and P01 only; later step/action gates remain. No plan
+  reapproval needed for current P01 correction/verification. Original source/historical results preserved.
+- Broke / problem: Existing Python/uv trampoline permission failures prevented imports/pytest. Default
+  uv cache failed first; ignored cache did not fix interpreter launch. Runtime locator/managed Node
+  failed; native PowerShell/Node available. Existing suite attempt failed before pytest execution.
+- Verification: PowerShell syntax and git whitespace checks PASS; protected workbook/locks unchanged.
+  Created PowerShell/.NET source review snapshot: MEASURED 98 source files, payload hashes verified,
+  dirty=true honestly recorded. Python snapshot command/tests remain NOT_RUN, not PASS.
+- Deferred: P01 runtime acceptance; P02 data adapter and later features/models/notebooks/package;
+  all installs, model/data downloads, uploads, video copies and Git mutations.
+- Next: Deliver source/review files and exact owner-PC verification command. Inspect actual logs and
+  resolve P01 failures under existing go; only then request the next implementation step.
+
+## Session 29 - 2026-11-28 - Original front structure and actual VRM report outputs
+- Did: Owner requested another report rebuild with exact cover/approval/declaration alignment,
+  genuine output screenshots under versions and at least 65 pages (previous maximum 70 retained).
+  Re-read the latest supplied template and retrieved its exact bytes. SHA-256 matches the local
+  original: 3fa0d0ecf193001279890d9275496547ae50dc61abf9a9a8b2cfcbfd4825b774.
+  Reconstructed the original front paragraph sequence including blank lines, centred signature
+  blocks and justified declaration. Author names/IDs now share common aligned columns.
+- Outputs: Loaded five existing frozen k400 test motion exports through the original VRM renderer;
+  saved 15 actual unmirrored canvas captures under versions/report_captures/2026-11-28/. Five
+  report plates pair a real VRM render with the same frame of the original skeleton/reference video.
+  Added one temporal comparison, a separately labelled current rig-diagnostic table and analysis.
+  Final PDF: 68 pages, 22 figures, 19 tables, 17 references. Full Overleaf folder/ZIP rebuilt.
+- Verification: All 68 PDF pages rendered and inspected; no missing refs/cites/inputs, unbalanced
+  TeX braces/environments or out-of-margin text. All 15 captures and source motion hashes match.
+  Original result scores were not recomputed. Archive CRC and all manifest hashes PASS.
+- Broke / problem: Existing viewer first failed on HTTP 304. A report-only localhost server disables
+  conditional caching; original project viewer/code remains unchanged. Native Word app approval
+  timed out. Built-in TeX compiler unavailable; no offline bundle. Cross-renderer pixel identity
+  and successful XeLaTeX compilation are not claimed. An unrendered native companion is internal,
+  excluded from the requested PDF/LaTeX deliverables. Corrected previously unfilled native tabbed
+  author placeholders while checking the source template.
+- Decided: Report/rendering work directly authorized, including model execution if needed. Existing
+  saved motions sufficed; no training, new ML prediction or final-test scoring was run. Rendering
+  round-trip diagnostics are current engineering checks, separate from frozen ML results.
+- Deferred: All proposal 06/P01 gates, dataset/model changes and external dataset/Git actions.
+- Next: Deliver revised PDF/ZIP and retain actual captures. Do not infer implementation approval.
+
+## Session 28 - 2026-11-28 - Original-template report revision, 65 pages
+- Did: Owner required the exact original CSE498R template format, real output images and 60-70
+  pages. Inspected the original DOCX OOXML and report-related project output inventory. Revised
+  CSE498R_LaTeX_project to five chapters, 21 figures, 18 tables, 17 references and a verified
+  65-page PDF. Included eight untouched experiment plots, five saved-video frame plates and two
+  preparation previews with source/image hashes. The editable DOCX retains all 53 original style
+  definitions, defaults and page geometry. No new appendices or abbreviations page were added.
+- Decided: Formatting/length revision directly authorized by the owner; no new model decision.
+  Retained the source template's literal Chapter 5 subsection labels 8.1-8.3. Actual output images
+  are distinguished from diagrams and preparation screenshots; saved skeletons are not VRM captures.
+- Broke / problem: Built-in TeX compiler request failed; offline TeX bundle unavailable. Word
+  COM export failed (80070520). PDF is separately typeset with measured template settings; exact
+  Word/TeX/PDF rendering identity is not claimed. Initial missing xcolor, inherited placeholder
+  colors, signature styling and a dangling appendix reference were corrected. fontTools was absent;
+  the installed ReportLab font parser performed the glyph check without an installation.
+- Verification: 60-70 page requirement PASS; all 65 pages rendered and reviewed; zero missing
+  inputs/refs/citations, unbalanced TeX environments/braces or out-of-margin text. Image hashes,
+  DOCX style/default/geometry equality, ZIP CRC and all manifest payload hashes PASS. TeX was
+  statically audited independently but not compiled successfully. Evidence values checked against
+  saved artifacts; no new ML training/inference/final evaluation or project source change.
+- Deferred: Full-data implementation, external dataset actions and Git actions remain unchanged.
+- Next: Deliver revised PDF/Overleaf ZIP. Earlier proposal 06/P01 approval handoff remains pending;
+  report delivery does not authorize that implementation.
+
+## Session 27 - 2026-11-28 - CSE498R report and Overleaf source
+- Did: Owner explicitly requested a complete report without clarification questions. Read the
+  supplied CSE498R template and CSE499 LaTeX metadata; audited current code, saved k400 results
+  and literature analyses. Created CSE498R_LaTeX_project with five chapters, three appendices,
+  nine figures, ten tables, 17 references and a 46-page separately typeset PDF.
+- Decided: No model/design acceptance or proposal 06 approval. Report production was authorized
+  independently. Historical G0 metrics, damping, failed test-access attempt and pending human
+  validation are preserved; the prepared synthetic-pair extension is not reported as trained.
+- Broke / problem: Local Tectonic could not compile because the offline resource bundle was
+  absent; no dependency was installed/downloaded. ReportLab produced the PDF from the same
+  manuscript. LaTeX structural checks passed; actual XeLaTeX/Overleaf compilation is unverified.
+  Initial report-builder syntax/TOC-page-type errors and one missing equation glyph were fixed.
+- Deferred: Full-data implementation, model experiments, external dataset actions and Git actions.
+- Next: Deliver report PDF and Overleaf ZIP. Resume the prior proposal 06/P01 approval handoff
+  only when the owner requests that implementation; do not treat report delivery as approval.
+
+## Session 26 - 2026-11-28 - Kaggle owner walkthrough before plan approval
+- Did: Inspected actual notebook locations and proposal 06 delivery/runtime contracts; created an
+  English walkthrough for data preparation, notebook order, saved outputs/resume, return and demo.
+- Decided: No new design decision or plan approval. Owner requests explanation before approval.
+- Broke / problem: rg unavailable; used native PowerShell. Historical kaggle/notebooks path absent;
+  actual older notebooks found in versions/k400/notebooks. One tracking patch failed atomically;
+  readback confirmed unchanged files and targeted correction succeeded. Direct official docs had
+  no readable body; official-domain search provided input/private-dataset/saved-run explanations.
+- Deferred: Full_v1 notebooks/package implementation and all model/dependency/cloud/Git actions.
+- Next: Explain in Banglish, then request one plan/P01 approval as the owner explicitly asked.
+
+## Session 25 - 2026-11-28 - Full consolidated plan supplied now
+- Did: Drafted complete proposal 06 on the owner's request for everything together, including all
+  part contracts, current/proposed commands, models, evaluation, Kaggle workflow and risks/timeline.
+- Decided: ADR-0044 replaces further serial questions with one consolidated plan review. Optional
+  defaults/settings are proposals, not new accepted architecture decisions.
+- Broke / problem: Initial tracking patch missed a wrapped line; readback confirmed no partial
+  changes, targeted patches succeeded. Gradio direct guide fetch failed; official repo/search used.
+- Deferred: All new model/data/runtime work, actual review, dependencies and external actions.
+- Next: One owner plan review; after approval/P01 go implement only that step with real checks.
+
+## Session 24 - 2026-11-28 - Owner-only private package scope accepted
+- Did: Recorded package contents/audience choice; inspected existing text/gloss input routing and
+  primary direct-versus-stacked model reference; updated Phase 2 discussion/tracking.
+- Decided: ADR-0043: private owner-only derived feature/text/metadata/code package. No actual
+  upload, sharing/access change or package verification is claimed.
+- Broke / problem: None in this inspection/documentation step. Extra ablation runtime UNKNOWN.
+- Deferred: Model/data/code implementation, training, package export/upload and actual human review.
+- Next: Choose optional direct-input ablation scope; recommend main route/core comparison only,
+  alternative adds Model-B-only direct-input training with three seeds. Optional UI follows.
+
+## Session 23 - 2026-11-28 - BdSL reviewer availability reported
+- Did: Recorded owner availability answer; inspected feature-schema/privacy source for the next
+  concrete private Kaggle contents/audience discussion; updated tracking and Phase 2 record.
+- Decided: ADR-0042 records an available BdSL-competent reviewer, OWNER-REPORTED. No completed
+  review, verified qualification, reviewer identity or model result is claimed.
+- Broke / problem: Two ledger-format patches missed context/hunk order; readback and a targeted
+  ordered correction succeeded. No source/data failure; actual package not built/audited.
+- Deferred: Review itself/protocol, code/data implementation, training, proposal 06 and external actions.
+- Next: Clarify planned feature/text/code categories and owner-only versus approved-team private
+  package access, with any restrictions; actual upload remains a later concrete-package approval.
+
+## Session 22 - 2026-11-28 - Complete-sequence strategy accepted
+- Did: Recorded owner length-handling choice; updated Phase 2 discussion/tracking and next question.
+- Decided: ADR-0041: complete sentence/video pairings, length-aware batching/masks and smaller
+  batches for long clips; no arbitrary cuts or silent truncation. Exact settings remain later work.
+- Broke / problem: None in this documentation step. Full-data runtime/memory still UNKNOWN.
+- Deferred: All code/data/model/render implementation, training, proposal 06 and dependency/Git actions.
+- Next: Ask actual BdSL-review versus Bangla-text-review availability; no review is claimed and
+  missing reviewers do not block other authorised engineering.
+
+## Session 21 - 2026-11-28 - Avatar output accepted; long-sequence discussion
+- Did: Recorded rendering choice, inspected actual caps/batching and audited saved manifest durations.
+  Updated Phase 2 record/tracking with full-sequence versus aligned-segmentation recommendation.
+- Decided: ADR-0040 confirms VRM avatar/common model-panel settings, real reference and skeleton debug.
+  No generated-human pipeline or sequence-length policy selected.
+- Broke / problem: One functions authoring call had a JavaScript syntax error before any nested tool
+  executed; corrected call succeeded. No data/code/runtime test failure or mutation.
+- Deferred: All model/data/render implementation, training, proposal 06, dependencies and publication.
+- Next: Owner chooses full sentences with length-aware batching (recommended), or a separate aligned
+  segmentation task. Full-data runtime/memory and alignment effort UNKNOWN.
+
+## Session 20 - 2026-11-28 - Recommended core model families accepted
+- Did: Recorded owner model choice; updated Phase 2 discussion/tracking. Inspected actual viewer/
+  skeleton-export source and primary rendering references for the next discussion topic.
+- Decided: ADR-0039: Model B + attention BiGRU + compact Progressive Transformer adaptation,
+  with B0/B1 additional; Model A separate and three seeds retained. Exact implementation still pending.
+- Broke / problem: An initial multi-file documentation patch failed because a wrapped text anchor
+  did not match; readback confirmed no partial change, then a targeted patch succeeded. No runtime test.
+- Deferred: All model/data/render implementation, training, proposal 06, dependencies and publication.
+- Next: Clarify intended rendered video; recommend existing VRM route with fair panels/skeleton and
+  real reference. Generative-human pipeline would be a separate owner scope decision, not assumed.
+
+## Session 19 - 2026-11-28 - Kaggle quota recorded; concrete model recommendation
+- Did: Read active handoff/history and relevant source/saved runs; checked primary model/docs sources.
+  Updated Phase 2 discussion with three-core/four-model options, evidence limits and ESTIMATE quota caps.
+- Decided: ADR-0038 records owner-reported 30h available of 30h. No model family selected by owner.
+- Broke / problem: Two assumed source/config paths were absent and corrected to models/train_gloss2motion.py
+  and configs/base.yaml. Kaggle docs direct text empty; official-domain search supplied session-cap text.
+  Current GPU/throughput and full-data training time remain UNKNOWN.
+- Deferred: All model/data implementation, training, new evaluation, proposal 06 and dependency/upload/Git actions.
+- Next: Owner chooses three core learned models (Model B, attention BiGRU, compact PT adaptation) or
+  four with frozen BanglaBERT-small. B0/B1 additional, required seeds retained; options remain proposals.
+
+## Session 18 - 2026-11-28 - One-week window confirmed
+- Did: Read active handoff/protocol/history/milestones and relevant discussion/tracking notes;
+  recorded the owner's deadline answer and updated Phase 2 discussion/tracking.
+- Decided: ADR-0037: owner has one week. ESTIMATE calendar endpoint around 2026-12-05;
+  exact institutional due date/cutoff UNKNOWN. No architecture or evaluation shortcut selected.
+- Broke / problem: None in this documentation step; training duration and current quota unmeasured.
+- Deferred: Model selection/training, proposal 06, datasets and dependency/publication actions.
+- Next: Ask current Kaggle GPU availability and remaining quota (G3), one topic, then assess models.
+
+## Session 17 - 2026-11-28 - Model-count recommendation accepted
+- Did: Read active handoff/protocol/history/milestones and relevant Phase 2/question/decision notes;
+  recorded the owner's recommendation acceptance and updated discussion/tracking.
+- Decided: ADR-0036: existing Model B counts within the requested three/four learned motion models;
+  B0/B1 remain additional baselines. No remaining architecture or final count selected.
+- Broke / problem: None in this documentation step. Current deadline and compute quota UNKNOWN.
+- Deferred: Model selection/training, proposal 06, datasets and all dependency/publication actions.
+- Next: Ask G6 actual submission/defense deadline, one topic; current Kaggle constraints follow.
+
+## Session 16 - 2026-11-28 - Synthetic paired workbook and Phase 2 update
+- Did: Created the owner-requested separate paired workbook/CSVs, duplicate-aware draft split,
+  complete near-copy review list, random sample, provenance and independent saved-file verifier.
+  Updated PHASE2_DISCUSSION_PLAN.md, rules and tracking. MEASURED: 5,010 rows, 1,548 expanded,
+  3,462 same_as_gloss, zero blanks; train/val/test 4,051/583/376. Source/old test-lock hashes unchanged.
+- Decided: ADR-0035 records owner B answer and latest no-blank/near-copy rule, superseding earlier
+  nonidentical-only and blank-uncertain instructions. Inputs are synthetic; report both types separately.
+- Broke / problem: Managed dependency/node tools and venv Python were unusable; used existing bundled
+  Node/artifact-tool without installation. Corrected ambiguous tense rewrites conservatively and a
+  CSV whitespace-quoting bug found by independent readback; final saved-file checks PASS.
+- Deferred: Video/human review, all model integration/training/metrics, unknown shared-segment QC,
+  final study freeze, proposal 06, dependencies, uploads and Git publication. No model experiment ran.
+- Next: Continue Phase 2 on motion-model comparison scope; deadline and current Kaggle resources
+  remain UNKNOWN. See test_log and the exact paired-dataset command ledger for evidence.
+
+## Session 15 - 2026-11-28 - Phase 2 opened; source/gloss topic
+- Did: On "Phase 2 go", read the active protocol/handoff/history/milestones and current rule,
+  progress/requirements/G24 notes. Opened the first discussion topic and updated tracking.
+- Decided: No new dataset/model/evaluation design. FinalSheet2 real-gloss designation remains
+  settled; only availability of a distinct paired normal-Bangla source is being asked.
+- Broke / problem: None; no runtime code/test executed.
+- Deferred: Further topic choices, implementation, proposal 06, dependencies and publication.
+- Next: Owner answers whether separate paired Bangla text exists (path/column if available).
+  Continue Phase 2 one topic at a time without asking for phase permission again.
+
+## Session 14 - 2026-11-28 - Phase 1 fix-first assessment
+- Did: On "Phase 1 go", reviewed active instructions and targeted source/saved-artifact evidence.
+  Created PHASE1_FIX_FIRST_2026-11-28.md with thirteen proposed fixes, impact and ESTIMATE/UNKNOWN
+  effort; updated tracking, technical open findings and exact inspection command records.
+- Decided: No new model/data/evaluation decision. The owner authorised assessment only; ADR-0032
+  to ADR-0034 remain authoritative. No new ADR merely for beginning Phase 1.
+- Broke / problem: Found an unsafe B1 fallback (historical impact UNKNOWN), inference/token caps,
+  global/version registry mismatch, old packager feature exclusion and state-event/hash ordering.
+  A whole-document current_task patch failed to match its historical text; a targeted update retained
+  history and added the new authoritative handoff instead. No implementation file changed.
+- Deferred: All fixes/runtime tests, model discussion/selection, full-data runs, proposal 06,
+  dependencies and publication. Compute/review effort remains UNKNOWN where not benchmarked.
+- Next: Owner OK for Phase 2; recommended first topic is G24/F02 input-text versus gloss mapping.
+
+## Session 13 - 2026-11-28 - Owner rule amendments and Phase 0 full-dataset inspection
+- Did: Inspected the repository, ADRs through 0031, proposals 03/04/05, pilot report, current source and
+  saved experiment artifacts. Read FinalSheet2 schema/IDs, matched all video filenames, checked
+  manifest/split hashes, main k400 provenance and feature/notebook inventories. Updated rules and
+  tracking; created PROGRESS.md, the English workflow requirement record, exact command ledger and
+  header-only ignored work/registry.csv. Historical experiment registries/artifacts were retained.
+- Decided: Owner-designated FinalSheet2 Names/Index is the real corpus gloss source (ADR-0032);
+  inherited blockers no longer gate authorised work while current explicit phase/action approvals
+  remain (ADR-0033); full-dataset workflow/language/tracking requirements recorded (ADR-0034).
+  No architecture, new split or training schedule selected.
+- Broke / problem: Two inspection assumptions used absent directories: k400 features are split by
+  train/val/test, not feat_ver; configs are in base/data/env, not configs/model. Both were corrected
+  by inspection. No runtime test result is claimed. Several older docs are stale or have corrupted text.
+- Deferred: All implementation, full runtime tests, model feasibility discussion, proposal 06,
+  dependency/model actions, uploads and Git publication. Expert evaluation remains missing evidence,
+  not an administrative prerequisite.
+- Next: Owner instructs continuation to Phase 1; present fix-first list with evidence/impact/proposed
+  fix/time, then wait before Phase 2.
+
+## Session 12 - 2026-11-28 - Project status review
+- Did: Read the current handoffs, recent history, milestone board, open-question titles, version/run guides and recorded test evidence. Confirmed the pilot50/k400 validation demo logs and k400 results/notes files exist; summarized the completed experiment and remaining validation work for the owner.
+- Decided: No new design or implementation decision.
+- Broke / problem: No new runtime result; the recorded 238-pass suite was run before cleanup.
+- Deferred: Python/tests/demos, real gloss review, expert validation, model improvements, larger experiments and final paper work.
+- Next: Owner runs `uv run pytest -q` in the existing offline/no-sync environment per `versions/RUN_AND_SHOW.md`, shares the full output, then chooses the next research task.
+
+## Session 11 (continued) - 2026-11-11 - Canonical version layout published
 - Did: The owner approved a scoped commit/push. Added selective ignore rules for local version data, features, checkpoints, run/demo state, shared indexes/model assets, and updated the current layout/publishing docs. Committed the reviewed source, tests, notebooks, docs, safe aggregate summaries, and path migration as `bf24f6f`; pushed to `origin/main`. Protected artifacts were excluded; workspace `AGENTS.md` remains untracked.
 - Decided: The approved public scope does not include raw videos, derived feature files, checkpoints, model assets, full dataset indexes, or private run/demo state.
 - Broke / problem: No post-cleanup test run was performed; the owner-reported 238-pass suite predates cleanup.

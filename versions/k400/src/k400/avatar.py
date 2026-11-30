@@ -45,13 +45,16 @@ def export(cfg: dict, n: int | None = None) -> dict:
     per_item = pd.read_csv(p["predictions"] / "test_modelB_per_item.csv", encoding="utf-8-sig")
     seed = cfg["kaggle400"]["seed"]
     order = sorted(per_item["index"].astype(int), key=lambda i: hashlib.sha256(f"{seed}|avatar|{i}".encode()).hexdigest())[:n]
-    out = []
+    out, skipped = [], []
     with k4.final_test_access("avatar export after the final lock (no scoring)"):
         man = k4.read_split_manifest(cfg, "test").set_index("index")
         train_man = k4.read_split_manifest(cfg, "train").set_index("index")
         g0_test = k4.read_g0(cfg, "test").set_index("index")
         for i in order:
             row = per_item[per_item["index"] == i].iloc[0]
+            if pd.isna(row["B1_source_index"]):
+                skipped.append({"index": i, "reason": "B1 unavailable: no unrelated training candidate"})
+                continue
             gt = clip_motion(p["features"]["test"] / f"{i}.npz", cfg["gloss2motion"]["max_gap"])
             with np.load(p["features"]["test"] / f"{i}.npz") as z:
                 names = [str(x) for x in z["blendshape_names"]]
@@ -96,5 +99,5 @@ def export(cfg: dict, n: int | None = None) -> dict:
             out.append({"index": i, "sentence": info["sentence_norm"], "b1_source": b1_src, "folder": str(d)})
     atomic_write_text(p["avatar"] / "README.md", "# Avatar exports (test sentences)\n\n" + LIMITATIONS + "\n" + "\n".join(
         f"- `{o['index']}/`: {o['sentence']} (B1 source {o['b1_source']})" for o in out) + "\n")
-    return {"exported": out, "viewer": "Serve the project root and open web/avatar_viewer/ with "
+    return {"exported": out, "skipped": skipped, "viewer": "Serve the project root and open web/avatar_viewer/ with "
             "?demo=/versions/k400/outputs/avatar/<Index>/ (see versions/RUN_AND_SHOW.md)"}

@@ -117,7 +117,7 @@ function solve(bones, ft, rest, w) {
   return local;
 }
 
-class Panel {
+export class Panel {
   constructor(vrm, motion) {
     // Rest directions and rotations are measured once, before any pose is applied.
     this.vrm = vrm; this.motion = motion; this.rest = measureDirs(vrm); this.restQ = worldQuats(vrm);
@@ -173,7 +173,7 @@ class Panel {
   }
 }
 
-async function loadVRM() {
+export async function loadVRM() {
   const loader = new GLTFLoader();
   loader.register((p) => new VRMLoaderPlugin(p));
   const gltf = await loader.loadAsync(vrmUrl);
@@ -279,4 +279,6 @@ async function main() {
   };
 }
 
-main().catch((e) => { state.error = String(e); statusEl.textContent = `Error: ${e.message || e}`; console.error(e); });
+if (!params.has('comparison')) {
+  main().catch((e) => { state.error = String(e); statusEl.textContent = `Error: ${e.message || e}`; console.error(e); });
+}

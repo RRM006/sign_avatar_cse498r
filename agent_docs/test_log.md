@@ -1,5 +1,180 @@
 # test_log.md — What Was Tested + Results
 
+## 2026-11-30 - Documentation-only session close; Kaggle repair/V2 NOT_RUN
+
+- OWNER-REPORTED: neither `KAGGLE_TRANSPORT_REPAIR_20261129` nor
+  `KAGGLE_READY_V2_20261129` has been run on Kaggle. Do not infer repaired preflight success.
+- INSPECTED with PowerShell `Get-Content` / `Get-ChildItem` / `Select-String`: session protocol,
+  current memory/status files, repair README/ledger, V2 README and saved verification records,
+  existing kit/archive locations and registry format. `git status --short` read the existing dirty
+  tree; unrelated work was preserved. `rg` was unavailable, so searches used `Select-String`.
+- HISTORICAL RECORD READ, NOT RERUN: repair ledger reports 14 local transport checks PASS.
+  V2 `VERIFICATION.json` reports 17 local regressions, zero failures/errors, ten notebooks with
+  three code cells compiled each and zero cells executed. It explicitly records cloud/training
+  NOT_RUN, final_test NOT_ATTEMPTED and actual installation NOT_PERFORMED.
+- Previously verified 3,456-feature preparation/package PASS remains prior evidence; no new
+  full feature/package audit was performed for this memory update.
+- Current-session checks are limited to document readback/consistency and existing path presence.
+  PASS: all nine updated documents name both kits, the 2026-11-30 handoff and NOT_RUN status;
+  all eight checked restart paths exist. Targeted `git diff --check -- agent_docs/...` exit 0,
+  with existing CRLF-to-LF notices only. No current runtime-test PASS is claimed.
+  No Python/pytest, notebook cell, GPU benchmark, preparation, training, inference, evaluation,
+  installation, download or upload was run. No final-test attempt or Git commit/push occurred.
+- Updated status files point to current_task.md: paused now; next session follows the owner's
+  new direction, optionally resuming at V2 preflight. No new research metric is recorded.
+
+## 2026-11-29 morning - Recover overnight interruption and validate saved features
+
+- MEASURED owner run 20261129T004353020: 310 pytest tests PASS in 49.60s. This now verifies the
+  previous Windows replacement/cache patch, unlike the older 304-pass evidence.
+- P03 manifest/split PASS: 5,010 rows, 3,456 unique videos, zero per-hash normalized label conflicts;
+  split 4,051/583/376 rows, 3,339 blocks. Source read-only; no model scoring.
+- No final operator verification.json. Last feature 02:58:35 local; Windows System log ID41
+  records an unclean reboot at 02:59:04 and another near 04:02. Exact cause UNKNOWN.
+- Independent installed-Node NPZ/NPY audit: 1,103 files/128,528 frames PASS, 2,353 remain;
+  four extraction code fingerprints verified. Audit report audit_20261129T081028739/feature_audit.json.
+- Five copied-derived-fixture audit checks PASS: valid accepted, truncated ZIP/NaN/bad CRC rejected,
+  original feature unchanged. No original arrays/source recordings modified. Final CRC-enabled
+  full audit: audit_20261129T082246702/feature_audit.json, all 1,103 files PASS.
+- Five PS parser checks PASS; background launcher DryRun PASS (no process/sleep change); status
+  command reports 1,103/3,456 and no active recorded background job. Actual resume NOT_STARTED.
+- Separate native idle-sleep request/release checks both PASS; request released immediately,
+  no persistent power-plan change. This does not prevent a shutdown or reboot.
+- Measured previous timing mean 7.00353s over 1,101 rows, zero saved failure rows. Estimate missing
+  extraction 4.58h at unchanged speed; QC/preprocess/package overhead UNKNOWN.
+- Compared 108 Python/config payloads to previous code bundle: zero differences. Required package
+  distribution metadata found (including matplotlib); importability not newly tested.
+- Agent Python retry still fails uv child spawn (error 5). Four protected workbook/old-lock hashes
+  unchanged. No cloud action, final attempt, install/download or new ML result.
+- New scripts: audit_full_v1_features.ps1, test_full_feature_audit.ps1, start_full_v1_background.ps1,
+  status_full_v1.ps1; operator gains ResumeAndPackage/KeepAwake/live status. Extractor source unchanged.
+- Detailed command/evidence ledger: inspection_logs/2026-11-29_overnight_recovery.md.
+
+## 2026-11-29 - Actual P02 PASS, manifest replacement FAIL, bounded recovery patch
+
+- Inspected newer owner Prepare run work/full_v1/operator/20261129T001658703/verification.json.
+  Pytest MEASURED 304 passed in 47.35s; actual pairs exit zero, P02 status PASS. Manifest exit two:
+  WinError 5 replacing .manifest_cache.json.11344.tmp -> manifest_cache.json.
+- MEASURED actual pairing rows 5,010; types 1,548/3,462; normalized unique glosses 3,378; zero
+  type reclassifications. Four protected workbook/historical-lock hash checks PASS unchanged.
+- MEASURED cache parse: 1,342 saved records, 668,512 bytes, readable, IsReadOnly false.
+  No full manifest/data freeze/features inventory; no extraction/training/final scoring.
+- Agent Python retry still fails uv child spawning, permission denied (error 5).
+- Wrote bounded os.replace retries only for Win32 5/32/33 and batched cache persistence, preserving
+  destination on permanent failure. Six new regression cases NOT_RUN; no claim of a current passing suite.
+- Added PrepareAndPackage action; PowerShell parsing/check result and bundle hashes recorded in
+  agent_docs/inspection_logs/2026-11-29_p00_p16_completion_and_manifest_fix.md.
+- Wrote complete P16 guide/ten-notebook handoff: 13 payloads, 48,024 bytes, ZIP payload hashes PASS;
+  guide handoff is not the feature upload dataset. Guide operation/cloud run NOT_RUN.
+
+## 2026-11-29 - Owner Verify PASS: 304 tests and notebook compilation
+
+- Inspected actual saved owner report/logs under work/full_v1/operator/20261129T000908685.
+- MEASURED pytest: 304 passed in 51.35s, exit zero. Python launch and full CLI help exit zero.
+  Notebook schema/ordinary Python code compilation: PASS, ten notebooks; zero cells executed.
+- All four protected workbook/old split/final-lock hash checks PASS, unchanged.
+- MEASURED comparison to delivered handoff ZIP: 130 source/config/helper/viewer/notebook files,
+  zero changed/missing payloads. No new implementation change was made in this acceptance step.
+- Saved acceptance.json next to the original immutable verification.json. Added engineering-only
+  OWNER_VERIFY_PASS registry record; eight total rows, zero new research runs.
+- Agent Python retry still exits one: uv trampoline failed to spawn child, permission denied
+  (os error 5). Owner terminal availability is independently measured by its successful run.
+- Full source extraction/QC/data freeze, actual Kaggle execution, training, final scoring and human
+  review remain NOT_RUN/NOT_PERFORMED. Next: existing owner-PC operator -Action Prepare.
+- Command ledger: agent_docs/inspection_logs/2026-11-29_owner_verify_acceptance.md.
+
+## 2026-11-28 - P02-P16 source and notebook handoff; runtime acceptance pending
+
+- Commands and real results: agent_docs/inspection_logs/2026-11-28_full_v1_batch.md.
+- MEASURED tools/build_full_notebooks.ps1: ten operational notebook files written and JSON parsed.
+  Record: work/full_v1/notebook_json_checks_20261128.json. Python cell compilation/execution NOT_RUN.
+- MEASURED node --check web/avatar_viewer/viewer.js and comparison_viewer.js: exits zero.
+- MEASURED tools/test_p01_native.ps1: five checks PASS; current dated native_checks JSON retained.
+- MEASURED git diff --check: exit zero with existing CRLF warnings, no whitespace failure.
+- MEASURED tools/run_full_v1.ps1 -Action Verify: FAIL at python_launch, actual uv error 5
+  permission denied. Report work/full_v1/operator/20261128T235015989/verification.json.
+  Pytest and later operator commands did not run. No passing batch suite is claimed.
+- Same report verifies four protected source/paired workbook and k400 split/final-lock hashes unchanged.
+- Fresh saved-XLSX/CSV verifier PASS: MEASURED 5,010 rows, no blank inputs, type counts
+  1,548 expanded / 3,462 same_as_gloss; 100 review samples, 3,456 video hashes, 3,339 blocks.
+  No actual meaning/video review or model metric was generated.
+- New full-study tests written, NOT_RUN: pair mapping/copy type, connected leakage/exposure groups,
+  final-only data access, feature schema/privacy/transport, train-only masked scaler, complete buckets,
+  all motion families/backward/native length, causal decoder/counter, derivatives/units/block CI,
+  once-only attempt, exact/unavailable semantic references and checkpoint resume equivalence.
+- No research training, final evaluation, feature extraction, human review, model/dependency download,
+  upload or public Git action occurred. P01's historical 266-pass result predates the new Python code.
+- Final handoff ZIP: MEASURED 137 payloads, 399,244 bytes, every archived payload size/SHA PASS;
+  SHA-256 8c45210240043a1d8a208eba84b679fd3c64a29ae6253b54fe6846941f115cb5.
+  Source/notebooks only; feature package NOT_CREATED. Global registry now seven rows including
+  one new engineering-only handoff record; zero new research runs. Final four protected hashes match.
+
+## 2026-11-28 - Git warning wrapper fix and cumulative P01 completion
+
+- MEASURED saved owner verification_20261128T215430580: Python/environment/source snapshot
+  PASS; pytest 266 passed in 44.72s. Original wrapper FAIL occurred on Git CRLF stderr warning.
+- Independent Git check exited 0. New native-capture helper logs stderr and uses real exit status.
+  Initial helper regression found LASTEXITCODE local shadow; corrected scope and all five PS/native
+  checks passed, including real whitespace error returning nonzero (observed exit 3).
+- No Python code changed after the passing suite. Compared original source manifest to live files:
+  only verify_p01.ps1 changed among its 98 payloads; two new PS helpers separately tested.
+- Source snapshot now pins 100 current payloads; all archived payload hashes verified. SHA-256
+  6b454c58214d47d3ab01d0be14bf28860d20d49e45f933f8fadf70f684782aaf.
+- Protected original/paired workbook and split/final locks unchanged; original FAIL report retained.
+  completion_20261128/completion.json PASS is cumulative component evidence; full wrapper replay
+  after fix NOT_RUN. No passing replay or model result is claimed; no extra Python suite rerun.
+- Exact commands/outcomes: inspection_logs/2026-11-28_p01_git_warning_fix.md.
+
+## 2026-11-28 - Owner P01 suite failure and empty-B1 logging correction
+
+- MEASURED saved owner run work/full_v1/foundation/verification_20261128T213930353/:
+  Python launch/environment PASS; pytest 265 passed, one failed in 50.82s.
+- Failure: tests/test_gloss2motion.py::test_overfit_one_clip_and_outputs. Safe B1 pool is empty,
+  evaluate_all omitted mpjpe_body in the empty summary, and final logging raised KeyError.
+- Fix: preserve the metric schema with NaN for unavailable results; print B1 unavailable and
+  available/total counts. Strengthened existing one-clip and empty-coverage regression assertions.
+- Post-fix focused command attempted; assistant interpreter exited 1, permission denied before
+  pytest started. Post-fix tests remain NOT_RUN here. No successful rerun inferred from the patch.
+- Exact commands and outcomes: inspection_logs/2026-11-28_p01_b1_logging_fix.md.
+- Source/paired/old-lock preservation checked separately; no real-data training/test scoring,
+  installation, model/data download, upload, video copy, commit or push by this correction.
+
+## 2026-11-28 - P01 implementation; Python runtime acceptance incomplete
+
+- Consolidated delivery built/verified: 20 payloads plus manifest, MEASURED 896,198 bytes, SHA-256
+  4e5698ced45a09546777a1681106cf927faf55598dba3f3cad7585a0ff21d3e4.
+  A final doc patch missed wrapped progress context; readback confirmed no partial change,
+  corrected patch succeeded. No source/runtime result was changed by the patch correction.
+- The first bundle is superseded: final readback caught a manually copied split-lock hash typo
+  in its report/check constant. Actual hashes still equal initial measurements. Corrected the report,
+  switched the check to recorded initial values and built a fresh v2 bundle; no source/lock edit.
+- Final strict retry exit 0: protected hashes, source/archive/98 live payloads, registry history,
+  current ADR references, ignored state and git diff --check PASS. Corrected v2 bundle: 896,655 bytes,
+  20 payloads plus manifest, SHA-256
+  7db1ba02898d731c836bb76caf2b45dc2119c8d6f0fe1890f8915ff2e0d6965f.
+  Python acceptance remains INCOMPLETE; no ML test/metric substituted for these filesystem checks.
+
+- Owner go after the walkthrough records plan/P01 approval (ADR-0045). Implemented source/hash/
+  registry/policy/B1/state-order foundations and added focused regressions; later trainers pending.
+- MEASURED: PowerShell scripts parse; strict git diff --check passed; source/paired workbook and
+  historical split/final-test locks unchanged. New state paths ignored, Python LF attributes and
+  workbook binary treatment checked. No Git staging/renormalisation/commit.
+- Existing Python/uv launch failed (permission denied, os error 5; default cache first failed
+  os error 183). Direct base Python denied; py launcher found no installed Python. Configured
+  runtime helper/managed Node failed. No install or security/ACL change attempted.
+- Existing suite attempt via offline/no-sync uv exited 1 before pytest. tools/verify_p01.ps1
+  exited 2 at Python launch and wrote a real failure report. Tests/imports/device inventory and
+  new Python snapshot command are UNKNOWN/NOT_RUN. No passing Python test count is claimed.
+- PowerShell/.NET fallback created source review ZIP: MEASURED 98 allowlisted source files plus
+  manifest, exact archive payload hashes verified. SHA-256
+  7c059f268d3650528c10a626f8870b7a9dbd61f2e4c2dd7a049395b9c0b3504d.
+  New regression file contains 14 test-function definitions, not a collected/passed count.
+- Global registry preserves three report rows plus one engineering attempt; no ML experiment.
+- See P01_IMPLEMENTATION_REPORT.md and the exact command ledger:
+  [P01 commands](inspection_logs/2026-11-28_p01_commands.md). Runtime acceptance remains open.
+- No extraction, real-data training/inference/final scoring, rendering, human review, package
+  installation, model/data download, upload, video copy, commit or push.
+
 > Records what we tested or verified, how, and the result, including failures. This makes progress
 > verifiable.
 >
@@ -13,6 +188,353 @@
 > ```
 
 ---
+
+## 2026-11-28 - CSE498R report source, evidence and PDF validation
+
+- Scope: owner-authorized report creation. Read CSE498R template, supplied CSE499 source metadata,
+  project memory, code/config and historical outputs. Research source PDFs were not processed.
+- Evidence audit: read-only checks matched 18 frozen-experiment hashes and 44 table/figure files;
+  132 rows across the retained CSV/Markdown/TeX representations had no numeric mismatch.
+- Output: 46 PDF pages; five core chapters, three appendices, nine figures, ten tables and
+  17 references. All 15 TeX files have their included files and cited/reference keys available.
+- PDF/source checks: missing inputs 0, missing references 0, missing citations 0, unresolved
+  manuscript markers 0. All pages rendered to PNG; contact sheets and detailed equation/table
+  pages reviewed. Replaced an unsupported quaternion-product glyph. Remaining report strings
+  have glyph coverage in the selected Times New Roman font.
+- Final package checks PASS: balanced TeX environments/braces; out-of-margin PDF text characters 0;
+  51 archive files, CRC and all manifest-listed payload hashes verified. PDF 1,376,910 bytes;
+  ZIP 2,951,220 bytes. The two requested deliverables were saved successfully. A preliminary
+  transfer-helper tools/list network failure occurred before any prepare/write operation.
+- Failures recorded honestly: Tectonic first could not create its default cache; a writable
+  TECTONIC_CACHE_DIR exposed the absent offline TeX bundle. No successful compilation occurred.
+  Initial report-builder quoting and TableOfContents string-page errors were corrected; Unicode
+  console encoding errors were avoided with ASCII-safe JSON output. PDF produced via ReportLab.
+- Corrected review findings: exact extraction order, Model A validation decoding, diversity's
+  reference-motion denominator, masks for diagnostics and explicit hand-energy interpretation.
+- No ML run/test evaluation or new score; no package installation, model download or Git action.
+  Existing pending phase gates remain. Exact generation commands/results are recorded in
+  agent_docs/inspection_logs/2026-11-28_report_commands.md; QA is in ignored work/report_build/qa/.
+
+## 2026-11-28 - Kaggle owner walkthrough and notebook inventory
+
+- Delivery content checks PASS: expected walkthrough topics present; historical notebook count ten;
+  full_v1 notebook/package paths absent; global registry zero model rows; previous review ZIP hash
+  unchanged. Initial composite command hid a diff --check EOF-blank-line failure; corrected it and
+  used an explicit native exit-code check for the strict retry recorded in the ledger.
+
+- Owner requested practical explanation before plan/P01 approval; no implementation permission.
+- MEASURED read-only inventory: ten historical ipynb files under versions/k400/notebooks/;
+  kaggle/notebooks/ absent; proposed full_v1 notebooks and Kaggle package paths absent.
+- Read proposal 06 notebook/package/runtime/render contracts and project memory. Created
+  agent_docs/KAGGLE_OWNER_WALKTHROUGH.md. All new notebook filenames/interfaces remain proposed.
+- rg commands failed because rg is unavailable; PowerShell Select-String/Get-ChildItem used.
+  One multi-file tracking patch missed exact context and made no partial mutations (readback).
+- Official Kaggle search checked dataset privacy, Add Input and clean saved executions. Direct
+  docs returned no readable body. No actual account UI operation or model/data action performed.
+- Exact shell commands/results and checks:
+  [walkthrough inspection ledger](inspection_logs/2026-11-28_kaggle_walkthrough_commands.md).
+- No training, extraction, inference, rendering, human review, experiment, dependency install,
+  project/model payload download, upload, commit or push. Global model registry unchanged.
+
+## 2026-11-28 - Consolidated full proposal 06 and local review bundle
+
+- Owner requested everything together immediately; ADR-0044 supersedes further serial questions.
+  Remaining optional defaults/settings are proposals, not silently accepted decisions.
+- Created research/design_proposals/06_full_dataset_kaggle_execution_plan.md. MEASURED static
+  validation PASS: 18 parts with all 11 required planning fields, 48 balanced code-fence lines,
+  zero trailing whitespace, 62,651 bytes. Existing/proposed command status explicitly distinguished.
+- Inspected source/metrics/normalization/configs, Phase 1 fixes and saved provenance. No current
+  benchmark or model evaluation. Code confirms mixed body/hand/face units; plan reports them
+  separately and proposes mask-aware derivatives and native-duration validation.
+- Primary docs checked for Kaggle, LaBSE, Gradio and reproducibility. Gradio direct page failed;
+  official repo/search used. Kaggle dataset direct text empty; official-domain search used. No
+  account UI action, install, model download, upload or Git mutation.
+- Initial tracking patch failed to match wrapped context; readback showed no partial changes,
+  targeted patches succeeded. Exact commands/results/web outcomes in the consolidated section:
+  [Phase 2 follow-up ledger](inspection_logs/2026-11-28_phase2_followups_commands.md).
+- Created local work/export/BDSL_PLANNING_REVIEW_2026-11-28.zip with plan, existing paired
+  workbook/CSVs/review/split/provenance and README/manifest. MEASURED 11 payloads plus manifest,
+  577,496 bytes, all archive payload hashes match; ZIP SHA-256
+  c0f75c1171d6147beaeb8c43069d514742ea620bd90d0baf98e7c30cae0f2041.
+- Original workbook, paired workbook and historical test-lock SHA-256 matched saved values.
+  No original raw workbook/video copied into bundle; no raw videos/images/face mesh/features/
+  checkpoints or personal reviewer data included. This is a review bundle, not implemented Kaggle code.
+- No new training/extraction/model/video runtime, human review, experiment or metric. Global registry
+  unchanged. Next: one plan review; implement only P01 after plan approval and its owner go.
+- Final delivery readback PASS: plan/amendment references and ZIP hash match; registry zero rows;
+  proposed CLI absent as labelled, ZIP/registry ignored, tracked implementation/source-workbook
+  diff empty; git diff --check exit 0 with existing line-ending warnings. No unapproved runtime action.
+
+## 2026-11-28 - Owner-only private package scope selected
+
+- Owner chose A; ADR-0043 accepts planned derived motion/text/metadata/code categories with private
+  owner-only access. No actual upload, package verification or cloud sharing/access change.
+- Seven shell documentation/source reads exited 0. Exact commands/results in the package section:
+  [Phase 2 follow-up ledger](inspection_logs/2026-11-28_phase2_followups_commands.md).
+- MEASURED source/CLI inspection: Model B text mode uses sentence_norm and gloss mode uses G0;
+  the new synthetic Bangla_Sentence/Names mapping remains unimplemented. No inference run.
+- Read the primary Progressive Transformer abstract for direct/gloss-intermediate configurations.
+  Optional input ablation is PROPOSED, not selected; ESTIMATE planned extra motion runs three
+  (twelve total versus core nine), runtime/benefit UNKNOWN. Main route remains as confirmed.
+- Updated ADR, Phase 2 discussion/requirements, progress/handoff/history/milestones/questions and
+  constitution. No data/code/config/model/viewer change, training/test/video runtime, experiment,
+  metric, human review, installation/download/upload/commit/push or external contact/sharing.
+  Global registry unchanged; optional direct ablation is next, UI choice follows.
+- Final readback PASS: scope references present, registry zero rows, proposal 06 absent, tracked
+  implementation/shared/source-workbook diff empty; git diff --check exit 0 with existing
+  line-ending warnings. No runtime or upload action performed.
+
+## 2026-11-28 - Reviewer availability reported; private package scope discussion
+
+- Owner answered A to actual availability: BdSL-competent reviewer available this week, recorded
+  OWNER-REPORTED in ADR-0042. No completed review, rating or independent qualification check.
+  Human/video review NOT_PERFORMED; existing workbook review fields unchanged.
+- Seven shell documentation/source reads exited 0. Exact commands/results:
+  [Phase 2 follow-up ledger](inspection_logs/2026-11-28_phase2_followups_commands.md), reviewer section.
+- MEASURED code inspection: features/layout.py defines allowed keys and privacy_problems(); extract.py
+  derives facial-expression/head-rotation features. No raw video/feature payload read, privacy check
+  executed or future upload bundle audited. No claim of anonymity or completed package verification.
+- Updated discussion/requirements, ADR/progress/current/history/milestones/questions/constitution.
+  Next scope question: derived feature/text/metadata/code contents and owner-only versus approved
+  team access or restrictions. Actual upload approval comes after a prepared file list/hash review.
+- No reviewer contacted/data shared, implementation/data/config mutation, training/test/video runtime,
+  model metric/experiment, install/download/upload/commit/push. Global registry unchanged.
+- Two ledger-heading authoring patches failed without mutation (blank-line context, then hunk
+  ordering). An additional ledger readback exited 0; corrected ordered patch succeeded. No source,
+  data, review or runtime result was changed; final scope readback remains applicable.
+- Final readback PASS: reviewer/pending-review/package boundaries present; registry zero rows,
+  proposal 06 absent, tracked implementation/shared/source-workbook diff empty; git diff --check
+  exit 0 with existing line-ending warnings. No actual human review or upload was performed.
+
+## 2026-11-28 - Complete-sequence choice recorded
+
+- Owner selected A/Recommended; ADR-0041 confirms complete sentence/gloss/video pairs, length-aware
+  batching/padding/masks and smaller batches for long clips. No arbitrary cuts or silent truncation.
+  Exact sizes/limits/accumulation and runtime fit still pending; no segmentation task selected.
+- Six documentation-read shell invocations exited 0. Exact commands/results:
+  [Phase 2 follow-up ledger](inspection_logs/2026-11-28_phase2_followups_commands.md).
+- Updated ADR, discussion/requirements, progress/handoff/history/milestones/questions and constitution.
+  Next question is actual BdSL versus Bangla-text reviewer availability; no reviewer or review result
+  assumed. Missing review is not an inherited administrative prerequisite to other authorised work.
+- No source data/code/config/viewer/model inspection or mutation, runtime/model test, experiment,
+  new metric, installation/download/upload/commit/push. Global registry unchanged; no new model run.
+- Final readback PASS: decision/next-topic references present, stale pending-length marker absent;
+  registry zero rows, proposal 06 absent, tracked implementation/shared/source-workbook diff empty;
+  git diff --check exit 0 with existing line-ending warnings. No runtime/human review was performed.
+
+## 2026-11-28 - Avatar choice and saved-duration audit
+
+- Owner chose rendering A; ADR-0040 records VRM avatar/common model settings, model labels, real
+  reference and skeleton debug. No generated-human pipeline or length policy selected.
+- Eight shell reads/aggregations exited 0. One functions JavaScript authoring call had a syntax error
+  before any nested tools ran; corrected call succeeded. Exact commands/tool outcomes:
+  [avatar/length ledger](inspection_logs/2026-11-28_avatar_length_commands.md).
+- MEASURED saved manifest all rows: 5,010, duration min/median/max 1.300/6.3515/47.731s; over
+  20/24/30s counts 24/10/2. Distinct stored-hash pool: 3,456, min/median/max 1.300/6.654/47.731s;
+  corresponding counts 16/7/1. Raw videos/workbook not read, decoded, copied or rehashed.
+- MEASURED source/config: 15fps features, base/k400 predicted-length caps 300/360 frames (=20/24s),
+  training batches pad to actual length; historical cap-hit rate UNKNOWN. Full feature counts and
+  GPU memory/runtime UNKNOWN. No benchmark or model/test evaluation was run.
+- Checked official PyTorch batching/padding docs. Complete-sequence batching versus genuinely
+  aligned segmentation is a proposal awaiting owner choice; no invented chunk labels or silent cuts.
+  Corpus duration audit is not final-test model tuning; later length settings use train/validation only.
+- Updated ADR, discussion/requirements, progress/current/history/milestones/questions, constitution,
+  dataset work log and code map. No implementation/config/source-data changes; no experiment,
+  model metric, installation/download/upload/commit/push. Global registry unchanged.
+- Final readback PASS: avatar-choice/duration references and pending sequence boundary present;
+  registry zero rows, proposal 06 absent, tracked implementation/shared/source-workbook diff empty;
+  git diff --check exit 0 with existing documentation line-ending warnings. No runtime test executed.
+
+## 2026-11-28 - Core family selection and rendering-topic inspection
+
+- Owner accepted Recommended/A. ADR-0039 selects Model B + attention BiGRU + compact Progressive
+  Transformer adaptation, B0/B1 additional; Model A separate. Required three seeds retained. No
+  exact hyperparameters/budget caps, new training, model download or proposal 06 approval implied.
+- Eleven documentation/source shell inspections exited 0. Initial mixed-object viewer search output
+  hid match text; direct reads/explicit line output confirmed VRM loader, fixed viewer panels, camera/
+  WebGL renderer and WebM MediaRecorder. Skeleton exporter uses mp4v. No viewer/render test ran.
+- One apply_patch failed to match wrapped text; readback showed no partial change, corrected patch
+  succeeded. This was an authoring error, not a failed data/model test.
+- Read official VRM format and AnimateDiff repository/setup/limitations for the rendering question.
+  No local paper PDF opened, model installed/downloaded or data sent. Extra generative integration/
+  compute and sign-fidelity concerns are unmeasured engineering inferences, not a benchmark.
+- Exact commands/tool outcomes: [selection/rendering ledger](inspection_logs/2026-11-28_model_selection_rendering_commands.md).
+- Updated decisions, discussion/requirements, progress/current/history/milestones/questions and
+  active README/constitution status. No dataset/source-code/config/test/viewer implementation changed.
+  No experiment or model metric to register; next topic is intended avatar versus generated-human
+  video appearance, with accepted avatar scope retained unless the owner changes it explicitly.
+- Final readback PASS: ADR-0039 references present, stale pending model-choice marker absent,
+  registry zero rows, proposal 06 absent, tracked implementation/source-workbook diff empty;
+  git diff --check exit 0. Existing/current documentation line-ending warnings remain; no runtime test.
+
+## 2026-11-28 - Quota snapshot and model-feasibility recommendation
+
+- Owner reports free Kaggle GPU 30h available of 30h (ADR-0038); exact current GPU/VRAM/throughput
+  UNKNOWN. Account snapshot is owner-reported, not independently queried. No model selection yet.
+- Inspected current Model B, trainer, base config, saved k400 run/metric metadata and primary model
+  documentation. Eleven shell invocations exited 0; two had nonterminating path errors, corrected:
+  src/bdsl/train_gloss2motion.py -> src/bdsl/models/train_gloss2motion.py; configs/base -> configs/base.yaml.
+- Exact commands, web queries/pages and outcomes:
+  [quota/model ledger](inspection_logs/2026-11-28_quota_model_recommendation_commands.md).
+- MEASURED code: existing NAR Model B, CUDA/device plumbing, checkpoint/resume and masked
+  position/velocity/duration losses. HISTORICAL MEASURED k400 gloss run training counters by seed
+  42/43/44: 98.7/87.3/77.9 s. These are not a current benchmark, full notebook cost or full-data forecast.
+- Primary sources checked: official PyTorch attention/GRU tutorial, Saunders arXiv abstract/author
+  repository/dependency list, official BanglaBERT repository/small model card, and Kaggle docs.
+  Direct Kaggle docs returned no readable lines; official-domain search supplied session-cap text.
+  No third-party timing/quota assertions used; no paper PDFs in research/papers/ opened.
+- Updated Phase 2 record with PROPOSED core three learned families (Model B, attention BiGRU,
+  compact Progressive Transformer adaptation), four-model frozen-BanglaBERT alternative, fair-input
+  comparison and ESTIMATE quota caps. Full-data timing/quality and feature readiness UNKNOWN.
+- This is discussion evidence only: no code/data changes, new model run, benchmark, model metric,
+  installation, model/data download, upload, commit or push. Global experiment registry unchanged.
+  Model-family choice remains the owner's next question, not an accepted design ADR.
+- Final readback PASS: ADR-0038 and proposal boundaries present; global registry zero rows;
+  proposal 06 absent; tracked implementation/source-workbook diff empty; git diff --check exit 0
+  with twelve existing LF-to-CRLF warnings. No runtime benchmark or new model score was run.
+
+## 2026-11-28 - One-week available-time constraint and tracking
+
+- Owner answered "1 week"; ADR-0037 records the confirmed available window. ESTIMATE calendar
+  endpoint around 2026-12-05; exact institutional cutoff UNKNOWN. No guarantee that the requested
+  full comparison fits without current compute evidence and later benchmarks.
+- Read-only orientation: six shell invocations exited 0. Exact commands/results:
+  [deadline-window ledger](inspection_logs/2026-11-28_deadline_window_commands.md).
+- Updated ADR, Phase 2 discussion/requirements, progress/handoff/history/milestones and questions.
+  Next topic is current Kaggle GPU options/remaining quota; historical October values stay historical.
+- No source-data inspection/change, model/code change, training, evaluation, installation, download,
+  upload, commit or push. No new experiment to register; global registry unchanged.
+- Final readback: documentation references PASS, registry zero rows, git diff --check exit 0;
+  twelve existing line-ending warnings remain. No new technical failure in this step.
+
+## 2026-11-28 - Model-count scope decision and tracking
+
+- Owner accepted the specific count recommendation: existing Model B is included in the requested
+  three/four learned motion models; B0/B1 are additional baselines (ADR-0036). Final families/count
+  are not selected. Next question: G6 actual deadline, then current Kaggle constraints.
+- Read-only documentation orientation: six shell invocations exited 0; no runtime/model test,
+  experiment, source-data inspection, installation, download, upload, commit or push.
+- Exact commands/results: [model-count ledger](inspection_logs/2026-11-28_model_count_scope_commands.md).
+- Updated discussion/requirements, ADR, progress/handoff/history/milestones and open questions.
+  Global experiment registry unchanged; no new experiment exists to register. Deadline/quota UNKNOWN.
+- Final readback: ADR-0036 references present in decision/plan/progress/current/questions; global
+  registry zero rows; git diff --check exit 0 with twelve existing line-ending warnings. No new failure.
+
+## 2026-11-28 - Synthetic paired dataset, draft split and saved-file verification
+
+- Scope: owner explicitly requested paired-data generation during Phase 2. Latest no-blank/near-copy
+  instructions govern (ADR-0035). No model implementation/training or proposal 06 was authorised.
+- Exact command ledger: [paired-dataset commands](inspection_logs/2026-11-28_paired_dataset_commands.md).
+  Builder/verifier inputs and artifacts are in ignored work/paired_dataset/. No new model run rows.
+- Setup: existing Node v24.13.0 and bundled @oai/artifact-tool; existing .NET ZIP/XML and PowerShell CSV
+  tooling. Managed dependency and node-repl tools failed; .venv Python trampoline failed with permission
+  denied. No package installation/download; fallback runtime succeeded. Process inspection via CIM
+  was denied (nonterminating diagnostic). A nested-template authoring call had a JS syntax error before
+  writing any file; corrected authoring succeeded.
+- Generation: assistant-authored conservative grammar templates plus 348 individual entries, not an
+  external API call for each gloss. Retained ambiguous tense/context rather than inferring meaning.
+  Independent human, expert or video review NOT_PERFORMED. Exact serving-model revision UNKNOWN.
+- MEASURED final data: 5,010 rows and unique Index values; 3,414 exact gloss strings; 3,378 normalized
+  glosses; expanded 1,548 rows/1,261 unique; same_as_gloss 3,462 rows/2,117 unique; zero blanks.
+  Review sample: 100 deterministic random unique glosses, 50 per type; reviewer fields empty.
+  Full same-as-gloss list covers all 3,462 rows using Related_Indices.
+- MEASURED draft split: train 4,051 (1,239 expanded + 2,812 same); val 583 (190 + 393);
+  test 376 (119 + 257). Known leakage blocks: 3,339. Independent checks found no crossing by
+  normalized gloss, identical synthetic input, stored video hash, original known group or block.
+  Prior k400/pilot/sample exposure excluded from new proposed test. Unknown shared segments/signers
+  remain limitations. Existing S1/test lock untouched; no new model test score computed.
+- Independent failure and correction: first saved-XLSX/CSV comparison failed at row 1 because
+  PowerShell CSV import trimmed unquoted leading whitespace. Original XLSX gloss had been preserved.
+  Updated derived CSV writer to quote leading/trailing whitespace; rebuilt; complete independent
+  saved-file verification exited 0/PASS. Output: work/paired_dataset/verification_report.json.
+- Source workbook SHA-256 unchanged:
+  15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c.
+  Final paired XLSX SHA-256:
+  5344cff314c2cf1bef3630d540cc083abfb7ec54952907e14db48233672fed15.
+  Historical test-lock SHA-256 unchanged:
+  7a099550782599786bce0c035b89f30a729027835addcaf8c60c4e21df81168e.
+- All five workbook sheets rendered and visually inspected. Main-sheet Bangla/header/columns readable;
+  review lists, split/type counts and synthetic provenance visible. No full-video payload was decoded
+  or rehashed. WER/BLEU/chrF NOT_RUN, not fabricated zeros. Overall and per-type synthetic scores
+  required in later evaluation; low copy error is not evidence of linguistic BdSL correctness.
+- Documentation: ADR-0035, Phase 2 discussion plan, progress/current handoff/history/milestones,
+  questions, rules and dataset/codebase notes updated. No trainer/config/model/test/viewer edits.
+- Final scope/hash check: 14 artifact-manifest entries rehashed PASS; all derived data/registry paths
+  checked are ignored; global model registry zero rows; proposal 06 absent; tracked src/config/test/
+  viewer/version/shared/source-workbook diff empty. git diff --check exited 0 with twelve existing
+  LF-to-CRLF warnings. No persistent Git configuration or .gitattributes change was made.
+
+## 2026-11-28 - Phase 2 topic 1 orientation/tracking
+- Owner authorised Phase 2 discussion only. Read protocol, current handoff, history, milestones,
+  root instructions, PROGRESS/requirements and G24; all five shell invocations exited 0.
+- Exact commands/results: [topic 1 ledger](inspection_logs/2026-11-28_phase2_topic1_commands.md).
+- No new dataset measurement or runtime test. Existing workbook evidence is from Phase 0.
+  Distinct paired natural-language input availability remains UNKNOWN; real-gloss source remains
+  owner-confirmed. No new design ADR or registry experiment row.
+- Verification invocation 6: active Phase 2/topic-pending/G24-OPEN readback passed; registry zero rows;
+  proposal 06 absent; git diff --check exit 0 with twelve existing line-ending warnings.
+
+## 2026-11-28 - Phase 1 fix-first source assessment
+- Scope: Owner-authorised assessment only. Exact commands/results:
+  [Phase 1 command ledger](inspection_logs/2026-11-28_phase1_commands.md). No embedded doc commands,
+  Python, pytest, training, extraction or inference were executed.
+- MEASURED code: training/demo use G0/reviewed/text paths rather than the new real-gloss adapter.
+  Extraction is pilot-only; trainer parser choices are pilot50/kaggle400.
+- MEASURED length behavior: generate clamps inference to max_frames (base 300/k400 360), equal to
+  20/24 seconds at configured 15 fps (DERIVED). Training batches use true lengths; no training
+  truncation inferred. Token positions have fixed capacity 32. Affected item count UNKNOWN.
+- MEASURED B1 edge: b1_pool can fall back to different-index/all train clips after filtering every
+  unrelated item. Hash/shared-segment exclusions can be undone. Historical activation/score impact
+  UNKNOWN; no observed historical leakage is claimed and no runtime test was executed.
+- MEASURED existing loss: velocity/length terms exist; _val_loss monitors position L1 only.
+  Damping scores are historical evidence, not new evaluation.
+- MEASURED package/integrity: old raw-video package excludes .npz; Setup.finish hashes STATE.json
+  before _mark("finished") changes it. Global per-seed and existing version registry schemas differ.
+- MEASURED settings/saved provenance: core.autocrlf=true, .gitattributes absent; three main k400
+  runs record dirty=false, cuda:0, seeds 42/43/44, package commit 933e9032ac3a3664e447c4e658a335f0ed621ffa.
+- Documentation write attempt: whole-current_task apply_patch failed to match historical text;
+  targeted ASCII-context updates were used instead. No source/runtime failure is inferred.
+- Assessment written; fixes/times remain proposals/estimates, no new experiment or design decision.
+- Final readback: thirteen fix sections, current Phase 2 handoff/progress, zero proposal-06 files,
+  global registry zero rows/ignored and old k400 registry ten rows; no tracked implementation edits.
+  A temporary per-command core.autocrlf=false whitespace check failed on CRLF (Git exit 2).
+  Recheck with existing repo configuration passed git diff --check (exit 0), with twelve existing
+  line-ending warnings; new assessment/ledger files have zero trailing-whitespace matches.
+  Exact failed/corrected scripts are ledger invocations 12/13. No persistent Git config change.
+
+## 2026-11-28 - Phase 0 inspection and owner-policy documentation
+- Scope: Read-only source/artifact inspection plus expressly requested rules/tracking updates.
+  Exact shell scripts and actual exit results: [command ledger](inspection_logs/2026-11-28_phase0_commands.md).
+  Every shell invocation from this Phase 0 step is listed there; no embedded proposed command was executed.
+- MEASURED workbook/filenames: Names, Index and a blank third header; 5,010 data rows/unique indices,
+  zero empty Names; 5,010 MP4 files, 71,206,505,652 bytes, zero missing/extra IDs.
+  Workbook SHA-256 before/after: 15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c.
+  Filename/size inspection only; no video decoding or full-video rehash in this step.
+- MEASURED saved indexes: 3,456 distinct stored video hashes, 3,378 normalized sentences; declared
+  duration min/median/max 1.300/6.3515/47.731 s. Manifest SHA-256 2ff133cf6bb2ec33f544133cd424594465b531a83ab8554cd498d099a0588d82;
+  S1_v0 CSV SHA-256 40481a5faedc962a0ad92d5f7ec515c36aa34a46bf6d6127db77d81009c76cc0;
+  both match their saved metadata.
+- MEASURED artifacts: 50 pilot VIDEO feature files, 400 k400 split-folder feature files, seven pilot
+  notebook files and ten k400 notebooks parsed as JSON. Existing k400 registry: ten rows.
+  Three main k400 run.json files record seeds 42/43/44, cuda:0, clean package provenance
+  at commit 933e9032ac3a3664e447c4e658a335f0ed621ffa. These are saved results, not new training.
+- MEASURED source/config: core.autocrlf=true; .gitattributes absent. Full extractor refuses non-pilot50;
+  trainers choose pilot50/kaggle400. Current demo uses G0 then Model B; Model A is not called.
+  B1 uses token Jaccard, not semantic retrieval. Skeleton writer uses mp4v.
+  New source designation and inherited-blocker policy are not yet implemented in executable guards.
+- Historical evidence read: k400 coordinate gains coexist with velocity 0.14 and hand-energy 0.03
+  (gloss model); its final test is already consumed. Last reported full pytest: owner PC 238 passed
+  before cleanup. Current full-suite result UNKNOWN; no test was run in this inspection.
+- Inspection errors: querying processed/features/fa89892d4908 gave a nonterminating missing-path error
+  and a misleading intermediate count zero; follow-up established 400 files under train/val/test.
+  configs/model also did not exist; follow-up established configs/base.yaml, data/ and env/.
+  Both failures are retained in the command ledger; neither indicates absent model checkpoints/features.
+- Policy changes are owner requirements, not scientific measurements or evidence of expert validation.
+  No historical G0/mock rows, scores, checkpoints, final-test lock or source data were edited.
+- Final verification command is invocation 23 in the linked ledger: required files/amendments present;
+  three new ADR headers; global registry zero rows and ignored, old k400 registry ten rows; no
+  proposal 06; workbook hash unchanged; tracked edits limited to documentation. git diff --check
+  reported no whitespace errors; existing LF-to-CRLF warnings observed. No runtime test was run.
 
 ## What we care about (per area)
 Evaluation protocol: ADR-0020 (metric set accepted in principle). Pilot results are "pipeline tests";
@@ -1017,3 +1539,131 @@ Real-checkpoint pilot50/k400 demos, pilot motion regression and post-migration a
 - After final version-doc edits: pilot50 766 files / 1,211,747,819 bytes; k400 2,518 files / 877,158,767 bytes; shared 9 files / 46,945,322 bytes. Raw upload ZIP size/mtime unchanged (ZIP content hash was not reread). Corpus line-ending variant retained; k600 folder/config absent.
 - Owner full pytest result remains 238 passed in 46.03s from before cleanup. Post-cleanup full pytest/inference by assistant: not run. Data-path/hash coverage and browser observations are recorded separately; no new research metrics, retraining or final-test rerun.
 - Evidence: C:/Users/User/AppData/Local/Temp/bdsl_restructure_plan_5e02d2e6-9d35-4997-b40e-e4206df30025/cleanup_2d34252e95db4c4a891551124e0d0765/ (validated_pairs.csv, removed_verified.csv, post_removal_inventory_verification.json, critical_sha256_after_removal.csv, empty_directory_summary.json, final_folder_snapshot.json).
+
+## 2026-11-28 - Revised 65-page CSE498R report verification
+
+- Report-only task; actual original DOCX formatting inspected. Original styles: 53/53 byte-canonical
+  definitions retained; docDefaults and Letter/one-inch geometry match. No red placeholder runs or
+  nonblack table text remain. Manuscript characters supported by bundled Times New Roman.
+- PDF: 65 pages; all rendered/reviewed; zero measured text characters outside intended margins.
+  Five chapters, 21 figures, 18 tables, 17 references. No appendix/abbreviations pages added.
+- TeX: 13 files, references/cites/inputs/environments/braces PASS. Independent static audit of
+  18 longtables and three equations found no material compilation blocker. xcolor explicitly loaded.
+- Saved image evidence: 15/15 source/included SHA-256 checks PASS (eight original plots, five saved
+  video frame plates, two preparation previews). Frames decoded without generating new model output.
+- Archive: 100 files, main.tex at root; CRC and every manifest-listed payload SHA-256 PASS.
+- Actual limitations: built-in compiler request failed; offline TeX bundle unavailable. Word COM
+  export 80070520. No successful XeLaTeX/Word rendering or cross-renderer identity is claimed.
+  The separately typeset PDF's 65-page count is verified; Overleaf pagination may differ.
+- No package installation, model download, ML training/inference/final evaluation, Git mutation or
+  raw-data change. Only report generation and saved-evidence inspection. Registry documentation_only
+  row REPORT_CSE498R_REV2_20261128. Full command/results ledger in
+  agent_docs/inspection_logs/2026-11-28_report_revision_commands.md.
+
+## 2026-11-28 - Front-matter and actual VRM report verification
+
+- Latest uploaded template retrieved, 39,491 bytes; SHA-256
+  3fa0d0ecf193001279890d9275496547ae50dc61abf9a9a8b2cfcbfd4825b774 matches retained original.
+- Original front paragraph sequence, blank lines, sizes and alignment inspected. Cover IDs now
+  aligned; approval centred 14-point signature blocks; declaration 14-point justified body and
+  original signature order. All front content fits its page. Native reference styles: 53/53 retained;
+  placeholder author tabs fixed. Native Word rendering unavailable, reference not delivered.
+- Browser: actual VRM rendered five saved k400 exports at three frames each. Fifteen PNG/JSON
+  capture pairs saved in versions/report_captures/2026-11-28/. Source motion/VRM/viewer hashes
+  retained; capture/source hashes PASS. No new ML predictions or frozen test scores computed.
+- PDF: 68 pages; 22 figures, 19 tables, 17 references. Every page rendered and visually inspected.
+  Missing refs/cites/inputs/markers, unbalanced TeX braces/environments and text overflow: all 0.
+- Source images bounded to 535pt height with preserved aspect ratio. Original eight plots retained.
+  ZIP: 124 files, CRC and every payload SHA-256 PASS. main.tex at root; no raw videos/features/models.
+- Failures accurately retained: HTTP304 fixed by report-only no-cache server; native Word launch
+  approval timeout; built-in compiler request failed/no offline TeX bundle; materialization helper
+  network failed before file placement. Latest template obtained through browser inbound download
+  and identity helper applied successfully. No install/model download/Git mutation.
+- Full ledger: agent_docs/inspection_logs/2026-11-28_report_actual_vrm_commands.md.
+
+## 2026-11-29 - Morning recovery final handoff
+
+- Actual owner overnight evidence: 310 pytest tests PASS in 49.60s; no repeated agent Python test
+  success is claimed. Feature audit PASS for 1,103 saved files / 128,528 frames; 2,353 remain.
+- Final start_full_v1_background.ps1 -DryRun: PASS, no process started. Parser.ParseFile for six
+  recovery/operator/export scripts: PASS. status_full_v1.ps1 confirms no active recorded background
+  job, no final verification.json and no DATA_FREEZE.json for the interrupted current run.
+- export_full_code_bundle.ps1: all 144 payload hashes PASS. Final ZIP 433,964 bytes,
+  BDSL_FULL_V1_CODE_NOTEBOOKS_20261129T082854996.zip; SHA-256
+  492975808edf641ce47d1a2cd2becf9b5429e1b281c1faca8bba5645de70efd9.
+- git rev-parse HEAD returned 2c20c428129d7c59f673074466242eaf5377143e. Registry append/Import-Csv:
+  12 rows, two new engineering-only records; no new training/checkpoint/final-test metric.
+- Full command/result ledger: agent_docs/inspection_logs/2026-11-29_overnight_recovery.md.
+
+## 2026-11-29 Session 38 Fix hidden older operator and duplicate execution
+
+- Actual newer 08:41 PID 5072 final report FAIL: extract_full exit 2, WinError 32 on generated
+  intermediate. Older 08:37 PID 11216 remains active extract_full; 310 tests PASS in 52.52s.
+- Get-Process plus saved live states identified concurrent operators; CIM process query denied,
+  no bypass. Exact Windows handle owner unmeasured. Active worker progress preserved.
+- Seven PowerShell regression scenarios PASS; final parser checks for seven scripts PASS.
+  Actual launcher DryRun rejects PID 11216 before Start-Process; no duplicate job started.
+- Corrected watch -Once: process True, active_jobs 1; selected older live operator. Independent
+  integrity audit: 1,326 files / 162,463 frames PASS, four extraction code identities unchanged.
+- New source ZIP: all 150 payload hashes PASS, 498,645 bytes; SHA-256
+  4dcdc0fb12b228c4cbaee31c681b67e09cc836c29d0d950c792a0c2099682938.
+  Existing downloadable ZIP identity updated to version 1, successful size/name verified.
+- Initial metadata helper used relative path and failed validation; repeated with absolute path,
+  without repeating the successful replacement. No feature/data/weights upload or final scoring.
+- Registry now 16 rows, four new engineering/documentation records. Full command/result ledger:
+  agent_docs/inspection_logs/2026-11-29_monitor_duplicate_fix.md.
+
+## 2026-11-29 12:55 Asia Dhaka Read only extraction checkpoint
+
+Ran tools/status_full_v1.ps1 and selected current fields: at 2026-11-29T06:55:24.4307902Z,
+3,110 saved files/3,456 expected, 346 remaining, one validated active operator PID 11216,
+extract_full, operator/20261129T083704617. No final report, data freeze or P15 package yet.
+File count is progress only; full acceptance remains pending. No new training/evaluation run,
+source/config change, duplicate launch, upload or install. Updated progress/current task.
+
+## 2026-11-29 13:24 Session 39 Local preparation and package acceptance PASS
+
+- Actual operator/20261129T083704617 final verification.json PASS at 13:24:50 local. Extraction
+  3,456/3,456 PASS, failed_this_call empty; QC/data freeze/train-only preprocess/package/verify-package
+  all exit 0. All four protected input hashes unchanged; training/final test/upload NOT_RUN.
+- Verified package: 3,491 payload files, 230,060,873 bytes, all ten notebook names present.
+- Built local upload ZIP using .NET ZipFile; every manifest-listed archive payload path/bytes/SHA-256
+  and the manifest itself verified, no extras. ZIP 231,451,368 bytes; SHA-256
+  c993203f95509a1a530c7e83cb208906b8c6b9253c5b6513ac9de075a2ffcf34.
+- Registry engineering acceptance appended; no learned model metric. Complete ledger:
+  agent_docs/inspection_logs/2026-11-29_full_package_complete.md.
+- Next user action: private Kaggle dataset upload and 00 preflight; current cloud environment/quota
+  and model outcomes remain unmeasured. No install/download/upload/commit/push performed here.
+
+## 2026-11-29 21:09 Session 40 Reversible work cleanup
+
+- Read-only inventory/dependency references and actual no-active-operator/package PASS checked.
+  rg unavailable; PowerShell enumeration used. Five permission-denied pytest_tmp folders left;
+  no reparse traversal, ACL changes, escalation or deletion.
+- quarantine_work_junk.ps1 parser/dry run PASS: 237 groups, 1,554 files, 90,207,488 bytes selected.
+- -Apply: all 237 groups moved, every moved SHA-256 PASS, zero move failures/deletions. Exact
+  records under work/cleanup_records/20261129T210831882; junk batch same timestamp.
+- Eight protected hashes unchanged during moves, all 3,491 kept package payload hashes PASS.
+  Retained latest code ZIP receipt/hash PASS; optional RESTORE.ps1 parser PASS, not executed.
+- Extra paired artifact check: 13/14 hashes match; old verification_report.json digest is stale
+  from a report edit on 2026-11-28 23:56 predating cleanup (manifest 11:13). Report not rewritten
+  or moved. Canonical XLSX and actual upload package hashes PASS; no forced manifest repair.
+- Registry now 18 rows, new maintenance-only entry; no model score or test-set execution.
+  Complete ledger agent_docs/inspection_logs/2026-11-29_work_cleanup.md. ADR-0048 cleanup scope.
+
+## 2026-11-29 Session 41 Kaggle pinned source ZIP transport recovery
+
+- Owner traceback is before training: source_snapshot.zip fails path/size/hash predicate. Local
+  archive 409,093 bytes, SHA-256 9aead4fea7ae1e1c4281f38ac22d00333447fc6534ace9cee23767788a7ef2aa,
+  matches upload manifest and receipt. Full upload ZIP hash unchanged. Exact remote condition UNKNOWN.
+- Built code-only supplement and ten repaired notebook wrappers without changing original package,
+  model source, frozen splits/features or final-once flags. Original integrity checks stay enabled.
+- Fourteen local stdlib transport tests PASS; all ten notebook JSON structures/code compile PASS.
+  Full nbformat validation unavailable (module not bundled), not claimed. No installation or training.
+- Recovery ZIP CRC/payload hashes PASS, 449,726 bytes, SHA-256
+  fd54307e82138c8c5a98e27273a80cf0821ed11dcf0404165ef8fe74fc5d443c. Encoded original code input
+  545,460 bytes. Saved download identity and metadata helper PASS; no features uploaded to delivery.
+- Registry now 19 engineering/documentation/model ledger rows; no new learned model metric.
+  Full command/result ledger agent_docs/inspection_logs/2026-11-29_kaggle_transport_repair.md.
+- Next owner step: private code-recovery dataset plus original features, import repaired 00 and run.
+  Actual Kaggle retry/preflight/training/final evaluation remain NOT_RUN here.
