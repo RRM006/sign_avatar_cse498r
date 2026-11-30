@@ -1,0 +1,55 @@
+% CSE498R Directed Research: adapted from supplied 498R template.
+\usepackage{fontspec,geometry,setspace,graphicx,booktabs,longtable,array,tabularx}
+\usepackage{amsmath,amssymb,caption,titlesec,fancyhdr,enumitem,needspace}
+\usepackage{chngcntr}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\geometry{letterpaper,margin=1in,footskip=0.5in}
+\setmainfont{times.ttf}[Path=fonts/,BoldFont=timesbd.ttf,ItalicFont=timesi.ttf,BoldItalicFont=timesbi.ttf]
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}[Scale=0.85]
+\newfontfamily\bnfont{NotoSansBengali-Regular.ttf}[Path=fonts/,Script=Bengali,Language=Bengali]
+\newcommand{\bn}[1]{{\bnfont #1}}
+\setstretch{1.427586} % Word 1.5-line Times 12 equivalent: 20.7 pt body baseline
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{10pt}
+\titleformat{\chapter}[block]{\centering\setstretch{1}\bfseries\fontsize{18}{31.05}\selectfont}{\chaptertitlename~\thechapter}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{12pt}{12pt}
+\titleformat{\section}{\normalfont\setstretch{1}\fontsize{16}{18.4}\selectfont}{\thesection}{0.65em}{}
+\titlespacing*{\section}{5pt}{6pt}{6pt}
+\titleformat{\subsection}{\normalfont\setstretch{1}\fontsize{14}{24.15}\selectfont}{\thesubsection}{0.65em}{}
+\titlespacing*{\subsection}{0pt}{2pt}{0pt}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\counterwithout{figure}{chapter}\counterwithout{table}{chapter}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup{font={normalsize,stretch=1.0},labelfont=normalfont,labelsep=period}
+\captionsetup[figure]{justification=centering,skip=7pt}
+\captionsetup[table]{position=above,justification=centering,skip=6pt}
+\renewcommand{\arraystretch}{1.0}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\frontheading}[1]{\clearpage\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\setcounter{tocdepth}{1}\setcounter{secnumdepth}{2}
+\setlist{leftmargin=1.5em,itemsep=3pt,topsep=4pt}
+\emergencystretch=2em\widowpenalty=10000\clubpenalty=10000
+\raggedbottom
+\hypersetup{pdftitle={Bangla Text-to-Bangla Sign Language Translation Using a 3D Avatar},pdfauthor={Rafiur Rahman Mashrafi, M. G. Rabbi Hossen, Israt Zaman Srity},pdfsubject={CSE498R Directed Research}}
+
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\listfigurename}{LIST OF FIGURES}
+\renewcommand{\listtablename}{LIST OF TABLES}
+\renewcommand{\tablename}{TABLE}
+\usepackage{xcolor,colortbl}
+\definecolor{templateouter}{HTML}{5B9BD5}
+\definecolor{templateinner}{HTML}{8EAADB}
+
+% Template contents entries: regular 12-point type, 5-point paragraph spacing.
+\makeatletter
+\renewcommand*\l@chapter{\@dottedtocline{0}{0pt}{0pt}}
+\renewcommand*\l@section{\@dottedtocline{1}{11pt}{24pt}}
+\renewcommand*\l@figure{\@dottedtocline{1}{0pt}{24pt}}
+\let\l@table\l@figure
+\makeatother
+
+\usepackage{tikz}

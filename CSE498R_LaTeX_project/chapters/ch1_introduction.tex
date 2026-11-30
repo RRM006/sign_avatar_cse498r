@@ -1,0 +1,37 @@
+\chapter{Introduction}
+
+\section{Background and Motivation}
+
+Bangla is widely used in daily communication, education and public information, but written Bangla and Bangla Sign Language are different linguistic systems. A written sentence cannot be assumed to become a correct signed sentence by displaying one gesture for each word. Meaning can depend on sign order, handshape, movement, location, orientation, facial expression and the coordination of the upper body. An accessible system therefore requires both a language component and a motion representation that can preserve these distinctions.
+
+An animated avatar offers a practical research interface because the same character can display many sequences without recording a separate output video for every new input. It also allows a viewer to inspect hands and body movement consistently. However, an avatar that moves smoothly is not necessarily understandable to a sign-language user. This distinction motivates our investigation: we study the complete engineering pipeline while measuring the difference between low numerical motion error and useful signing.
+
+Recent Bangla research demonstrates both the promise and the difficulty of avatar-based communication. IsharaKotha introduced a notation-based corpus of 3,823 signs and reported human ratings for its animations \cite{ishara}. Karim et al. used a HamNoSys-to-SiGML route for Bangla animation \cite{karim}. These systems motivate the use of an intermediate sign representation, while continuous sign-production research motivates learning motion sequences from language \cite{progressive}. Our project explores the latter direction using the videos already available to the team.
+
+The practical setting is a student directed-research project with no financial budget. Data inspection and feature preparation use ordinary desktop hardware, while the completed 400-video experiment used free Kaggle graphics processing. This setting favours a compact, inspectable baseline over an unsupported claim of a large production system. We retain the experiment's limitations because they guide the next stage of research.
+
+\section{Purpose and Goal of the Project}
+
+The project is titled Bangla Text-to-Bangla Sign Language Translation Using a 3D Avatar. Its overall goal is to translate a Bangla sentence into an intermediate sign representation, generate a continuous motion sequence and display that sequence with a three-dimensional humanoid avatar. Speech recognition and sign-to-text recognition are outside the project's confirmed scope.
+
+The work has four specific objectives. First, we establish an indexed, reproducible relationship between dataset labels and video clips. Second, we implement a language-to-motion pipeline with separate text and motion components. Third, we compare generated motion with simple average-motion and retrieval baselines using a held-out subset. Fourth, we document the limits of the automatic measurements and identify the linguistic and human-evaluation work needed before making claims about communication quality.
+
+The intended language component, Model A, maps ordinary Bangla input to dataset gloss labels. The motion component, Model B, maps a token sequence to frame-wise body, hand and facial features. The implemented browser demonstration currently uses the rule-based G0 text front end before Model B. Model A exists as a separately trained historical experiment; it is not integrated into the current demonstration path. This distinction is essential when assessing what the prototype has actually demonstrated.
+
+\subsection{Research Questions}
+
+We investigate whether a compact token-conditioned model can reduce motion reconstruction error relative to a training-set mean and a retrieved training sequence. We also examine whether G0 pseudo-gloss input improves motion prediction over direct Bangla-word input in the completed experiment. Finally, we ask whether the resulting numerical improvements correspond to adequate movement and what evidence is still missing for intelligible Bangla signing.
+
+These questions are deliberately narrower than claiming automatic translation has been solved. The available results can answer a geometric baseline question, but they cannot establish signer-independent generalization, correct Bangla Sign Language grammar or user comprehension. A useful directed-research outcome is an implementation and an evidence-based explanation of why these questions remain open.
+
+\subsection{Scope and Contributions}
+
+The completed work provides a versioned video manifest, leakage-aware split metadata, a 50-clip engineering pilot, feature extraction and quality control, two model implementations, baseline comparisons and a browser-based avatar renderer. The strongest quantitative evidence comes from one historical Kaggle experiment on 400 clips with three random seeds for each learned configuration. It includes saved training curves, frozen-run identifiers, per-item measurements, confidence intervals and a recorded final-test event.
+
+Our contribution is the integrated experimental baseline and its analysis under a limited-resource setting. We do not claim a new state-of-the-art architecture, an expert-validated gloss corpus or a deployment-ready translation service. In particular, the observed suppression of movement is a research finding rather than a defect that can be concealed by reporting position error alone.
+
+The November 2026 extension establishes a different intended supervision task. The original workbook's Names column, joined through Index, is the project-designated dataset gloss source. A separate derived workbook contains synthetic \nolinkurl{Bangla_Sentence} inputs. The new full-corpus loader, additional motion architectures and final comparison have not been implemented or evaluated. Their preparation is discussed separately from the completed 400-clip results.
+
+\section{Organization of the Report}
+
+Chapter 2 reviews the related literature and its limitations. Chapter 3 describes the system design, hardware and software components, and implementation. Chapter 4 presents the investigation, saved experimental outputs, quantitative analysis and discussion. Chapter 5 summarizes the findings, limitations and future improvements. References acknowledge the publications and software sources used in the study.

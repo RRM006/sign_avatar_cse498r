@@ -1,0 +1,4 @@
+PDF: independently typeset and visually checked.
+LaTeX compilation: UNVERIFIED (built-in compiler unavailable; no offline resource bundle).
+Actual VRM output captures and saved experiment plots included.
+No new ML prediction, training or final-test scoring.

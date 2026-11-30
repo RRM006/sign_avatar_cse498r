@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "path": "notebooks/00_preflight.ipynb",
+      "bytes": 12856,
+      "sha256": "a8273532d47b6fd7efbe4655785dba51056f9cc8550bc499e44266db9912074a"
+    },
+    {
+      "path": "notebooks/01_train_model_a.ipynb",
+      "bytes": 12297,
+      "sha256": "c9deed299911b906d6e7c6b263ceb8327a2ba69e2f8b3790f7c09165c00d793d"
+    },
+    {
+      "path": "notebooks/02_train_model_b.ipynb",
+      "bytes": 12319,
+      "sha256": "f899bca21d9f3b5fef2655ad9f253b91b65d1290f310366e9e0097ec1a9d2d4d"
+    },
+    {
+      "path": "notebooks/03_train_attn_bigru.ipynb",
+      "bytes": 12325,
+      "sha256": "d6bbe6ea6de3eca76e379e34603e18868890e6429e4f290f951958ff31381f5c"
+    },
+    {
+      "path": "notebooks/04_train_progressive.ipynb",
+      "bytes": 12327,
+      "sha256": "a1eac3dd456a6f82e6e9866eb4c619f649932267d4523d96eed9f386b7c2cc2c"
+    },
+    {
+      "path": "notebooks/05_validation_report.ipynb",
+      "bytes": 12153,
+      "sha256": "47230bd1eeffb68a61c711099ef819d0448fecdef60453852911aae073aef083"
+    },
+    {
+      "path": "notebooks/06_freeze.ipynb",
+      "bytes": 12188,
+      "sha256": "2c350691016da50152694d7865a7593e119ddc9418f0b3a499f0c6f2a89d7ac9"
+    },
+    {
+      "path": "notebooks/07_final_evaluation.ipynb",
+      "bytes": 12585,
+      "sha256": "5f4b035093279306f88b1829523b03fd5caec732c4185467f226a8badbd999df"
+    },
+    {
+      "path": "notebooks/08_render_export.ipynb",
+      "bytes": 13792,
+      "sha256": "dbc03035318670ff391693133465ff549688527bc4b3596e00bbacf49a5a4dba"
+    },
+    {
+      "path": "notebooks/09_return_outputs.ipynb",
+      "bytes": 12259,
+      "sha256": "7bdb0084bdee3c691b4fe8eef1b084cc05af04edce51a2367b686e2eb8be7a30"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1904,
+      "sha256": "052296770e834d67b91ac2bf6b80825f350ebdeb468c5b0fa4afc3775f0c14b3"
+    },
+    {
+      "path": "SOURCE_SNAPSHOT_BASE64.txt",
+      "bytes": 545460,
+      "sha256": "4727426dfd4fdc125c5f938e00402fdc46087c16d367350b1588b556c7a7ce36"
+    }
+  ],
+  "original_manifest_sha256": "6b396a772e4ad4df67690be7975ea23fd3528d70b9b7f2fd34ef8c81cce27c9d",
+  "original_archive_sha256": "9aead4fea7ae1e1c4281f38ac22d00333447fc6534ace9cee23767788a7ef2aa",
+  "bootstrap_patch_sha256": "b5126ab652efaedf821b47890527a72443109676c7c59356055452e2daf06a33",
+  "scope": "Original pinned transport recovery only; no model/data changes"
+}

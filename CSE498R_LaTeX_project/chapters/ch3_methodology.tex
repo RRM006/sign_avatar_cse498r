@@ -1,0 +1,305 @@
+\chapter{Methodology}
+
+\section{System Design}
+
+The target architecture separates language mapping, motion generation and rendering. A Bangla sentence is normalized, mapped to a gloss sequence, converted to continuous motion features and retargeted to the avatar. This separation permits individual stages to be inspected and compared. Figure \ref{fig:architecture} shows both the target design and the implemented historical demonstration path so that the diagram does not imply that separately developed components are already connected.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/architecture.pdf}
+\caption[System architecture and implemented path]{Target architecture and implemented historical demonstration path. Dashed connections indicate the unintegrated Model A route.}\label{fig:architecture}
+\end{figure}
+
+The offline branch starts from an indexed workbook and corresponding videos. It builds a manifest, assigns leakage groups, selects the experimental subset and extracts motion features. The online branch accepts text and generates an animation from saved parameters. Training is not repeated for each input sentence. The resulting motion file is a browser-readable sequence containing rotation targets and expression values.
+
+The implementation is a research pipeline rather than a web service with a remote model backend. Python performs preparation, training, inference and motion export. A static JavaScript viewer loads an existing avatar model and exported motion. Versioned configuration, saved run metadata and output hashes connect these stages. This structure makes it possible to identify which checkpoint and feature definition produced a demonstration.
+
+\subsection{Separation of Training, Inference and Rendering}
+
+The system has three execution stages with different inputs and outputs. Training estimates model parameters from an approved split of paired language and motion. Inference loads a selected checkpoint and produces motion for a supplied token sequence. Rendering loads an existing motion export and converts it into a visual animation. Rendering a saved output for this report does not create a new test prediction, and decoding a frame from an existing video does not constitute another model evaluation.
+
+This separation makes debugging more systematic. A wrong word sequence can be traced to normalization, the rule mapper or Model A. A correct input sequence with an almost stationary skeleton points to the motion stage. A reasonable skeleton with a badly oriented hand points instead to retargeting, rest-frame interpretation or the source tracking. Without these intermediate outputs, several independent problems would appear as the same visible failure of the avatar.
+
+The design also separates two meanings of reference. The original recording is a camera video. The numerical motion reference is an estimate extracted from that video. A reference skeleton therefore contains the detector's omissions and geometry errors; it is not a laboratory motion-capture recording. Similarly, B1 retrieves an existing training motion, but the retrieved sentence may differ from the requested one. The report labels each panel according to these actual roles.
+
+\section{Hardware and/or Software Components}
+
+\subsection{Hardware and Software Environment}
+
+The documented desktop has a Ryzen 5 3500X processor, approximately 24 GB memory and a Radeon RX 570 graphics card. Local preparation uses the processor. The saved Kaggle environment records Python 3.13.15, PyTorch 2.11.0 with CUDA support and two Tesla T4 devices, although training used only cuda:0. The local project environment and the historical Kaggle environment are different and must not be described as one identical installation.
+
+The main components and reasons for their use are summarized in Table \ref{tab:tools}. Versions in this table describe the project's recorded configuration rather than a claim that they are the latest available releases. The experiment relied on free compute. Cloud quota remains a scheduling constraint, so reported training durations should not be interpreted as complete data-preparation or end-to-end turnaround time.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-45.70pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.1457\TableAvail}|>{\raggedright\arraybackslash}p{0.3633\TableAvail}|>{\raggedright\arraybackslash}p{0.2042\TableAvail}|>{\raggedright\arraybackslash}p{0.2868\TableAvail}|}
+\caption{HARDWARE AND SOFTWARE COMPONENTS.}\label{tab:tools}\\
+\hline
+{\centering\textbf{Tool}\par} & {\centering\textbf{Functions}\par} & {\centering\textbf{Other similar tools}\par} & {\centering\textbf{Why selected}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Tool}\par} & {\centering\textbf{Functions}\par} & {\centering\textbf{Other similar tools}\par} & {\centering\textbf{Why selected}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Desktop CPU & Corpus inspection and local preparation & Cloud CPU & Existing Ryzen 5 3500X; approximately 24 GB RAM. \\[10pt]\hline
+Kaggle T4 & Model training on cuda:0 & Google Colab & Free CUDA resources; no paid service. \\[10pt]\hline
+MediaPipe & Holistic motion extraction & Manual motion capture & Available body, hand and face estimates; noisy targets. \\[10pt]\hline
+PyTorch & Language and motion learning & Other ML frameworks & Existing models, masking and saved states. \\[10pt]\hline
+Three.js & Browser scene and playback & Desktop renderers & Existing browser demonstration. \\[10pt]\hline
+three-vrm & VRM model and humanoid bones & Custom rig mapping & Standard avatar interface with rest-frame adaptation. \\[10pt]\hline
+\end{longtable}
+\endgroup
+
+\subsection{Dataset and Experimental Units}
+
+\subsection{Source Workbook and Video Mapping}
+
+The dataset index is \nolinkurl{dataset/initial_dataset/FinalSheet2.xlsx.} Its Index values identify video filenames, and Names is the project-designated original dataset gloss field. Inspection recorded on 28 November 2026 found 5,010 data rows, 5,010 unique indices and no empty Names entries. The recorded filename check found a matching set of 5,010 videos with no missing or extra identifiers. The original workbook remains unchanged.
+
+Repeated recordings and repeated labels matter when splitting this collection. The existing manifest contains 3,456 distinct stored video hashes and 3,378 normalized strings. These figures describe the saved manifest; they are not a fresh decoding or hashing of every video for this report. The full shared-segment relationship and signer identities are not independently established. Consequently, the existing split is described as signer-dependent.
+
+The source corpus must be separated from the subset actually used for the completed experiment. The pilot contains 50 clips, whereas the Kaggle study contains 400 clips with 320 training, 40 validation and 40 test examples. Neither experiment is a full-corpus benchmark. The historical labels and runs are retained in their original form rather than relabelled to match the newer dataset policy.
+
+\subsection{Leakage-Aware Grouping and Subset Selection}
+
+The saved S1 split construction groups known relationships, including matching normalized strings, recorded duplicate hashes and known shared video segments. Its purpose is to prevent obvious duplicates from crossing partitions. The 400-clip selection retains predefined split membership and includes held-out minimal-pair examples, where a small lexical change distinguishes related sentences. This is a controlled generalization probe, not proof that all overlap has been removed.
+
+Table \ref{tab:split} reports the saved subset composition. Ten minimal-pair examples are present in each held-out split, and 21 examples in each held-out split have a training-set minimal-pair sibling. The test out-of-vocabulary token rate is 12.1 percent, and 16 of its 40 sentences contain at least one unseen token. The validation split is lexically more difficult by these measures, which limits direct comparisons between validation and test scores.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-57.00pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2400\TableAvail}|>{\raggedright\arraybackslash}p{0.1200\TableAvail}|>{\raggedright\arraybackslash}p{0.1400\TableAvail}|>{\raggedright\arraybackslash}p{0.2700\TableAvail}|>{\raggedright\arraybackslash}p{0.2300\TableAvail}|}
+\caption{HISTORICAL 400-CLIP EXPERIMENTAL SPLIT.}\label{tab:split}\\
+\hline
+{\centering\textbf{Partition}\par} & {\centering\textbf{Clips}\par} & {\centering\textbf{Groups}\par} & {\centering\textbf{Mean duration (s)}\par} & {\centering\textbf{OOV token rate}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Partition}\par} & {\centering\textbf{Clips}\par} & {\centering\textbf{Groups}\par} & {\centering\textbf{Mean duration (s)}\par} & {\centering\textbf{OOV token rate}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Train & 320 & 318 & 7.33 & — \\[10pt]\hline
+Validation & 40 & 40 & 7.33 & 20.7\% \\[10pt]\hline
+Test & 40 & 40 & 7.31 & 12.1\% \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Source: saved \nolinkurl{T1_split}.csv. OOV is measured relative to training vocabulary. Ten minimal-pair hold-outs occur in each held-out split.\par}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/split_actual.pdf}
+\caption[Original experimental split plot]{Original saved split-summary plot for the 320/40/40 experiment.}\label{fig:split_actual}
+\end{figure}
+
+\subsection{Duplicate Recordings and Effective Corpus Size}
+
+The saved manifest provides information beyond the nominal count of 5,010 rows. It contains 1,516 exact-duplicate hash groups involving 3,070 files. Keeping one representative per stored hash would leave 3,456 distinct hashes and remove 1,554 redundant copies. These quantities distinguish the number of indexed files from the number of unique recorded byte sequences. Repetition may still be useful for tracing collection history, but it must not be mistaken for independent additional training evidence.
+
+The saved durations sum to 35,527.110 seconds over all rows and 25,286.795 seconds over unique hashes. The shortest recorded duration is 1.300 seconds, the median is 6.3515 seconds and the maximum is 47.731 seconds. Ten indexed clips, representing seven distinct stored hashes, exceed 24 seconds. This matters because the current 400-clip inference configuration has a 360-frame ceiling at 15 frames per second. That ceiling is a baseline implementation limit rather than a validated full-corpus length policy.
+
+Camera and display characteristics also vary. The manifest records nonzero rotation metadata for 1,868 clips, while 350 clips have a displayed short side below 500 pixels. Correct orientation handling is therefore part of feature extraction, not a cosmetic viewer preference. A rotated or small hand region can affect tracking and the downstream training target even when the workbook-to-video index is correct.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-23.10pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.6200\TableAvail}|>{\raggedright\arraybackslash}p{0.3800\TableAvail}|}
+\caption{SAVED-MANIFEST CORPUS CHARACTERISTICS.}\label{tab:corpus_detail}\\
+\hline
+{\centering\textbf{Measure}\par} & {\centering\textbf{Recorded value}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Measure}\par} & {\centering\textbf{Recorded value}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Indexed videos / labels & 5,010 \\[10pt]\hline
+Distinct stored hashes / normalized strings & 3,456 / 3,378 \\[10pt]\hline
+Exact-duplicate hash groups / involved files & 1,516 / 3,070 \\[10pt]\hline
+Copies beyond one per stored hash & 1,554 \\[10pt]\hline
+All-row / unique-hash duration (s) & 35,527.110 / 25,286.795 \\[10pt]\hline
+Minimum / median / maximum duration (s) & 1.300 / 6.3515 / 47.731 \\[10pt]\hline
+Clips longer than 24 s / distinct hashes & 10 / 7 \\[10pt]\hline
+Nonzero rotation metadata & 1,868 clips \\[10pt]\hline
+Displayed short side below 500 pixels & 350 clips \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Summaries of the existing manifest. This report does not claim a fresh decoding or hashing pass.\par}
+
+These values are summaries of the existing manifest. The report does not claim a new decoding or hashing pass over every source recording. The stored hashes identify exact file duplicates; they do not detect all repeated scenes or partially shared footage. Known links among indices 3456, 3457 and 3458, together with their exact copies, illustrate why a shared-segment group can be larger than a duplicate-hash group. The comprehensive shared-segment audit remains incomplete.
+
+\subsection{Inspection of the Prepared Paired Workbook}
+
+Figure \ref{fig:paired_workbook} reproduces a saved preview of the derived workbook. It shows the distinction between original gloss labels, synthetic Bangla inputs and sentence-type metadata. The source Index remains the join key rather than a new row number. This is important when a prediction, feature file and recording must be linked without silently changing corpus membership.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/paired_workbook.pdf}
+\caption[Prepared paired workbook preview]{Actual saved preview of the derived paired workbook. Synthetic inputs are preparation artifacts; they are not new model results.}\label{fig:paired_workbook}
+\end{figure}
+
+The preview is included as an actual data-preparation output. It is not evidence that the new model task has already been trained. A polished spreadsheet can still contain uncertain language pairs, and an input classified as \nolinkurl{same_as_gloss} may be close to its target by construction. Preserving those cases avoids inventing information while requiring a careful interpretation of later text scores.
+
+\subsection{Historical Labels and the New Paired Dataset}
+
+The completed 400-clip experiment used G0 pseudo-glosses generated by the project's deterministic text rules. This historical fact is separate from the current project definition that Names is the corpus gloss source. No independent expert review is inferred from that confirmation. The new intended Model A task is synthetic \nolinkurl{Bangla_Sentence} to original Names, with Index preserved as the join key.
+
+The derived workbook contains 5,010 nonblank input-target pairs. Of these, 1,548 are classified as expanded and 3,462 as \nolinkurl{same_as_gloss}. The latter category preserves short, uncertain or near-copy phrases rather than inventing a subject, action or object. The resulting split is a draft data artifact; it is not the training split of a completed new model. Table \ref{tab:paired} records its counts, and Figure \ref{fig:pairtypes} shows why separate reporting is needed.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-45.70pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2800\TableAvail}|>{\raggedright\arraybackslash}p{0.2300\TableAvail}|>{\raggedright\arraybackslash}p{0.2700\TableAvail}|>{\raggedright\arraybackslash}p{0.2200\TableAvail}|}
+\caption{DRAFT SYNTHETIC-INPUT SPLIT FOR THE FUTURE NAMES-TARGET TASK.}\label{tab:paired}\\
+\hline
+{\centering\textbf{Partition}\par} & {\centering\textbf{Expanded}\par} & {\centering\textbf{Same as gloss}\par} & {\centering\textbf{Total}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Partition}\par} & {\centering\textbf{Expanded}\par} & {\centering\textbf{Same as gloss}\par} & {\centering\textbf{Total}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Train & 1,239 & 2,812 & 4,051 \\[10pt]\hline
+Validation & 190 & 393 & 583 \\[10pt]\hline
+Test & 119 & 257 & 376 \\[10pt]\hline
+Total & 1,548 & 3,462 & 5,010 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Prepared data only. All new model metrics are NOT RUN; the original workbook is unchanged.\par}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/pairtypes.pdf}
+\caption[Prepared workbook split summary]{Saved split-summary preview from the derived workbook. All new task metrics remain NOT\_RUN.}\label{fig:pairtypes}
+\end{figure}
+
+Synthetic inputs introduce a specific validity issue. A model may appear successful because many inputs resemble their targets, while performing poorly on naturally written human sentences. Future reporting must therefore separate expanded and \nolinkurl{same_as_gloss} scores and disclose that the source text is synthetic. The prepared review sample is an administrative artifact; no human semantic review or video-based validation is claimed.
+
+\subsection{Motion Feature Extraction and Quality Control}
+
+Source frames are selected by nearest timestamp on a uniform 15-frame-per-second grid, then processed by HolisticLandmarker in VIDEO mode using the increasing grid timestamps. The stored feature schema includes 33 pose points, 21 landmarks for each hand, 52 facial blendshape values, approximate head angles and a four-part presence mask. Timing arrays preserve the relationship between the selected grid and source frames.
+
+The full facial mesh and video images are not stored in the derived feature files. This reduces unnecessary exposure of face geometry, but the remaining features are still derived from identifiable human recordings and are handled according to the project's access rules. Excluding raw images is a data-minimization measure, not a claim that the retained representation is anonymous.
+
+The model representation has 208 scalar values per frame. Nine upper-body points contribute 27 coordinates; the left and right hands contribute 63 coordinates each; the remaining 55 values contain 52 blendshapes and three head angles. Figure \ref{fig:features} summarizes this layout. Body points are centered on the shoulder midpoint and scaled by the clip's mean shoulder width. Each hand is centered on its own wrist in metres; global hand placement is recovered from the corresponding body wrist.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/features.pdf}
+\caption[Motion feature representation]{The 208-value model representation and its four part-presence masks. Units differ before training-set standardization.}\label{fig:features}
+\end{figure}
+
+\begin{equation}\begin{gathered}\mathbf b_{tj}=\frac{\mathbf p_{tj}-\mathbf c_t}{s},\quad \mathbf c_t=\frac{\mathbf p_{t,11}+\mathbf p_{t,12}}{2}\\ s=\operatorname{mean}_t\|\mathbf p_{t,11}-\mathbf p_{t,12}\|_2\end{gathered}\label{eq:normalization}\end{equation}
+
+The four masks distinguish body, left hand, right hand and face availability. Short interior hand gaps of at most five frames are linearly interpolated and flagged. Longer missing intervals remain masked. Although missing values are represented by zeros after preprocessing, those positions do not contribute to the masked training loss. This is different from treating a missing hand as a real hand at the coordinate origin.
+
+Feature standardization is fitted on present training values, with a standard-deviation floor of 0.001, and applied to other partitions. Quality-control summaries measure detection availability rather than correctness of landmark geometry. In the completed extraction, all 400 clips produced feature files, but hand coverage differed substantially. This asymmetry is investigated in Chapter 4 and is a major limitation for a task that depends on both hands.
+
+\section{Hardware and/or Software Implementation}
+
+\subsection{Model A: Text-to-Gloss Sequence Learning}
+
+Model A is an encoder-decoder network with a bidirectional gated recurrent encoder and additive attention \cite{attention}. Source tokens use 128-dimensional embeddings. Each encoder direction has 256 hidden units, the decoder has 256 hidden units and the attention layer has size 256. Dropout is 0.2. The model predicts target tokens and can include question or negation tags as a prefix.
+
+Training uses Adam with learning rate 0.001, batch size eight, gradient clipping at 1.0 and label smoothing of 0.1. The maximum is 300 epochs, with patience 30. Greedy decoding on validation examples supplies the word error rate for checkpoint selection and early stopping. Final evaluation uses beam width four and a maximum of 20 target tokens. These limits are not evidence of handling unrestricted long sentences.
+
+The historical 400-clip Model A learned G0-generated targets. Its task was therefore rule-output prediction. A high overlap score cannot establish whether the underlying rule sequence is linguistically correct. The new synthetic-input-to-Names task requires a different adapter, frozen data provenance and separate evaluation; those changes are not assumed to exist simply because a derived spreadsheet has been created.
+
+\subsection{Model B: Token-to-Motion Generation}
+
+\subsection{Encoder, Length Prediction and Frame Queries}
+
+Model B is a non-autoregressive Transformer. Token embeddings and 32 learned positional slots feed a three-layer encoder with model width 192, four attention heads and feed-forward width 512. The decoder also has three layers and dropout 0.1. A masked mean of encoder states supplies a length-prediction network that estimates the logarithm of the output frame count.
+
+During training, decoder queries are constructed for the reference sequence length. Each query encodes normalized time through sinusoidal features, allowing every output frame to attend to the token sequence and other frame queries. At inference, the predicted log length is exponentiated, rounded and clipped to the supported frame range. The 400-clip configuration permits at most 360 frames. A linear output layer predicts 208 values for every generated frame.
+
+All frames are produced in one sequence-level pass rather than by feeding each predicted pose back into the next step. This reduces one source of autoregressive drift, but it does not prevent under-motion or loss of sign-specific detail. Figure \ref{fig:modelb} shows the information flow. The input ablation changes the source tokens to Bangla words while retaining the motion architecture and training procedure.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/modelb.pdf}
+\caption[Model B architecture]{Implemented non-autoregressive Model B: token encoding, log-length prediction and normalized-time frame queries.}\label{fig:modelb}
+\end{figure}
+
+\subsection{Training Objective and Checkpoint Selection}
+
+The motion objective combines masked position error, masked first-difference error and absolute log-length error. Hand coordinates receive weight two relative to other feature dimensions. The configured velocity coefficient is 0.5 and the length coefficient is 0.1. The loss is computed in standardized feature space. An adjacent-frame velocity term is valid only when the feature is present at both frames.
+
+\begin{equation}\begin{gathered}\mathcal L=\mathcal L_{\rm pos}+0.5\mathcal L_{\rm vel}+0.1\,\frac{1}{B}\sum_{b=1}^{B}|\ell_b-\log T_b|\\ \mathcal L_{\rm pos}=\frac{\sum M w\,|\hat z-z|}{\max(\sum Mw,1)}\end{gathered}\label{eq:loss}\end{equation}
+
+Model B is trained with AdamW, learning rate 0.0005, weight decay 0.01, batch size eight and gradient clipping at 1.0. The maximum is 600 epochs with patience 60. Checkpoint selection monitors validation masked position error using reference lengths, whereas final generation uses predicted lengths. This difference means the validation monitor does not fully represent the deployed generation path. The existing code already includes a velocity loss; the observed movement damping cannot be explained by claiming that temporal supervision is entirely absent.
+
+\subsection{Baseline Methods and Controlled Comparison}
+
+B0 is a mean-motion baseline built from training clips after temporal normalization. It asks whether the learned model is better than a generic central trajectory. B1 retrieves a real training sequence using token-set Jaccard similarity and the implemented exclusion rules. It asks whether copying a related training motion is a competitive alternative. B1 is lexical retrieval, not a semantic-embedding system and not guaranteed to express the query sentence.
+
+The learned comparison uses three seeds: 42, 43 and 44. Model B with G0 input and Model B with Bangla-word input are trained separately. Replacing the input tokens at inference would not constitute the same ablation. Both variants use the same saved experimental partitions. No superiority of a gloss intermediary is assumed in advance; it is assessed from the held-out differences.
+
+\subsection{Avatar Retargeting and Browser Implementation}
+
+\subsection{From Predicted Features to Bone Targets}
+
+Postprocessing reconstructs spatial targets and applies One Euro smoothing to body and hands, with minimum cutoff 1.0, beta 0.3 and derivative cutoff 1.0 \cite{oneeuro}. Head and face values are not smoothed. A direction-based retargeter maps targets onto a normalized VRM skeleton. The coordinate conversion changes MediaPipe's downward vertical and depth convention into the viewer's upward vertical and forward-facing convention. The implemented conversion is diag(1, -1, -1), a rotation rather than an arbitrary mirror operation.
+
+For an arm segment, a target direction is formed from adjacent landmarks. A quaternion rotates the rest direction towards that target. Spine and hand frames use two directions so that orientation is better constrained than by a single axis. Parent bones are solved before child bones. Local rotation is obtained from the inverse parent rotation and the desired model-space rotation, as summarized in Equation \ref{eq:quaternion}.
+
+\begin{equation}\begin{gathered}R_{\rm bone}=B_{\rm target}B_{\rm rest}^{\mathsf T},\qquad q_{\rm local}=q_{\rm parent}^{-1}\otimes q_{\rm bone}\end{gathered}\label{eq:quaternion}\end{equation}
+
+The retarget hierarchy contains 44 bones. Finger chains use three segments for each of the five fingers on both hands. Missing-hand confidence blends hand and finger rotations toward their rest configuration; the generated Model B mask itself marks all parts present. The head uses the exported approximate rotation. Facial mapping heuristically connects mouth shapes, blinks, paired smile or frown signals and brow signals to available VRM expressions. It is not a complete linguistic non-manual model. Root translation, leg animation, inverse kinematics, anatomical joint limits and explicit contact constraints are absent.
+
+\subsection{Loading and Rendering the Animation}
+
+The browser viewer loads a VRM model through the Three.js glTF loader and the three-vrm plugin, then fetches exported motion JSON. It obtains the loaded avatar's normalized rest directions and solves rotations against that specific rig. This matters because reference quaternions computed using a canonical skeleton cannot automatically be copied to every avatar. The frame loop updates humanoid rotations and expression values before rendering the scene.
+
+The viewer follows the normalized-quaternion conventions in Three.js \cite{three} and advances the exported motion with 15-frame-per-second frame stepping. Spherical interpolation is used for hand-confidence blending toward rest, rather than continuous interpolation between all playback frames. The viewer provides Model B and B1 comparison panels, playback controls and 30-frame-per-second WebM recording. A skeleton-video exporter provides a debugging view. The historical skeleton videos use mp4v encoding, which has a recorded browser-playback limitation.
+
+The avatar stage evaluates a geometric mapping, not sign meaning. Small canonical round-trip errors show that an internal target-to-rotation calculation is consistent with its own assumptions. They do not show that the resulting signing is understandable, anatomically exact or faithful to the original recording on every rig. Figure \ref{fig:retarget} separates the feature, bone and rendering stages.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/retarget.pdf}
+\caption[Avatar retargeting process]{Retargeting from motion features to the avatar. The 44-bone rig includes the torso, head, arms, hands and fingers.}\label{fig:retarget}
+\end{figure}
+
+\subsection{Evaluation Protocol and Reproducibility}
+
+The saved experiment freezes model selections before final test reporting. Validation supports checkpoint selection; the final test uses 40 held-out clips. Reported learned-method means are summarized across three seeds. Confidence intervals use 1,000 bootstrap resamples of items under the saved evaluation configuration. When a reference part is absent, that part cannot contribute; some right-hand comparisons therefore use 39 rather than 40 clips.
+
+Position metrics include time-resampled mean per-joint error and dynamic-time-warped mean joint error. Body error is reported in shoulder-width units, while wrist-relative hand error is converted to millimetres. These hand units describe model-derived coordinates, not calibrated optical motion capture. Duration error is measured in seconds. Velocity and jerk diagnostics use first and third body differences. Hand energy measures squared displacement of body wrist points, rather than finger articulation. Diversity compares flattened body motions resampled to 32 frames.
+
+The dynamic diagnostics do not use the missing-frame masks used by the position metrics; missing reference values are filled using the training mean. Their ratios are therefore useful descriptive indicators with a different missing-data convention. They must not be interpreted as a validated biomechanical or linguistic score. In particular, a low hand-energy ratio indicates reduced wrist movement, not a direct measurement of handshape correctness.
+
+\subsection{Parameter Counts and Token Inventories}
+
+The saved 400-clip run metadata records 2,082,968 parameters for Model A, 2,722,577 for the G0-input motion model and 2,724,881 for the direct-word motion model. Model A has 420 source tokens and 408 target tokens. The corresponding motion vocabularies contain 408 and 420 tokens. Vocabulary-dependent embedding sizes explain why the two motion variants do not have exactly equal parameter counts even though they use the same architecture.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-34.40pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3000\TableAvail}|>{\raggedright\arraybackslash}p{0.2800\TableAvail}|>{\raggedright\arraybackslash}p{0.4200\TableAvail}|}
+\caption{HISTORICAL MODEL SIZES AND TOKEN INVENTORIES.}\label{tab:model_sizes}\\
+\hline
+{\centering\textbf{Model}\par} & {\centering\textbf{Parameters}\par} & {\centering\textbf{Source / target tokens}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Model}\par} & {\centering\textbf{Parameters}\par} & {\centering\textbf{Source / target tokens}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+A-GRU & 2,082,968 & 420 / 408 \\[10pt]\hline
+Model B / G0 & 2,722,577 & 408 / 208 output values \\[10pt]\hline
+Model B / words & 2,724,881 & 420 / 208 output values \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Saved k400 run metadata. The output dimension 208 is a continuous feature dimension, not a target vocabulary.\par}
+
+These are the sizes of the historical 400-clip configurations. A parameter count from the smaller pilot would describe a different vocabulary and should not be substituted. None of these compact models contains a pretrained large language model. Their modest size helps explain the short training durations, but parameter count alone says little about the quality of language supervision or the reliability of hand trajectories.
+
+\subsection{Stored Artifacts and Failure Localization}
+
+Each feature file contains the resampling timeline, selected source-frame indices, body and hand estimates, facial coefficients and presence masks. The model-ready representation and training statistics are derived from those files. A saved run then retains its configuration, vocabulary, curves and selected parameters. Evaluation produces both aggregate tables and item-level records so that an average can be traced to individual examples.
+
+The motion export adds another boundary. Its JSON records the frame count, sampling rate, target directions, hand weights, canonical-rest reference rotations and expression values. The browser solves rotations against the loaded model's own rest geometry. Consequently, successful JSON parsing is only the first step of playback. Correct bone names, supported expressions, consistent axes and a valid avatar asset are also necessary.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-34.40pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2300\TableAvail}|>{\raggedright\arraybackslash}p{0.2900\TableAvail}|>{\raggedright\arraybackslash}p{0.4800\TableAvail}|}
+\caption{IMPLEMENTATION INTERFACES AND STORED ARTIFACTS.}\label{tab:artifacts}\\
+\hline
+{\centering\textbf{Stage}\par} & {\centering\textbf{Input}\par} & {\centering\textbf{Output / inspection}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Stage}\par} & {\centering\textbf{Input}\par} & {\centering\textbf{Output / inspection}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Indexing & Workbook and video paths & Manifest, recorded hashes, orientation and duration. \\[10pt]\hline
+Extraction & Selected indexed video & Feature arrays, timestamps, masks and QC. \\[10pt]\hline
+Training & Train / validation token-motion pairs & Run configuration, statistics, curves and checkpoints. \\[10pt]\hline
+Evaluation & Frozen selected runs & Saved per-item errors, aggregate tables and test lock. \\[10pt]\hline
+Retargeting & Existing motion sequence & Bone targets, quaternions and expression JSON. \\[10pt]\hline
+Browser viewer & VRM plus exported JSON & Avatar playback; separate skeleton debugging output. \\[10pt]\hline
+\end{longtable}
+\endgroup
+
+The historical engineering checks include a hand-centering correction and \nolinkurl{interruption/resume} checks. A hand landmark coordinate system that is not already wrist-centered must be recentered before its shape can be combined with body wrist positions. Otherwise, a coordinate origin error can be misinterpreted as motion. Likewise, a resumed training run must restore optimizer and random-state information if it is to continue consistently. These are implementation checks rather than additional linguistic performance results.
+
+The current renderer still has constraints that matter for a report demonstration. It does not solve full-body inverse kinematics or enforce hand-body contact. A direction can align with an arm segment while leaving its axial twist uncertain. A valid expression coefficient does not establish that a facial grammatical marker is correct. These limits motivate inspecting the intermediate skeleton and the avatar separately instead of using a single attractive rendering as evidence for every stage.

@@ -1,0 +1,23 @@
+% Main file. Overleaf compiler: XeLaTeX.
+\documentclass[12pt,oneside]{report}
+\input{preamble}
+\newlength{\TableAvail}
+\begin{document}
+\pagenumbering{roman}
+\input{frontmatter/cover}
+\input{frontmatter/approval}
+\input{frontmatter/declaration}
+\input{frontmatter/acknowledgements}
+\input{frontmatter/abstract}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{TABLE OF CONTENTS}\begingroup\hypersetup{colorlinks=true,linkcolor=blue}\setlength{\parskip}{5pt}\tableofcontents\endgroup
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{LIST OF FIGURES}\begingroup\hypersetup{colorlinks=true,linkcolor=blue}\setlength{\parskip}{5pt}\listoffigures\endgroup
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{LIST OF TABLES}\begingroup\hypersetup{colorlinks=true,linkcolor=blue}\setlength{\parskip}{5pt}\listoftables\endgroup
+\clearpage\pagenumbering{arabic}
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_literature}
+\input{chapters/ch3_methodology}
+\input{chapters/ch4_results}
+\input{chapters/ch5_conclusions}
+\input{references}
+
+\end{document}

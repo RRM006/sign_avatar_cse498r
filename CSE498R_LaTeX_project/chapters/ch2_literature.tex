@@ -1,0 +1,62 @@
+\chapter{Research Literature Review}
+
+\section{Existing Research and Limitations}
+
+Research related to this project falls into three groups: notation-driven sign animation, learned continuous sign production and supporting perception or rendering technology. These groups solve different problems. A recognition model classifies a person's gesture; a production model generates a gesture from language. Likewise, a word-level sign dictionary does not by itself establish sentence-level translation. We use these distinctions to avoid comparing incompatible accuracy measures.
+
+\subsection{Bangla Sign Animation and Notation-Based Approaches}
+
+Islam et al. presented IsharaKotha, a Bangla corpus containing 3,823 HamNoSys-based signs \cite{ishara}. Its pipeline combines a Bangla lemmatizer with sign-notation files and an avatar evaluation interface. Two professional interpreters and one sign-language user rated the animations, with a reported average of 3.14 on a four-point scale. This work shows the value of language-specific sign resources and user assessment. Its rating is not comparable with the coordinate errors in our experiment, and its corpus must not be confused with our project's 5,010-video collection.
+
+Karim et al. developed a computer-graphics approach using HamNoSys notation and SiGML animation for Bangla gestures \cite{karim}. A notation-based system can explicitly encode sign properties and reuse authored animation resources. Its engineering challenge differs from ours: we derive continuous feature sequences from recorded videos and train a motion predictor. Our study does not reproduce their notation corpus or claim that learned landmarks automatically replace linguistic annotation.
+
+The team's literature archive also includes A Smart Tutor Avatar for Mimicking Characters of Bangla Sign Language \cite{tutor}. Its main tasks are isolated-character recognition and visual tutoring. It is relevant to local accessibility and teaching, but character-detection scores are not evidence that unrestricted Bangla sentences can be translated into continuous signing. The study is therefore discussed as recognition and tutoring work rather than as a sentence-level motion-generation baseline.
+
+\subsection{Related Avatar Integration Systems}
+
+Chandana and Gowda describe a multilingual speech-to-sign avatar system \cite{multilingual}. Mehataj et al. discuss real-time translation with a three-dimensional avatar \cite{realtime}. Kulkarni et al. present a speech-to-sign communication pipeline \cite{nextgen}. These works illustrate how preprocessing, sign mapping and visual presentation can be combined. However, their tasks, target sign languages and evaluation procedures differ from our Bangla text-to-motion experiment. Their reported system behaviour cannot be imported as evidence about our prototype.
+
+The project excludes speech input even though several reviewed systems include it. This keeps the research question focused on text-to-sign production. It also prevents a speech-recognition component from obscuring whether a failure arises in language mapping, motion generation or rendering. Our comparison therefore emphasizes intermediate representations, continuous movement and evaluation rather than speech-transcription performance.
+
+\subsection{Continuous Sign Language Production}
+
+Saunders, Camgoz and Bowden introduced Progressive Transformers for continuous sign-language production \cite{progressive}. Their model uses a progression counter and considers both direct text-to-pose generation and a stacked route with a gloss intermediary. They also evaluate generated signing through back-translation on a benchmark dataset. The study motivates examining both language interfaces and time-dependent pose generation, but its benchmark and sign language are different from ours.
+
+Our implemented Model B is a non-autoregressive Transformer with a predicted sequence length and normalized-time queries. It is not a reproduction of the Progressive Transformer. A compact adaptation of that family is selected for the next study, but no adaptation result is available. Treating these two models as identical would misrepresent both the published method and our implementation.
+
+The Transformer architecture introduced by Vaswani et al. provides the attention-based sequence-processing components used by Model B \cite{transformer}. Model A instead uses a recurrent encoder-decoder with additive attention, following the alignment principle described by Bahdanau, Cho and Bengio \cite{attention}. These references explain the architectural foundations. Neither reference validates the project-specific labels, extracted motion or final avatar output.
+
+\subsection{Perception, Representation and Rendering}
+
+MediaPipe provides a framework for assembling perception pipelines, including efficient processing and synchronization of time-dependent inputs \cite{mediapipe}. Its Holistic approach combines body, hand and facial estimation \cite{holistic}. We use a task-based HolisticLandmarker implementation to derive motion targets from video. These are estimates from a vision model, not motion-capture ground truth. Hand occlusion, camera geometry and tracking failures can therefore influence both training and evaluation.
+
+A standard humanoid rig offers a reusable target for those estimates. VRM defines a humanoid avatar format and conventions for pose and expression control \cite{vrm}. Three.js supplies scene rendering and quaternion operations \cite{three}. Our renderer combines these tools with a project-specific direction-based retargeter. The mapping from observed points to bone rotations remains an approximation, particularly for hand twist, contact and depth.
+
+The One Euro filter is a practical technique for reducing jitter while adapting its response to movement speed \cite{oneeuro}. The project uses it during motion postprocessing. Filtering can improve visual stability, but it cannot reconstruct a missing sign or guarantee that the filtered movement preserves linguistic distinctions. For this reason, filtering belongs to the rendering pipeline rather than being treated as an accuracy result.
+
+\subsection{Evaluation and Research Gap}
+
+Text metrics measure agreement with a reference sequence. Word error rate counts substitutions, deletions and insertions. BLEU measures n-gram overlap \cite{bleu}, while chrF uses character n-gram precision and recall \cite{chrf}. SacreBLEU addresses reproducible reporting of text-overlap scores \cite{sacrebleu}. In the completed Model A experiment, the reference is the deterministic G0 rule output. The scores therefore measure imitation of that rule system rather than translation against independently annotated Bangla Sign Language.
+
+Motion metrics answer another question: how close are predicted coordinates to an extracted reference trajectory? Mean joint error and dynamic-time-warped error are useful for controlled comparison, but a nearly static prediction can achieve moderate coordinate error by staying near a central pose. Movement amplitude, temporal variation, hand activity and qualitative inspection are therefore necessary companions to reconstruction error.
+
+The main gap addressed by this project is a reproducible, modest-scale Bangla text-to-motion baseline whose intermediate data, simple baselines, renderer and failure modes can all be inspected. Table \ref{tab:related} summarizes the relationship between prior work and this study. Our present evidence supports further controlled experimentation; it does not yet support a claim of usable automatic interpretation.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-34.40pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2200\TableAvail}|>{\raggedright\arraybackslash}p{0.3000\TableAvail}|>{\raggedright\arraybackslash}p{0.4800\TableAvail}|}
+\caption{RELATED WORK AND ITS RELATIONSHIP TO THE PRESENT STUDY.}\label{tab:related}\\
+\hline
+{\centering\textbf{Study}\par} & {\centering\textbf{Representation / task}\par} & {\centering\textbf{Relevance and limitation}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Study}\par} & {\centering\textbf{Representation / task}\par} & {\centering\textbf{Relevance and limitation}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+IsharaKotha [1] & HamNoSys → SiGML; Bangla sign lexicon & 3,823 signs; human-rated animations. Not our video corpus or a learned motion benchmark. \\[10pt]\hline
+Karim et al. [2] & Rule and notation-based Bangla animation & Language-specific avatar route; different supervision and evaluation from landmark regression. \\[10pt]\hline
+Smart Tutor [4] & Isolated BdSL character recognition & Tutoring context; character-detection metrics do not measure sentence generation. \\[10pt]\hline
+Integration systems [5]–[7] & Speech/text mapping and avatar presentation & Architecture examples; different languages, tasks and incomplete comparable motion evaluation. \\[10pt]\hline
+Saunders et al. [3] & Continuous sign production; counter decoding & Motivates direct/stacked comparison; a different model and benchmark. \\[10pt]\hline
+Present project & Video-derived 208-value frames; token-to-motion & Reproducible small-scale baseline; motion damping and no completed comprehension study. \\[10pt]\hline
+\end{longtable}
+\endgroup

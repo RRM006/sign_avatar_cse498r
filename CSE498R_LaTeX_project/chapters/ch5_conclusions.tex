@@ -1,0 +1,27 @@
+\renewcommand{\thesection}{8.\arabic{section}}
+\titlespacing*{\chapter}{0pt}{12pt}{0pt}
+\chapter{Conclusions}
+
+\section{Summary}
+
+This project developed an inspectable research pipeline for Bangla text-to-sign production through a three-dimensional avatar. Its completed components include dataset indexing, leakage-aware subset metadata, video-derived motion features, a recurrent text-to-pseudo-gloss model, a non-autoregressive token-to-motion model, average-motion and retrieval baselines, motion export and browser rendering.
+
+The completed 400-clip experiment provides the main quantitative evidence. Across three seeds, the G0-input motion model reduced body and hand reconstruction errors relative to B0 and B1. Its body dynamic-time-warped error was 0.181 shoulder widths. However, velocity and hand-energy ratios of 0.14 and 0.03 showed strong movement suppression. The direct-word ablation did not provide evidence that G0 input improves position accuracy. Model A's 19.7 percent word error rate describes agreement with G0 rather than validated Bangla Sign Language translation.
+
+The most important outcome is a clearer research direction. A working renderer, a low coordinate error and an understandable signed sentence are separate achievements. Our results establish the first and provide limited evidence for the second. The third remains to be evaluated with competent sign-language users and appropriate linguistic references.
+
+\section{Limitations}
+
+The present study is limited by its small, signer-dependent evaluation set, noisy and incomplete hand tracking, pseudo-gloss supervision in the completed run, approximate avatar retargeting and the absence of a human comprehension study. The implemented demonstration does not integrate Model A. Existing sequence-length and token limits also restrict the range of sentences that can be handled reliably.
+
+The original dataset labels are now confirmed as the intended gloss source, but that policy change has not yet been integrated into a new full-corpus training pipeline. Synthetic text generation provides nonblank training inputs while introducing a near-copy bias. No result in this report should be interpreted as a completed full-data comparison or a test on naturally authored unseen Bangla text.
+
+\section{Future Improvement}
+
+The next stage should first connect the new paired-data definition to a versioned loader and preserve separate metrics for expanded and \nolinkurl{same_as_gloss} rows. Complete sentence-video pairs require length-aware batching and explicit masks rather than silent truncation. Additional shared-segment checks and signer metadata would strengthen evaluation design where those records can be established.
+
+The selected future motion comparison includes the existing Model B, an attention-based bidirectional recurrent model and a compact Progressive Transformer adaptation. B0 and B1 remain additional baselines. These choices are recorded for the next study, while their exact implementation and results remain pending. Any temporal-loss or retrieval change should be tested against the existing under-motion finding using a fresh frozen protocol.
+
+Human evaluation should examine whether users can identify meaning, distinguish related sentences and understand questions or negation. It should separate motion naturalness from semantic correctness and collect feedback under an approved review procedure. A blinded comparison of generated output, a real reference and retrieval would be more informative than asking only whether the avatar looks smooth.
+
+The long-term aim remains an accessible Bangla sentence-to-avatar system. Reaching that aim requires evidence at each stage: meaningful language targets, sufficiently reliable motion, faithful retargeting and understandable signing. The present directed-research work supplies a reproducible starting point and concrete failure measurements for that progression.

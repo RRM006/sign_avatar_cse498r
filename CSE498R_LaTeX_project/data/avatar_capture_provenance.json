@@ -1,0 +1,887 @@
+[
+  {
+    "demo": "/versions/k400/outputs/avatar/1255/",
+    "frame": 30,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 565,
+          "mean_deg": 0.49653685796113484,
+          "max_deg": 3.2869171777706874
+        },
+        "hands": {
+          "n": 226,
+          "mean_deg": 6.891630910044035e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3390,
+          "mean_deg": 5.534168717620728e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 695,
+          "mean_deg": 0.553810342826381,
+          "max_deg": 3.6646870673831695
+        },
+        "hands": {
+          "n": 278,
+          "mean_deg": 3.198338520140316e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 4170,
+          "mean_deg": 4.596403537995917e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_1255_frame_0030.png",
+    "image_sha256": "a700021cf4d4111a9f297f205ac99f23761de7975e0bfe6eaada93c0fc86df94",
+    "created_utc": "2026-11-28T14:06:21.719139+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/1255/demo_log.json": "58f425f67c9bd4ba002b2088b1ca4e52e6423c455179403d25e4b1facb80026a",
+      "versions/k400/outputs/avatar/1255/motion_modelB.json": "7f8cb393875790b07cfa7a80d16fc2050ae0b6dd2449346c0fdd60d1a517b995",
+      "versions/k400/outputs/avatar/1255/motion_B1.json": "1441c26dd32b90b8f0faefee9e80a855394bf38c7696e45a6aeaf6a2b722ce12"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 787,
+    "source_image": "versions/report_captures/2026-11-28/k400_1255_frame_0030.png",
+    "included": "figures/avatar_outputs/k400_1255_frame_0030.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/1255/",
+    "frame": 70,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 565,
+          "mean_deg": 0.49653685796113484,
+          "max_deg": 3.2869171777706874
+        },
+        "hands": {
+          "n": 226,
+          "mean_deg": 6.891630910044035e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3390,
+          "mean_deg": 5.534168717620728e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 695,
+          "mean_deg": 0.553810342826381,
+          "max_deg": 3.6646870673831695
+        },
+        "hands": {
+          "n": 278,
+          "mean_deg": 3.198338520140316e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 4170,
+          "mean_deg": 4.596403537995917e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_1255_frame_0070.png",
+    "image_sha256": "62ffd83ecbdcfaf65f03607d1c6b67304ef8560399761de9c98edd47930fce56",
+    "created_utc": "2026-11-28T14:07:02.712489+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/1255/demo_log.json": "58f425f67c9bd4ba002b2088b1ca4e52e6423c455179403d25e4b1facb80026a",
+      "versions/k400/outputs/avatar/1255/motion_modelB.json": "7f8cb393875790b07cfa7a80d16fc2050ae0b6dd2449346c0fdd60d1a517b995",
+      "versions/k400/outputs/avatar/1255/motion_B1.json": "1441c26dd32b90b8f0faefee9e80a855394bf38c7696e45a6aeaf6a2b722ce12"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 787,
+    "source_image": "versions/report_captures/2026-11-28/k400_1255_frame_0070.png",
+    "included": "figures/avatar_outputs/k400_1255_frame_0070.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/1255/",
+    "frame": 110,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 565,
+          "mean_deg": 0.49653685796113484,
+          "max_deg": 3.2869171777706874
+        },
+        "hands": {
+          "n": 226,
+          "mean_deg": 6.891630910044035e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3390,
+          "mean_deg": 5.534168717620728e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 695,
+          "mean_deg": 0.553810342826381,
+          "max_deg": 3.6646870673831695
+        },
+        "hands": {
+          "n": 278,
+          "mean_deg": 3.198338520140316e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 4170,
+          "mean_deg": 4.596403537995917e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_1255_frame_0110.png",
+    "image_sha256": "d25927e4ad55a45478443e83c8eff3a74a07188566c4d09c0e3fcb1c08971b01",
+    "created_utc": "2026-11-28T14:07:04.389384+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/1255/demo_log.json": "58f425f67c9bd4ba002b2088b1ca4e52e6423c455179403d25e4b1facb80026a",
+      "versions/k400/outputs/avatar/1255/motion_modelB.json": "7f8cb393875790b07cfa7a80d16fc2050ae0b6dd2449346c0fdd60d1a517b995",
+      "versions/k400/outputs/avatar/1255/motion_B1.json": "1441c26dd32b90b8f0faefee9e80a855394bf38c7696e45a6aeaf6a2b722ce12"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 787,
+    "source_image": "versions/report_captures/2026-11-28/k400_1255_frame_0110.png",
+    "included": "figures/avatar_outputs/k400_1255_frame_0110.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/1863/",
+    "frame": 27,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 610,
+          "mean_deg": 0.5135253598400559,
+          "max_deg": 3.26691796993355
+        },
+        "hands": {
+          "n": 244,
+          "mean_deg": 7.92779715786067e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3660,
+          "mean_deg": 5.7460809659197154e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 680,
+          "mean_deg": 0.441881058690131,
+          "max_deg": 2.9142280960775384
+        },
+        "hands": {
+          "n": 272,
+          "mean_deg": 5.488408983315717e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 4080,
+          "mean_deg": 5.018862770264961e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_1863_frame_0027.png",
+    "image_sha256": "8799d18b1b0863126dba0ba5c0231a599013c069ae7d9e51e5bc39f1a6c223ea",
+    "created_utc": "2026-11-28T14:07:12.403119+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/1863/demo_log.json": "3a5c30147143dac290de75104a6deacb3690bdbdcdaec7ae3bcfbe799cd35293",
+      "versions/k400/outputs/avatar/1863/motion_modelB.json": "57697b6be57653fa271bc33291ec7ac2e92525e04ed02d9b740c387f31c5025c",
+      "versions/k400/outputs/avatar/1863/motion_B1.json": "d5e4dde3dbc29d368b41e007c707eb9f0eef6904de2ffc95eece626757301eba"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 1663,
+    "source_image": "versions/report_captures/2026-11-28/k400_1863_frame_0027.png",
+    "included": "figures/avatar_outputs/k400_1863_frame_0027.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/1863/",
+    "frame": 67,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 610,
+          "mean_deg": 0.5135253598400559,
+          "max_deg": 3.26691796993355
+        },
+        "hands": {
+          "n": 244,
+          "mean_deg": 7.92779715786067e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3660,
+          "mean_deg": 5.7460809659197154e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 680,
+          "mean_deg": 0.441881058690131,
+          "max_deg": 2.9142280960775384
+        },
+        "hands": {
+          "n": 272,
+          "mean_deg": 5.488408983315717e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 4080,
+          "mean_deg": 5.018862770264961e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_1863_frame_0067.png",
+    "image_sha256": "5dc5116484f8ce875c674b65b24ea9731955754afaa71f82643f90b90b90bf23",
+    "created_utc": "2026-11-28T14:07:14.375913+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/1863/demo_log.json": "3a5c30147143dac290de75104a6deacb3690bdbdcdaec7ae3bcfbe799cd35293",
+      "versions/k400/outputs/avatar/1863/motion_modelB.json": "57697b6be57653fa271bc33291ec7ac2e92525e04ed02d9b740c387f31c5025c",
+      "versions/k400/outputs/avatar/1863/motion_B1.json": "d5e4dde3dbc29d368b41e007c707eb9f0eef6904de2ffc95eece626757301eba"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 1663,
+    "source_image": "versions/report_captures/2026-11-28/k400_1863_frame_0067.png",
+    "included": "figures/avatar_outputs/k400_1863_frame_0067.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/1863/",
+    "frame": 107,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 610,
+          "mean_deg": 0.5135253598400559,
+          "max_deg": 3.26691796993355
+        },
+        "hands": {
+          "n": 244,
+          "mean_deg": 7.92779715786067e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3660,
+          "mean_deg": 5.7460809659197154e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 680,
+          "mean_deg": 0.441881058690131,
+          "max_deg": 2.9142280960775384
+        },
+        "hands": {
+          "n": 272,
+          "mean_deg": 5.488408983315717e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 4080,
+          "mean_deg": 5.018862770264961e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_1863_frame_0107.png",
+    "image_sha256": "90e34d32051fec26f6c46d5c730d892a8d1ac8064db2121c1eed8e15d2adb333",
+    "created_utc": "2026-11-28T14:07:16.171603+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/1863/demo_log.json": "3a5c30147143dac290de75104a6deacb3690bdbdcdaec7ae3bcfbe799cd35293",
+      "versions/k400/outputs/avatar/1863/motion_modelB.json": "57697b6be57653fa271bc33291ec7ac2e92525e04ed02d9b740c387f31c5025c",
+      "versions/k400/outputs/avatar/1863/motion_B1.json": "d5e4dde3dbc29d368b41e007c707eb9f0eef6904de2ffc95eece626757301eba"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 1663,
+    "source_image": "versions/report_captures/2026-11-28/k400_1863_frame_0107.png",
+    "included": "figures/avatar_outputs/k400_1863_frame_0107.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/2513/",
+    "frame": 23,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 570,
+          "mean_deg": 0.6228089529021545,
+          "max_deg": 4.104438811809903
+        },
+        "hands": {
+          "n": 228,
+          "mean_deg": 4.9588673795796255e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3420,
+          "mean_deg": 5.97205670334692e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 410,
+          "mean_deg": 0.6041797581895021,
+          "max_deg": 4.654842084565551
+        },
+        "hands": {
+          "n": 164,
+          "mean_deg": 5.942167519659557e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2460,
+          "mean_deg": 6.027400649386248e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_2513_frame_0023.png",
+    "image_sha256": "bbb559d48ac11fe39c45821df8601e84c4d39ff0fb69c315c05e1a4b10a3e409",
+    "created_utc": "2026-11-28T14:07:24.576634+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/2513/demo_log.json": "2210574679015a6911f01ee4134a447e0523f03e1e1c94b51e9926b49846edf1",
+      "versions/k400/outputs/avatar/2513/motion_modelB.json": "3420649bde1f91636c3caf4313fba1e8c2e02e552425f657718b3d00eb206f53",
+      "versions/k400/outputs/avatar/2513/motion_B1.json": "17091f81b9ed0ee2fdfac2fb0a79eb7f0a8a35a1c68e4d58dc6291fdb3dd51e5"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 2492,
+    "source_image": "versions/report_captures/2026-11-28/k400_2513_frame_0023.png",
+    "included": "figures/avatar_outputs/k400_2513_frame_0023.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/2513/",
+    "frame": 56,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 570,
+          "mean_deg": 0.6228089529021545,
+          "max_deg": 4.104438811809903
+        },
+        "hands": {
+          "n": 228,
+          "mean_deg": 4.9588673795796255e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3420,
+          "mean_deg": 5.97205670334692e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 410,
+          "mean_deg": 0.6041797581895021,
+          "max_deg": 4.654842084565551
+        },
+        "hands": {
+          "n": 164,
+          "mean_deg": 5.942167519659557e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2460,
+          "mean_deg": 6.027400649386248e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_2513_frame_0056.png",
+    "image_sha256": "836bb94325281b8a23d56d4bfc1cef3bc2a2a8b527a2b5cd0d063d6e769b3dae",
+    "created_utc": "2026-11-28T14:07:25.842922+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/2513/demo_log.json": "2210574679015a6911f01ee4134a447e0523f03e1e1c94b51e9926b49846edf1",
+      "versions/k400/outputs/avatar/2513/motion_modelB.json": "3420649bde1f91636c3caf4313fba1e8c2e02e552425f657718b3d00eb206f53",
+      "versions/k400/outputs/avatar/2513/motion_B1.json": "17091f81b9ed0ee2fdfac2fb0a79eb7f0a8a35a1c68e4d58dc6291fdb3dd51e5"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 2492,
+    "source_image": "versions/report_captures/2026-11-28/k400_2513_frame_0056.png",
+    "included": "figures/avatar_outputs/k400_2513_frame_0056.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/2513/",
+    "frame": 90,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 570,
+          "mean_deg": 0.6228089529021545,
+          "max_deg": 4.104438811809903
+        },
+        "hands": {
+          "n": 228,
+          "mean_deg": 4.9588673795796255e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 3420,
+          "mean_deg": 5.97205670334692e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 410,
+          "mean_deg": 0.6041797581895021,
+          "max_deg": 4.654842084565551
+        },
+        "hands": {
+          "n": 164,
+          "mean_deg": 5.942167519659557e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2460,
+          "mean_deg": 6.027400649386248e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_2513_frame_0090.png",
+    "image_sha256": "88c861530a99cb828c9b4246a37c83402ffb38d684a9f011755be3369a94a256",
+    "created_utc": "2026-11-28T14:07:27.253575+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/2513/demo_log.json": "2210574679015a6911f01ee4134a447e0523f03e1e1c94b51e9926b49846edf1",
+      "versions/k400/outputs/avatar/2513/motion_modelB.json": "3420649bde1f91636c3caf4313fba1e8c2e02e552425f657718b3d00eb206f53",
+      "versions/k400/outputs/avatar/2513/motion_B1.json": "17091f81b9ed0ee2fdfac2fb0a79eb7f0a8a35a1c68e4d58dc6291fdb3dd51e5"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 2492,
+    "source_image": "versions/report_captures/2026-11-28/k400_2513_frame_0090.png",
+    "included": "figures/avatar_outputs/k400_2513_frame_0090.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/3061/",
+    "frame": 14,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 355,
+          "mean_deg": 0.492145599790519,
+          "max_deg": 3.561316713669173
+        },
+        "hands": {
+          "n": 142,
+          "mean_deg": 6.261535976049351e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2130,
+          "mean_deg": 7.269314981027049e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 325,
+          "mean_deg": 0.29800153615212377,
+          "max_deg": 2.875242285579174
+        },
+        "hands": {
+          "n": 130,
+          "mean_deg": 5.5260259949899156e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 1950,
+          "mean_deg": 4.978090766634579e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_3061_frame_0014.png",
+    "image_sha256": "f4ad465b03e79f822e8ea17d73c2f34f7c43fbd75149f836bb2bab45227d2ad8",
+    "created_utc": "2026-11-28T14:07:35.204581+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/3061/demo_log.json": "7dcf2d72c8fdeeee6215c917f933845e74d1ec407f6f482282969d8fd1707051",
+      "versions/k400/outputs/avatar/3061/motion_modelB.json": "c5f04b8ded8128acf0bf511e831c3a0327c22d5117bfa3c57a70c4ce01384103",
+      "versions/k400/outputs/avatar/3061/motion_B1.json": "8b74fc65443353a6d9729e46341c8736a5bd90dd6e08852dedb9da27048ec74a"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 3062,
+    "source_image": "versions/report_captures/2026-11-28/k400_3061_frame_0014.png",
+    "included": "figures/avatar_outputs/k400_3061_frame_0014.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/3061/",
+    "frame": 35,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 355,
+          "mean_deg": 0.492145599790519,
+          "max_deg": 3.561316713669173
+        },
+        "hands": {
+          "n": 142,
+          "mean_deg": 6.261535976049351e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2130,
+          "mean_deg": 7.269314981027049e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 325,
+          "mean_deg": 0.29800153615212377,
+          "max_deg": 2.875242285579174
+        },
+        "hands": {
+          "n": 130,
+          "mean_deg": 5.5260259949899156e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 1950,
+          "mean_deg": 4.978090766634579e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_3061_frame_0035.png",
+    "image_sha256": "b04ded424775e9542aef43aa95505d12f7650f871ef1e56e075f3036265d4261",
+    "created_utc": "2026-11-28T14:07:36.475185+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/3061/demo_log.json": "7dcf2d72c8fdeeee6215c917f933845e74d1ec407f6f482282969d8fd1707051",
+      "versions/k400/outputs/avatar/3061/motion_modelB.json": "c5f04b8ded8128acf0bf511e831c3a0327c22d5117bfa3c57a70c4ce01384103",
+      "versions/k400/outputs/avatar/3061/motion_B1.json": "8b74fc65443353a6d9729e46341c8736a5bd90dd6e08852dedb9da27048ec74a"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 3062,
+    "source_image": "versions/report_captures/2026-11-28/k400_3061_frame_0035.png",
+    "included": "figures/avatar_outputs/k400_3061_frame_0035.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/3061/",
+    "frame": 56,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 355,
+          "mean_deg": 0.492145599790519,
+          "max_deg": 3.561316713669173
+        },
+        "hands": {
+          "n": 142,
+          "mean_deg": 6.261535976049351e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2130,
+          "mean_deg": 7.269314981027049e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 325,
+          "mean_deg": 0.29800153615212377,
+          "max_deg": 2.875242285579174
+        },
+        "hands": {
+          "n": 130,
+          "mean_deg": 5.5260259949899156e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 1950,
+          "mean_deg": 4.978090766634579e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_3061_frame_0056.png",
+    "image_sha256": "39165c47b076fc9ab5a071b0f0250605ce6a426302c9ca2d396d801c3c573367",
+    "created_utc": "2026-11-28T14:07:37.839224+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/3061/demo_log.json": "7dcf2d72c8fdeeee6215c917f933845e74d1ec407f6f482282969d8fd1707051",
+      "versions/k400/outputs/avatar/3061/motion_modelB.json": "c5f04b8ded8128acf0bf511e831c3a0327c22d5117bfa3c57a70c4ce01384103",
+      "versions/k400/outputs/avatar/3061/motion_B1.json": "8b74fc65443353a6d9729e46341c8736a5bd90dd6e08852dedb9da27048ec74a"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 3062,
+    "source_image": "versions/report_captures/2026-11-28/k400_3061_frame_0056.png",
+    "included": "figures/avatar_outputs/k400_3061_frame_0056.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/3232/",
+    "frame": 18,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 445,
+          "mean_deg": 0.6653269931840006,
+          "max_deg": 4.7121829202874475
+        },
+        "hands": {
+          "n": 178,
+          "mean_deg": 5.9544541452209375e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2670,
+          "mean_deg": 5.498082459031372e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 360,
+          "mean_deg": 0.6823041268502207,
+          "max_deg": 4.5114473781213995
+        },
+        "hands": {
+          "n": 144,
+          "mean_deg": 3.557390192714975e-08,
+          "max_deg": 8.537736462515939e-07
+        },
+        "fingers": {
+          "n": 2160,
+          "mean_deg": 4.560763018186999e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_3232_frame_0018.png",
+    "image_sha256": "722bc2c44e70e2410513cde04c4ba135c15825f5608d1a2b7ad4bcbb6780be3d",
+    "created_utc": "2026-11-28T14:07:46.091969+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/3232/demo_log.json": "78c0d3fe66a80a7e2fd7603bd34f81cb6ae13ca9c5b33d3bb55818d284140f90",
+      "versions/k400/outputs/avatar/3232/motion_modelB.json": "c4374d383c6807ea707ea2ad5fc6d0e621d1dc4dc5b4112b85e6c1cde39b9207",
+      "versions/k400/outputs/avatar/3232/motion_B1.json": "10c782f4755b68cc63376089cc3b443f7324f2fbff2e9a3f97d3c546edfa6526"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 3098,
+    "source_image": "versions/report_captures/2026-11-28/k400_3232_frame_0018.png",
+    "included": "figures/avatar_outputs/k400_3232_frame_0018.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/3232/",
+    "frame": 46,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 445,
+          "mean_deg": 0.6653269931840006,
+          "max_deg": 4.7121829202874475
+        },
+        "hands": {
+          "n": 178,
+          "mean_deg": 5.9544541452209375e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2670,
+          "mean_deg": 5.498082459031372e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 360,
+          "mean_deg": 0.6823041268502207,
+          "max_deg": 4.5114473781213995
+        },
+        "hands": {
+          "n": 144,
+          "mean_deg": 3.557390192714975e-08,
+          "max_deg": 8.537736462515939e-07
+        },
+        "fingers": {
+          "n": 2160,
+          "mean_deg": 4.560763018186999e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_3232_frame_0046.png",
+    "image_sha256": "0e38ebc7f71a05053636e1e037ea00ae51ff3616c1ed06da0472a01d0c40a76f",
+    "created_utc": "2026-11-28T14:07:47.382019+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/3232/demo_log.json": "78c0d3fe66a80a7e2fd7603bd34f81cb6ae13ca9c5b33d3bb55818d284140f90",
+      "versions/k400/outputs/avatar/3232/motion_modelB.json": "c4374d383c6807ea707ea2ad5fc6d0e621d1dc4dc5b4112b85e6c1cde39b9207",
+      "versions/k400/outputs/avatar/3232/motion_B1.json": "10c782f4755b68cc63376089cc3b443f7324f2fbff2e9a3f97d3c546edfa6526"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 3098,
+    "source_image": "versions/report_captures/2026-11-28/k400_3232_frame_0046.png",
+    "included": "figures/avatar_outputs/k400_3232_frame_0046.png"
+  },
+  {
+    "demo": "/versions/k400/outputs/avatar/3232/",
+    "frame": 74,
+    "fps": 15,
+    "mirror": false,
+    "roundtrip": {
+      "modelB": {
+        "body": {
+          "n": 445,
+          "mean_deg": 0.6653269931840006,
+          "max_deg": 4.7121829202874475
+        },
+        "hands": {
+          "n": 178,
+          "mean_deg": 5.9544541452209375e-08,
+          "max_deg": 1.2074182697257333e-06
+        },
+        "fingers": {
+          "n": 2670,
+          "mean_deg": 5.498082459031372e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      },
+      "B1": {
+        "body": {
+          "n": 360,
+          "mean_deg": 0.6823041268502207,
+          "max_deg": 4.5114473781213995
+        },
+        "hands": {
+          "n": 144,
+          "mean_deg": 3.557390192714975e-08,
+          "max_deg": 8.537736462515939e-07
+        },
+        "fingers": {
+          "n": 2160,
+          "mean_deg": 4.560763018186999e-08,
+          "max_deg": 1.2074182697257333e-06
+        }
+      }
+    },
+    "image": "k400_3232_frame_0074.png",
+    "image_sha256": "ae6a18c5c64a283066418fd614d9fc905268c2258ea646961c3bcccf79ee7954",
+    "created_utc": "2026-11-28T14:07:48.748677+00:00",
+    "source_hashes": {
+      "versions/k400/outputs/avatar/3232/demo_log.json": "78c0d3fe66a80a7e2fd7603bd34f81cb6ae13ca9c5b33d3bb55818d284140f90",
+      "versions/k400/outputs/avatar/3232/motion_modelB.json": "c4374d383c6807ea707ea2ad5fc6d0e621d1dc4dc5b4112b85e6c1cde39b9207",
+      "versions/k400/outputs/avatar/3232/motion_B1.json": "10c782f4755b68cc63376089cc3b443f7324f2fbff2e9a3f97d3c546edfa6526"
+    },
+    "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+    "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+    "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+    "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+    "model_run": null,
+    "seed": null,
+    "b1_source_index": 3098,
+    "source_image": "versions/report_captures/2026-11-28/k400_3232_frame_0074.png",
+    "included": "figures/avatar_outputs/k400_3232_frame_0074.png"
+  }
+]

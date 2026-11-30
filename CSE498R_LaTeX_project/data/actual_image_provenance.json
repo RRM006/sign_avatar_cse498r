@@ -1,0 +1,147 @@
+[
+  {
+    "source": "versions/k400/outputs/figures/F1_split_summary.png",
+    "included": "figures/actual_outputs/F1_split_summary.png",
+    "kind": "original saved experiment plot",
+    "source_sha256": "5b1e380ac1ef5b3be1a6d8d1209fc7edcda47d9ebb8728dfcd383bb365d06c90",
+    "included_sha256": "5b1e380ac1ef5b3be1a6d8d1209fc7edcda47d9ebb8728dfcd383bb365d06c90"
+  },
+  {
+    "source": "versions/k400/outputs/figures/F2_curves_modelB_gloss.png",
+    "included": "figures/actual_outputs/F2_curves_modelB_gloss.png",
+    "kind": "original saved experiment plot",
+    "source_sha256": "cef55abdbb15568a2133fa5223f229a8c8d667862e5c77cb6246acf5d22ade26",
+    "included_sha256": "cef55abdbb15568a2133fa5223f229a8c8d667862e5c77cb6246acf5d22ade26"
+  },
+  {
+    "source": "versions/k400/outputs/figures/F3_curves_modelB_text.png",
+    "included": "figures/actual_outputs/F3_curves_modelB_text.png",
+    "kind": "original saved experiment plot",
+    "source_sha256": "8895463f37a98a81d7820ab7cdb92d95ca377caeca481f8d812ccfd7b8925304",
+    "included_sha256": "8895463f37a98a81d7820ab7cdb92d95ca377caeca481f8d812ccfd7b8925304"
+  },
+  {
+    "source": "versions/k400/outputs/figures/F4_curves_modelA.png",
+    "included": "figures/actual_outputs/F4_curves_modelA.png",
+    "kind": "original saved experiment plot",
+    "source_sha256": "5f9f3c4f81e13260bd5ddbaf59edadd77b1f85e82c5ffa86090d4c6590ed5ebd",
+    "included_sha256": "5f9f3c4f81e13260bd5ddbaf59edadd77b1f85e82c5ffa86090d4c6590ed5ebd"
+  },
+  {
+    "source": "versions/k400/outputs/figures/F5_methods_test.png",
+    "included": "figures/actual_outputs/F5_methods_test.png",
+    "kind": "original saved experiment plot",
+    "source_sha256": "3015dc1ca6e42fdb7a391b5ae04aa8b0f5091f50fdd72a24d198128d5cb81698",
+    "included_sha256": "3015dc1ca6e42fdb7a391b5ae04aa8b0f5091f50fdd72a24d198128d5cb81698"
+  },
+  {
+    "source": "versions/k400/outputs/figures/F5_methods_val.png",
+    "included": "figures/actual_outputs/F5_methods_val.png",
+    "kind": "original saved experiment plot",
+    "source_sha256": "2be7810b45373dd876428f0ca3fc5cdfa33f287f78b9082c36ff68654885e139",
+    "included_sha256": "2be7810b45373dd876428f0ca3fc5cdfa33f287f78b9082c36ff68654885e139"
+  },
+  {
+    "source": "versions/k400/outputs/figures/F6_error_analysis_test.png",
+    "included": "figures/actual_outputs/F6_error_analysis_test.png",
+    "kind": "original saved experiment plot",
+    "source_sha256": "464fb067a8dddf18a98d4c1dd8496a6b236e4607365ccd94a7d079419fca341e",
+    "included_sha256": "464fb067a8dddf18a98d4c1dd8496a6b236e4607365ccd94a7d079419fca341e"
+  },
+  {
+    "source": "versions/k400/outputs/figures/F6_error_analysis_val.png",
+    "included": "figures/actual_outputs/F6_error_analysis_val.png",
+    "kind": "original saved experiment plot",
+    "source_sha256": "ca21cc82a82b8e8fd72da2a524ec388c27f7948e49507704b9122eaab4f3e248",
+    "included_sha256": "ca21cc82a82b8e8fd72da2a524ec388c27f7948e49507704b9122eaab4f3e248"
+  },
+  {
+    "source": "versions/k400/outputs/avatar/1255/skeleton_modelB_B1_real.mp4",
+    "included": "figures/actual_outputs/test_1255_saved_frames.png",
+    "kind": "unaltered saved video frames in a labelled montage",
+    "source_sha256": "d436d619f2b7c83abcd94c12303944466b074ced93952e2e67037a2746cacf87",
+    "included_sha256": "f02ab45378d0c9c562e5b68c47f927986f5c7f263415f64a00db1d526ec18e52",
+    "frame_indices": [
+      29,
+      72,
+      115
+    ],
+    "fps": 15.0,
+    "frames": 145,
+    "panels": "Model B, B1 retrieval, MediaPipe reference reconstruction; seed 42"
+  },
+  {
+    "source": "versions/k400/outputs/avatar/1863/skeleton_modelB_B1_real.mp4",
+    "included": "figures/actual_outputs/test_1863_saved_frames.png",
+    "kind": "unaltered saved video frames in a labelled montage",
+    "source_sha256": "4491862e78154917450bde5eff5708bcb3006651755101b9c7ba73ac0e347ab0",
+    "included_sha256": "c7bc194eaa1808a5b0c5b0b5f5eeca2c0528d10838912411e5fe48caccd4bb5d",
+    "frame_indices": [
+      27,
+      68,
+      108
+    ],
+    "fps": 15.0,
+    "frames": 136,
+    "panels": "Model B, B1 retrieval, MediaPipe reference reconstruction; seed 42"
+  },
+  {
+    "source": "versions/k400/outputs/avatar/2513/skeleton_modelB_B1_real.mp4",
+    "included": "figures/actual_outputs/test_2513_saved_frames.png",
+    "kind": "unaltered saved video frames in a labelled montage",
+    "source_sha256": "e8f963cac72f814ad02c328dcc1ff846ec6cffc45c4f99ac518e37a2bbaf4016",
+    "included_sha256": "6805c7479404236c09a809451dc82273955ed43a79907f81e6d0ed9e0cbfb06e",
+    "frame_indices": [
+      23,
+      56,
+      90
+    ],
+    "fps": 15.0,
+    "frames": 114,
+    "panels": "Model B, B1 retrieval, MediaPipe reference reconstruction; seed 42"
+  },
+  {
+    "source": "versions/k400/outputs/avatar/3061/skeleton_modelB_B1_real.mp4",
+    "included": "figures/actual_outputs/test_3061_saved_frames.png",
+    "kind": "unaltered saved video frames in a labelled montage",
+    "source_sha256": "c7b0645f88037b7a19ae9f62890da5d21f6ba8193b73cb641215e251b6b5f85b",
+    "included_sha256": "d0b4a917fedd05b08010423bbdc954a120fd36b61c77456c6d1338566a51dd01",
+    "frame_indices": [
+      14,
+      35,
+      56
+    ],
+    "fps": 15.0,
+    "frames": 71,
+    "panels": "Model B, B1 retrieval, MediaPipe reference reconstruction; seed 42"
+  },
+  {
+    "source": "versions/k400/outputs/avatar/3232/skeleton_modelB_B1_real.mp4",
+    "included": "figures/actual_outputs/test_3232_saved_frames.png",
+    "kind": "unaltered saved video frames in a labelled montage",
+    "source_sha256": "5ee832f24e14d8213118aa0431392c10a7f028d53dbc455e24e317bd681e2c7b",
+    "included_sha256": "c65661327408d7f64a1046e0d82abc67c95e2ee06d09850c709ceb5c7b02d331",
+    "frame_indices": [
+      18,
+      46,
+      74
+    ],
+    "fps": 15.0,
+    "frames": 93,
+    "panels": "Model B, B1 retrieval, MediaPipe reference reconstruction; seed 42"
+  },
+  {
+    "source": "work/paired_dataset/preview_paired.png",
+    "included": "figures/actual_outputs/paired_workbook_preview.png",
+    "kind": "saved synthetic-data preparation preview, not a model result",
+    "source_sha256": "6c6e1f7111d33e902dd2cd360f4d5cf95a7469f0d9537ba16d8f45da0bbed0f3",
+    "included_sha256": "6c6e1f7111d33e902dd2cd360f4d5cf95a7469f0d9537ba16d8f45da0bbed0f3"
+  },
+  {
+    "source": "work/paired_dataset/preview_split_summary.png",
+    "included": "figures/actual_outputs/paired_split_preview.png",
+    "kind": "saved synthetic-data preparation preview, not a model result",
+    "source_sha256": "b2e542f552e3b6292ca6926b49b210496e7906a2a5756f9d5a4f1806dd9694bd",
+    "included_sha256": "b2e542f552e3b6292ca6926b49b210496e7906a2a5756f9d5a4f1806dd9694bd"
+  }
+]

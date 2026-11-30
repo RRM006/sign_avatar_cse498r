@@ -1,0 +1,78 @@
+{
+  "snapshot_date": "2026-11-28",
+  "source_files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "0f0a240ca40df7fd4523864afebaffaace8ab9840072a0a8c91383248fc7b933"
+    },
+    {
+      "path": "PROGRESS.md",
+      "sha256": "c66698aadc4cb3e49266eb7f060e95fb5c0b4ccbf04defdcf2eb73be1fb5e751"
+    },
+    {
+      "path": "configs/base.yaml",
+      "sha256": "44bec6447d7fc2cdacda21182fd8ae691fe1391a07305663286f5f019ea853f8"
+    },
+    {
+      "path": "configs/data/kaggle400.yaml",
+      "sha256": "256f4858f4441c56fddee128c1f57d32cfa2f8a7ea00e0d60a0904a134a1b030"
+    },
+    {
+      "path": "src/bdsl/models/gloss2motion.py",
+      "sha256": "7592be3c5a6f55fc337d3d37867cb78e6f75621570f08f6838ac931c583b662c"
+    },
+    {
+      "path": "src/bdsl/features/normalize.py",
+      "sha256": "d3717496c90cde23514d4b71475454123ae09b217949f149325f6c2d116bf0f9"
+    },
+    {
+      "path": "src/bdsl/avatar/retarget.py",
+      "sha256": "e2f1cb9fe1630d7ee7c372a633ef1ee5b5405f65e6cc51e04365bbc5d09b4202"
+    },
+    {
+      "path": "web/avatar_viewer/viewer.js",
+      "sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6"
+    },
+    {
+      "path": "versions/k400/outputs/RUN1_NOTES.md",
+      "sha256": "3501024217a417161f1a7814eceb5491d4cc005e1c1b5118c67f621702fe8ffa"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T1_split.csv",
+      "sha256": "07bb507b014c135bd25412fd947bafc242e4f8622117f8506440982c9835bdc1"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T2_feature_coverage.csv",
+      "sha256": "bae0f5cae948c650037737a7eee1947f2b8e87efdf49ee2935409bd785668cae"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T3_training.csv",
+      "sha256": "4ce742104b5cf857b95f61625c0d2caabb2b452dc975be86a58a05b4becc70f2"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T4_modelB_test.csv",
+      "sha256": "07e29fb3b6bd5c0d6c90b4fdd77b77910a8ebb73a5004eee1030a9f58860b4ec"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T4_modelB_val.csv",
+      "sha256": "50c7797de47e00229d62fbb86e4daf5f99f52bddeb6787e46c95665785cc125f"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T5_paired_test.csv",
+      "sha256": "3bdf1b3d39d7449ed6a3352bbe2170f819ac7c0435efc461ec37a038f26e1d12"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T5_paired_val.csv",
+      "sha256": "ecc4ea0b7233c0383778761c0133982fa83b38193a5a1beec78f9ee0d5adb333"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T6_modelA_test.csv",
+      "sha256": "ce4de898eb244398493a6980a83cf790f72639c8b6290a3cdec91b2215b95ba6"
+    },
+    {
+      "path": "versions/k400/outputs/tables/T6_modelA_val.csv",
+      "sha256": "b73b9c4c66980ef437ef3cff7c5a2b62f6d74e6c69e400af7bbe62ea87fbda35"
+    }
+  ],
+  "reporting_rule": "Historical G0 results are not relabelled as new Names-task results."
+}

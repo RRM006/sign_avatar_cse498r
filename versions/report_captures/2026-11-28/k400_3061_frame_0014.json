@@ -1,0 +1,57 @@
+{
+  "demo": "/versions/k400/outputs/avatar/3061/",
+  "frame": 14,
+  "fps": 15,
+  "mirror": false,
+  "roundtrip": {
+    "modelB": {
+      "body": {
+        "n": 355,
+        "mean_deg": 0.492145599790519,
+        "max_deg": 3.561316713669173
+      },
+      "hands": {
+        "n": 142,
+        "mean_deg": 6.261535976049351e-08,
+        "max_deg": 1.2074182697257333e-06
+      },
+      "fingers": {
+        "n": 2130,
+        "mean_deg": 7.269314981027049e-08,
+        "max_deg": 1.2074182697257333e-06
+      }
+    },
+    "B1": {
+      "body": {
+        "n": 325,
+        "mean_deg": 0.29800153615212377,
+        "max_deg": 2.875242285579174
+      },
+      "hands": {
+        "n": 130,
+        "mean_deg": 5.5260259949899156e-08,
+        "max_deg": 1.2074182697257333e-06
+      },
+      "fingers": {
+        "n": 1950,
+        "mean_deg": 4.978090766634579e-08,
+        "max_deg": 1.2074182697257333e-06
+      }
+    }
+  },
+  "image": "k400_3061_frame_0014.png",
+  "image_sha256": "f4ad465b03e79f822e8ea17d73c2f34f7c43fbd75149f836bb2bab45227d2ad8",
+  "created_utc": "2026-11-28T14:07:35.204581+00:00",
+  "source_hashes": {
+    "versions/k400/outputs/avatar/3061/demo_log.json": "7dcf2d72c8fdeeee6215c917f933845e74d1ec407f6f482282969d8fd1707051",
+    "versions/k400/outputs/avatar/3061/motion_modelB.json": "c5f04b8ded8128acf0bf511e831c3a0327c22d5117bfa3c57a70c4ce01384103",
+    "versions/k400/outputs/avatar/3061/motion_B1.json": "8b74fc65443353a6d9729e46341c8736a5bd90dd6e08852dedb9da27048ec74a"
+  },
+  "vrm_sha256": "1995f174f6c8f2211f3c56c9e5fe4f9daf27ee5e648f129479582a259238149b",
+  "original_viewer_sha256": "bad0a535273449ecf42661055cc7687ef1d1668c8065065f8f34aa3971a4dbc6",
+  "capture_viewer_sha256": "032644b48c49519ce21b9571d4e2a3b0894032be6b6aa9fb6269b133dccd6eb6",
+  "provenance": "Current original VRM retargeting/rendering code applied to existing motion JSON; no new ML prediction or evaluation.",
+  "model_run": null,
+  "seed": null,
+  "b1_source_index": 3062
+}

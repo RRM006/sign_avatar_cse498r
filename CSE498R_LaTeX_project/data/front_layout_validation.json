@@ -1,0 +1,501 @@
+{
+  "method": "Original DOCX paragraph sequence and effective formatting; aligned author columns.",
+  "pages": [
+    {
+      "page": "cover",
+      "remaining_height": 117.20000000000005,
+      "paragraphs": [
+        {
+          "paragraph": 0,
+          "top": 72,
+          "height": 73.8
+        },
+        {
+          "paragraph": 1,
+          "top": 151.79999999999995,
+          "height": 14.0,
+          "font": 14.0,
+          "leading": 14.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Department of Electrical and Computer Engineering"
+        },
+        {
+          "paragraph": 2,
+          "top": 165.79999999999995,
+          "height": 14.0,
+          "font": 14.0,
+          "leading": 14.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "North South University"
+        },
+        {
+          "paragraph": 4,
+          "top": 200.79999999999995,
+          "height": 30.0,
+          "font": 20.0,
+          "leading": 30.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Directed Research"
+        },
+        {
+          "paragraph": 5,
+          "top": 230.79999999999995,
+          "height": 60.0,
+          "font": 20.0,
+          "leading": 30.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Bangla Text-to-Bangla Sign Language Translation Using a 3D Avatar"
+        },
+        {
+          "paragraph": 9,
+          "top": 353.79999999999995,
+          "height": 27,
+          "font": 18,
+          "two_aligned_columns": true
+        },
+        {
+          "paragraph": 10,
+          "top": 380.79999999999995,
+          "height": 27,
+          "font": 18,
+          "two_aligned_columns": true
+        },
+        {
+          "paragraph": 11,
+          "top": 407.79999999999995,
+          "height": 27,
+          "font": 18,
+          "two_aligned_columns": true
+        },
+        {
+          "paragraph": 15,
+          "top": 476.79999999999995,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Faculty Advisor:"
+        },
+        {
+          "paragraph": 16,
+          "top": 497.79999999999995,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Dr. Mohammad Ashrafuzzaman Khan"
+        },
+        {
+          "paragraph": 17,
+          "top": 518.8,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Associate Professor"
+        },
+        {
+          "paragraph": 18,
+          "top": 539.8,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "ECE Department"
+        },
+        {
+          "paragraph": 20,
+          "top": 581.8,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "November, 2026"
+        }
+      ]
+    },
+    {
+      "page": "approval",
+      "remaining_height": 84.0,
+      "paragraphs": [
+        {
+          "paragraph": 23,
+          "top": 72,
+          "height": 27.0,
+          "font": 18,
+          "leading": 27.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "APPROVAL"
+        },
+        {
+          "paragraph": 24,
+          "top": 111.0,
+          "height": 108.0,
+          "font": 12.0,
+          "leading": 18.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 0,
+          "text": "Rafiur Rahman Mashrafi (ID # 2221971042), M. G. Rabbi Hossen (ID # 2222516042) and Israt Zaman Srity (ID # 2211084042) from Electrical and Computer Engineering Department of North South University, have worked on the Directed Research Project titled “Bangla Text-to-Bangla Sign Language Translation Using a 3D Avatar” under the supervision of Dr. Mohammad Ashrafuzzaman Khan in partial fulfillment of the requirement for the degree of Bachelor of Science in Computer Science and Engineering."
+        },
+        {
+          "paragraph": 26,
+          "top": 237.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Supervisor’s Signature"
+        },
+        {
+          "paragraph": 29,
+          "top": 300.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "……………………………………."
+        },
+        {
+          "paragraph": 30,
+          "top": 321.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Dr. Mohammad Ashrafuzzaman Khan"
+        },
+        {
+          "paragraph": 31,
+          "top": 342.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Associate Professor"
+        },
+        {
+          "paragraph": 32,
+          "top": 363.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "Department of Electrical and Computer Engineering"
+        },
+        {
+          "paragraph": 33,
+          "top": 384.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "North South University"
+        },
+        {
+          "paragraph": 34,
+          "top": 405.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "Dhaka, Bangladesh."
+        },
+        {
+          "paragraph": 36,
+          "top": 447.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Chairman’s Signature"
+        },
+        {
+          "paragraph": 39,
+          "top": 510.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "……………………………………."
+        },
+        {
+          "paragraph": 40,
+          "top": 531.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Dr. Mohammad Abdul Matin"
+        },
+        {
+          "paragraph": 41,
+          "top": 552.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 0,
+          "text": "Professor"
+        },
+        {
+          "paragraph": 42,
+          "top": 573.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "Department of Electrical and Computer Engineering"
+        },
+        {
+          "paragraph": 43,
+          "top": 594.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "North South University"
+        },
+        {
+          "paragraph": 44,
+          "top": 615.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "Dhaka, Bangladesh."
+        }
+      ]
+    },
+    {
+      "page": "declaration",
+      "remaining_height": 168.0,
+      "paragraphs": [
+        {
+          "paragraph": 46,
+          "top": 72,
+          "height": 27.0,
+          "font": 18,
+          "leading": 27.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "DECLARATION"
+        },
+        {
+          "paragraph": 49,
+          "top": 153.0,
+          "height": 126.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 0,
+          "text": "This is to declare that this project/directed research is our original work. No part of this work has been submitted elsewhere partially or fully for the award of any other degree or diploma. All project related information will remain confidential and shall not be disclosed without the formal consent of the project supervisor. Relevant previous works presented in this report have been properly acknowledged and cited. The plagiarism policy, as stated by the supervisor, has been maintained."
+        },
+        {
+          "paragraph": 52,
+          "top": 321.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 0,
+          "text": "Students’ names & Signatures "
+        },
+        {
+          "paragraph": 54,
+          "top": 363.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 4,
+          "bold": true,
+          "first_indent": 0,
+          "text": "1. Rafiur Rahman Mashrafi"
+        },
+        {
+          "paragraph": 56,
+          "top": 405.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 0,
+          "text": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        },
+        {
+          "paragraph": 57,
+          "top": 426.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 4,
+          "bold": true,
+          "first_indent": 0,
+          "text": "2. M. G. Rabbi Hossen"
+        },
+        {
+          "paragraph": 59,
+          "top": 468.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 0,
+          "text": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        },
+        {
+          "paragraph": 60,
+          "top": 489.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 4,
+          "bold": true,
+          "first_indent": 0,
+          "text": "3. Israt Zaman Srity"
+        },
+        {
+          "paragraph": 62,
+          "top": 531.0,
+          "height": 21.0,
+          "font": 14.0,
+          "leading": 21.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 0,
+          "text": "_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _"
+        }
+      ]
+    },
+    {
+      "page": "acknowledgements",
+      "remaining_height": 373.0,
+      "paragraphs": [
+        {
+          "paragraph": 68,
+          "top": 72,
+          "height": 27.0,
+          "font": 18,
+          "leading": 27.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "ACKNOWLEDGEMENTS"
+        },
+        {
+          "paragraph": 71,
+          "top": 147.0,
+          "height": 108.0,
+          "font": 12.0,
+          "leading": 18.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 36.0,
+          "text": "The authors would like to express their heartfelt gratitude towards their project and research supervisor, Dr. Mohammad Ashrafuzzaman Khan, Associate Professor, Department of Electrical and Computer Engineering, North South University, Bangladesh, for his invaluable support, precise guidance and advice pertaining to the experiments, research and theoretical studies carried out during the course of the current project and also in the preparation of the current report."
+        },
+        {
+          "paragraph": 72,
+          "top": 265.0,
+          "height": 72.0,
+          "font": 12.0,
+          "leading": 18.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 0,
+          "text": "Furthermore, the authors would like to thank the Department of Electrical and Computer Engineering, North South University, Bangladesh for facilitating the research. We would also like to thank our friends for helping us in this project. The authors would also like to thank their loved ones for their countless sacrifices and continual support."
+        }
+      ]
+    },
+    {
+      "page": "abstract",
+      "remaining_height": 212.0,
+      "paragraphs": [
+        {
+          "paragraph": 79,
+          "top": 72,
+          "height": 27.0,
+          "font": 18,
+          "leading": 27.0,
+          "alignment": 1,
+          "bold": false,
+          "first_indent": 0,
+          "text": "ABSTRACT"
+        },
+        {
+          "paragraph": 80,
+          "top": 111.0,
+          "height": 54.0,
+          "font": 18.0,
+          "leading": 27.0,
+          "alignment": 1,
+          "bold": true,
+          "first_indent": 13.7,
+          "text": "Bangla Text-to-Bangla Sign Language Translation Using a 3D Avatar"
+        },
+        {
+          "paragraph": 82,
+          "top": 202.0,
+          "height": 306.0,
+          "font": 12.0,
+          "leading": 18.0,
+          "alignment": 4,
+          "bold": false,
+          "first_indent": 28.35,
+          "text": "This project investigates the conversion of written Bangla into animated Bangla Sign Language using a three-dimensional avatar. The research combines dataset indexing, video-derived body and hand features, a language model, a motion-generation model and browser-based avatar rendering. A recurrent language model learns an intermediate rule-generated representation, while a compact attention-based motion model predicts continuous upper-body, hand and facial features. The main completed experiment uses four hundred clips divided into three hundred and twenty training examples, forty validation examples and forty test examples, with three random seeds for each learned configuration. The generated motion has lower coordinate error than average-motion and retrieval baselines. Its mean body error after temporal alignment is approximately eighteen hundredths of a shoulder width. However, its movement is strongly suppressed: the recorded velocity ratio is about fourteen hundredths and the hand movement energy ratio is about three hundredths of the comparison level. The language model records a word error rate of nineteen point seven percent against rule-generated targets. These results demonstrate an integrated experimental baseline while showing that geometric accuracy does not establish correct or understandable signing. No completed human comprehension study is available. The report separates this experiment from a prepared extension using synthetic Bangla inputs and original dataset gloss labels."
+        }
+      ]
+    }
+  ]
+}

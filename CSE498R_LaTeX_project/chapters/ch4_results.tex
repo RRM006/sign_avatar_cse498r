@@ -1,0 +1,492 @@
+\chapter{Investigation/Experiment, Result, Analysis and Discussion}
+
+\section{Experiment Overview}
+
+The completed Kaggle experiment was run on 23 October 2026 using the 400-clip subset. It extracted all 400 clips without a recorded extraction failure and trained Model A, Model B with G0 input and the direct-word Model B ablation with seeds 42, 43 and 44. Saved metadata identifies the training code snapshot and the selected checkpoints. The experimental record is small-scale and signer-dependent.
+
+Table \ref{tab:training} reports the measured checkpoint-selection epochs and training durations. Although the environment exposed two Tesla T4 devices, the implementation used one CUDA device. Extraction took approximately 56.8 minutes, substantially longer than the saved training times for these compact models. These durations describe the historical execution, not a guarantee for another machine or the full corpus.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-57.00pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2600\TableAvail}|>{\raggedright\arraybackslash}p{0.1300\TableAvail}|>{\raggedright\arraybackslash}p{0.2000\TableAvail}|>{\raggedright\arraybackslash}p{0.2100\TableAvail}|>{\raggedright\arraybackslash}p{0.2000\TableAvail}|}
+\caption{MEASURED TRAINING AND SELECTED CHECKPOINTS.}\label{tab:training}\\
+\hline
+{\centering\textbf{Model}\par} & {\centering\textbf{Seed}\par} & {\centering\textbf{Best epoch}\par} & {\centering\textbf{Epochs run}\par} & {\centering\textbf{Time (s)}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Model}\par} & {\centering\textbf{Seed}\par} & {\centering\textbf{Best epoch}\par} & {\centering\textbf{Epochs run}\par} & {\centering\textbf{Time (s)}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+A-GRU & 42 & 62 & 92 & 67.9 \\[10pt]\hline
+A-GRU & 43 & 92 & 122 & 89.3 \\[10pt]\hline
+A-GRU & 44 & 57 & 87 & 63.9 \\[10pt]\hline
+B / G0 & 42 & 38 & 98 & 98.7 \\[10pt]\hline
+B / G0 & 43 & 27 & 87 & 87.3 \\[10pt]\hline
+B / G0 & 44 & 18 & 78 & 77.9 \\[10pt]\hline
+B / words & 42 & 66 & 126 & 130.5 \\[10pt]\hline
+B / words & 43 & 34 & 94 & 96.9 \\[10pt]\hline
+B / words & 44 & 38 & 98 & 101.3 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Training time excludes extraction and setup. Checkpoints use validation selection; test was not used to choose epochs.\par}
+
+\section{Feature Quality and Dataset Difficulty}
+
+The quality-control table shows complete average pose detection but much weaker hand availability. Across the 400 clips, mean per-clip left-hand coverage is 63.3 percent and right-hand coverage is 25.3 percent. Both hands are present together in only 18.2 percent of frames on the corresponding averaged measure. Facial coverage is approximately 99.8 percent. Figure \ref{fig:coverage} visualizes these differences.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-68.30pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2100\TableAvail}|>{\raggedright\arraybackslash}p{0.1300\TableAvail}|>{\raggedright\arraybackslash}p{0.1700\TableAvail}|>{\raggedright\arraybackslash}p{0.1700\TableAvail}|>{\raggedright\arraybackslash}p{0.1800\TableAvail}|>{\raggedright\arraybackslash}p{0.1400\TableAvail}|}
+\caption{MEAN PER-CLIP COMPONENT DETECTION COVERAGE (PERCENT).}\label{tab:coverage}\\
+\hline
+{\centering\textbf{Split}\par} & {\centering\textbf{Pose}\par} & {\centering\textbf{Left hand}\par} & {\centering\textbf{Right hand}\par} & {\centering\textbf{Both hands}\par} & {\centering\textbf{Face}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Split}\par} & {\centering\textbf{Pose}\par} & {\centering\textbf{Left hand}\par} & {\centering\textbf{Right hand}\par} & {\centering\textbf{Both hands}\par} & {\centering\textbf{Face}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Train & 100.0 & 62.8 & 25.2 & 18.0 & 99.8 \\[10pt]\hline
+Validation & 100.0 & 62.5 & 24.3 & 17.5 & 100.0 \\[10pt]\hline
+Test & 100.0 & 68.6 & 26.5 & 20.4 & 99.8 \\[10pt]\hline
+All & 100.0 & 63.3 & 25.3 & 18.2 & 99.8 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Source: saved \nolinkurl{T2_feature_coverage}.csv. These values precede short-gap interpolation.\par}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/coverage.pdf}
+\caption[Feature detection coverage]{Mean per-clip detection coverage across the 400-clip subset. Coverage records availability, not geometric accuracy.}\label{fig:coverage}
+\end{figure}
+
+These values do not mean that the remaining detections are accurate. They measure whether the extraction system reported a component. Occlusion, signing outside the frame, side assignment and mirroring remain possible explanations for the hand imbalance. No single cause has been established. A missing right-hand target also reduces the amount of supervision available for that hand and changes the effective evaluation sample.
+
+The held-out vocabulary is another source of difficulty. Validation has a 20.7 percent out-of-vocabulary token rate and 22 sentences with an unseen token, compared with 12.1 percent and 16 sentences in test. Consequently, a lower test error than validation error does not show that the model improved after final selection. It can reflect differences in sample composition and is especially unstable with only 40 clips per held-out partition.
+
+\subsection{Severity of Missing Hand Supervision}
+
+The 400 saved feature sequences contain 43,978 resampled grid frames. One clip has no left-hand detection, seventeen have no right-hand detection and twenty-three have no simultaneous detection of both hands. Thirteen of the zero-right-hand cases occur in training, three in validation and one in test. These are clip counts from existing quality-control records, not a new detector run.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-23.10pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.6700\TableAvail}|>{\raggedright\arraybackslash}p{0.3300\TableAvail}|}
+\caption{HAND-TRACKING FAILURES IN THE SAVED 400-CLIP QC RECORD.}\label{tab:gaps}\\
+\hline
+{\centering\textbf{Measure}\par} & {\centering\textbf{Count / value}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Measure}\par} & {\centering\textbf{Count / value}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Resampled grid frames & 43,978 \\[10pt]\hline
+Clips with no left-hand detection & 1 / 400 \\[10pt]\hline
+Clips with no right-hand detection & 17 / 400 \\[10pt]\hline
+Clips with no simultaneous hands & 23 / 400 \\[10pt]\hline
+Clips with left gap > five frames & 395 / 400 \\[10pt]\hline
+Clips with right gap > five frames & 393 / 400 \\[10pt]\hline
+Longest right-hand gap & 13.333 s; Index 2111 \\[10pt]\hline
+Zero-right-hand clips: train / val / test & 13 / 3 / 1 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Raw detection QC before short-gap filling. These values summarize already saved extraction results.\par}
+
+Long gaps are common: 395 of the 400 clips contain a left-hand gap longer than five frames, and 393 contain such a right-hand gap. The longest recorded right-hand gap is approximately 13.333 seconds in clip 2111. Interpolating at most five interior frames can repair a brief interruption but cannot supply a credible trajectory through an absence lasting several seconds. The policy of masking long gaps is therefore necessary, although it reduces supervision for important movements.
+
+The definitions of coverage must remain explicit. Raw quality control describes detections before gap interpolation. The error-analysis coverage categories instead use post-interpolation any-hand availability and thresholds derived from the training split. Both-hand coverage and any-hand coverage answer different questions. A model can have at least one hand available for many frames while almost never seeing both hands together.
+
+\subsection{Pilot Evidence for VIDEO-Mode Extraction}
+
+The pilot comparison used the same fifty clips and 4,806 selected frames in each mode. Any-hand coverage was 79.48 percent in VIDEO mode and 79.24 percent in IMAGE mode. Both-hand coverage was 25.92 and 26.10 percent, respectively. The main evidence supporting VIDEO mode was lower wrist jitter rather than a large detection-coverage improvement.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-34.40pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.4800\TableAvail}|>{\raggedright\arraybackslash}p{0.2600\TableAvail}|>{\raggedright\arraybackslash}p{0.2600\TableAvail}|}
+\caption{HISTORICAL PILOT EXTRACTION-MODE COMPARISON.}\label{tab:extraction_modes}\\
+\hline
+{\centering\textbf{Diagnostic}\par} & {\centering\textbf{VIDEO}\par} & {\centering\textbf{IMAGE}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Diagnostic}\par} & {\centering\textbf{VIDEO}\par} & {\centering\textbf{IMAGE}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Clips / selected frames & 50 / 4,806 & 50 / 4,806 \\[10pt]\hline
+Any-hand coverage (\%) & 79.48 & 79.24 \\[10pt]\hline
+Both-hand coverage (\%) & 25.92 & 26.10 \\[10pt]\hline
+Left wrist jitter (m/s²) & 15.7638 & 19.6187 \\[10pt]\hline
+Right wrist jitter (m/s²) & 19.0440 & 24.7805 \\[10pt]\hline
+Extraction time (s) & 138.8 & 129.2 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Pilot engineering evidence. Jitter is the recorded acceleration-based diagnostic; no linguistic quality claim follows.\par}
+
+The recorded \nolinkurl{left/right} wrist jitter measures were 15.7638 and 19.0440 in VIDEO mode, compared with 19.6187 and 24.7805 in IMAGE mode. Recorded extraction times were 138.8 and 129.2 seconds. These pilot diagnostics describe a tracking trade-off on the selected sample. They do not show that one mode produces more understandable signing or that the same timing will hold for all recordings.
+
+\section{Model A Results: Agreement with G0}
+
+The historical text model achieves mean test word error rate 19.7 percent and exact-match rate 54.2 percent against G0 targets. Mean tag accuracy is 94.2 percent, chrF is 76.8 and BLEU-4 is 68.7. Table \ref{tab:modela} gives the saved seed variation and item-bootstrap intervals. Validation word error rate is approximately 34.5 percent, consistent with its greater lexical difficulty.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-34.40pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3800\TableAvail}|>{\raggedright\arraybackslash}p{0.2900\TableAvail}|>{\raggedright\arraybackslash}p{0.3300\TableAvail}|}
+\caption{HISTORICAL MODEL A TEST AGREEMENT WITH G0 PSEUDO-GLOSSES.}\label{tab:modela}\\
+\hline
+{\centering\textbf{Metric}\par} & {\centering\textbf{Mean ± seed SD}\par} & {\centering\textbf{95\% item-bootstrap CI}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Metric}\par} & {\centering\textbf{Mean ± seed SD}\par} & {\centering\textbf{95\% item-bootstrap CI}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Word error rate (\%) & 19.7 ± 1.0 & [11.6, 28.0] \\[10pt]\hline
+Exact match (\%) & 54.2 ± 1.4 & [39.2, 70.0] \\[10pt]\hline
+Tag accuracy (\%) & 94.2 ± 1.4 & [86.7, 100.0] \\[10pt]\hline
+chrF & 76.8 ± 1.1 & [67.8, 86.0] \\[10pt]\hline
+BLEU-4 & 68.7 ± 0.7 & [55.4, 80.6] \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} 40 test clips; seeds 42, 43 and 44. These are rule-reference scores, not independently validated BdSL correctness.\par}
+
+The interpretation is limited to agreement with a rule-generated reference. The model was not evaluated against independently annotated sentence-level glosses, and these scores do not measure the newer synthetic-input-to-Names task. A model can reproduce G0 reliably while reproducing G0's linguistic mistakes. Likewise, the tag metric concerns the project's limited rule tags rather than the full non-manual structure of Bangla Sign Language.
+
+The appropriate conclusion is that the sequence-model implementation can learn a substantial part of the historical mapping. Its genuine translation quality remains unresolved. This result provides an engineering baseline for a better-defined supervision task, but it cannot be reported as 80.3 percent translation accuracy by subtracting word error rate from 100.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/curves_a.pdf}
+\caption[Original Model A learning curves]{Original saved Model A curves. Validation word error rate measures agreement with G0 pseudo-glosses.}\label{fig:curves_a}
+\end{figure}
+
+\section{Model B Results: Position and Duration}
+
+Table \ref{tab:motion} reports test reconstruction error. Model B with G0 input has body mean joint error 0.199 shoulder widths, compared with 0.212 for B0 and 0.249 for B1. Left-hand error is 49.5 millimetres and right-hand error is 57.3 millimetres. Dynamic-time-warped errors are 0.181 shoulder widths for the body and 40.0 and 41.6 millimetres for the two hands.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-57.00pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3500\TableAvail}|>{\raggedright\arraybackslash}p{0.1900\TableAvail}|>{\raggedright\arraybackslash}p{0.1900\TableAvail}|>{\raggedright\arraybackslash}p{0.1300\TableAvail}|>{\raggedright\arraybackslash}p{0.1400\TableAvail}|}
+\caption{SAVED FINAL-TEST POSITION AND DURATION ERRORS.}\label{tab:motion}\\
+\hline
+{\centering\textbf{Metric}\par} & {\centering\textbf{B / G0}\par} & {\centering\textbf{B / words}\par} & {\centering\textbf{B0 mean}\par} & {\centering\textbf{B1 retrieval}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Metric}\par} & {\centering\textbf{B / G0}\par} & {\centering\textbf{B / words}\par} & {\centering\textbf{B0 mean}\par} & {\centering\textbf{B1 retrieval}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+MPJPE body (sw) & 0.199 ± 0.001 & 0.198 ± 0.001 & 0.212 & 0.249 \\[10pt]\hline
+MPJPE left hand (mm) & 49.5 ± 1.2 & 48.5 ± 2.1 & 53.3 & 61.6 \\[10pt]\hline
+MPJPE right hand (mm) & 57.3 ± 2.3 & 56.5 ± 2.0 & 63.2 & 64.9 \\[10pt]\hline
+DTW-MJE body (sw) & 0.181 ± 0.003 & 0.181 ± 0.002 & 0.199 & 0.198 \\[10pt]\hline
+DTW-MJE left hand (mm) & 40.0 ± 2.3 & 38.6 ± 0.9 & 46.6 & 43.2 \\[10pt]\hline
+DTW-MJE right hand (mm) & 41.6 ± 1.0 & 42.7 ± 1.5 & 48.5 & 48.3 \\[10pt]\hline
+Duration error (s) & 1.92 ± 0.57 & 1.66 ± 0.11 & 2.05 & 1.97 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Lower is better. sw = shoulder widths. Learned values show mean ± sample SD over three seeds. Right-hand errors use 39 valid clips; other listed errors use 40. Marginal CIs are plotted for MPJPE in the saved-output comparison figure and retained in \nolinkurl{data/T4_modelB_test.csv.}\par}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/position.pdf}
+\caption[Original final-test comparison]{Original final-test comparison panels, arranged in two rows for legibility. Values and error bars are unchanged from the saved plot.}\label{fig:position}
+\end{figure}
+
+The direct-word variant is numerically similar: body mean joint error is 0.198 shoulder widths, with hand errors 48.5 and 56.5 millimetres. It has lower mean duration error, 1.66 seconds, compared with 1.92 seconds for G0 input. B0 and B1 have duration errors 2.05 and 1.97 seconds. These values are descriptive means; inferential comparisons require paired differences rather than comparing overlapping marginal confidence intervals.
+
+Figure \ref{fig:position} presents body and hand errors on separate axes because their units differ. Mixing them in a single unlabeled score would hide the different normalization conventions. The learned model's lower coordinate error is useful evidence that token-conditioned training captures some structure beyond the simple baselines, but it does not by itself establish correct signing.
+
+\section{Paired Statistical Comparisons}
+
+The saved paired bootstrap comparison supports lower position and dynamic-time-warped error for Model B with G0 input against B0 and B1. For example, its body dynamic-time-warped difference relative to B0 is -0.017 shoulder widths, with a 95 percent interval from -0.025 to -0.009. Relative to B1, the corresponding difference is -0.017, with an interval from -0.032 to -0.004. The intervals exclude zero for the reported position comparisons.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-34.40pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3500\TableAvail}|>{\raggedright\arraybackslash}p{0.2700\TableAvail}|>{\raggedright\arraybackslash}p{0.3800\TableAvail}|}
+\caption{SELECTED PAIRED FINAL-TEST DIFFERENCES WITH 95 PERCENT INTERVALS.}\label{tab:pairedstats}\\
+\hline
+{\centering\textbf{Comparison}\par} & {\centering\textbf{Metric}\par} & {\centering\textbf{Difference [95\% CI]}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Comparison}\par} & {\centering\textbf{Metric}\par} & {\centering\textbf{Difference [95\% CI]}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+B / G0 − B0 & DTW body (sw) & −0.017 [−0.025, −0.009] \\[10pt]\hline
+B / G0 − B1 & DTW body (sw) & −0.017 [−0.032, −0.004] \\[10pt]\hline
+B / G0 − B0 & MPJPE left (mm) & −3.8 [−5.6, −2.0] \\[10pt]\hline
+B / G0 − B1 & MPJPE right (mm) & −7.7 [−11.5, −4.0] \\[10pt]\hline
+B / G0 − B / words & DTW body (sw) & −0.000 [−0.005, 0.005] \\[10pt]\hline
+B / G0 − B / words & Duration error (s) & 0.26 [0.01, 0.51] \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} First minus second; negative error differences favour the first method. 1,000 item-bootstrap resamples. No seed-level resampling or claim of equivalence.\par}
+
+The G0-input versus direct-word comparison does not establish a position advantage for either input. Its body dynamic-time-warped difference is approximately zero, with an interval from -0.005 to 0.005. The G0 variant's duration error is higher by 0.26 seconds, with a saved interval from 0.01 to 0.51 seconds. Thus the present experiment does not support claiming that the gloss intermediary improves motion reconstruction.
+
+These are item-bootstrap intervals for this particular subset and extraction procedure. They do not include uncertainty from other signers, a new corpus or a different landmark detector. Repeated measures derived from related sentences also make a broad population interpretation inappropriate. The statistical evidence is useful within the defined comparison and should not be generalized beyond it.
+
+\section{Motion Dynamics and Qualitative Failure}
+
+The central limitation appears when reconstruction error is read alongside motion dynamics. Model B with G0 input has velocity ratio 0.14, jerk ratio 0.11 and hand-energy ratio 0.03. Its diversity ratio is 0.43. The direct-word variant is somewhat more active but remains strongly damped, with ratios 0.18, 0.15, 0.05 and 0.50. Table \ref{tab:dynamics} and Figure \ref{fig:dynamics} show the contrast with B1 retrieval.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-57.00pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3200\TableAvail}|>{\raggedright\arraybackslash}p{0.2200\TableAvail}|>{\raggedright\arraybackslash}p{0.2200\TableAvail}|>{\raggedright\arraybackslash}p{0.1200\TableAvail}|>{\raggedright\arraybackslash}p{0.1200\TableAvail}|}
+\caption{SAVED FINAL-TEST MOTION-DYNAMICS RATIOS.}\label{tab:dynamics}\\
+\hline
+{\centering\textbf{Diagnostic}\par} & {\centering\textbf{B / G0}\par} & {\centering\textbf{B / words}\par} & {\centering\textbf{B0}\par} & {\centering\textbf{B1}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Diagnostic}\par} & {\centering\textbf{B / G0}\par} & {\centering\textbf{B / words}\par} & {\centering\textbf{B0}\par} & {\centering\textbf{B1}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Velocity ratio & 0.14 ± 0.04 & 0.18 ± 0.05 & 0.11 & 1.13 \\[10pt]\hline
+Jerk ratio & 0.11 ± 0.03 & 0.15 ± 0.05 & 0.03 & 1.19 \\[10pt]\hline
+Hand-energy ratio & 0.03 ± 0.01 & 0.05 ± 0.02 & 0.02 & 1.61 \\[10pt]\hline
+Diversity ratio & 0.43 ± 0.09 & 0.50 ± 0.04 & 0.00 & 1.00 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Learned values are mean ± seed SD. Hand energy measures body-wrist movement. Diagnostics use filled reference values without missing-frame masks. Diversity is normalized by the mean pairwise distance among held-out reference body motions resampled to 32 frames; the B1 value rounds to 1.00.\par}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/dynamics.pdf}
+\caption[Motion damping diagnostics]{Saved final-test motion ratios. The reference line at one is a comparison level; the ratios use the recorded diagnostic conventions. Hand energy concerns wrist movement.}\label{fig:dynamics}
+\end{figure}
+
+B1 retains much more movement because it copies a recorded training trajectory: its velocity ratio is 1.13, hand-energy ratio 1.61 and diversity ratio 1.00. This does not make it a correct translation. A retrieved sequence may contain the wrong lexical meaning even when it looks active and natural. Conversely, Model B may remain near central poses and reduce coordinate error while failing to express meaningful hand trajectories.
+
+The results are consistent with a regression-to-average failure under limited data, noisy targets and a position-dominated selection criterion. This is an interpretation of the measurements rather than an isolated causal experiment. The current results do not identify how much each factor contributes. Improving movement requires controlled changes and held-out evaluation, not merely stronger smoothing or a different-looking avatar.
+
+\section{Training Behaviour and Generalization}
+
+The saved curves show training error continuing to decrease after validation improvement has slowed. The selected G0-input checkpoints occur at epochs 38, 27 and 18, depending on seed, even though the runs continue until early stopping. Figure \ref{fig:curves} plots the recorded position losses. It illustrates the gap between fitting training trajectories and generalizing to held-out examples.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/curves.pdf}
+\caption[Original Model B G0 learning curves]{Original saved G0-input Model B curves for seeds 42–44. Solid and dashed curves show training and validation; dots mark selected epochs.}\label{fig:curves}
+\end{figure}
+
+The best checkpoints are selected before the final epoch. Reporting the final training loss as if it described the selected model would be misleading. The train-validation gap and the low movement ratios together suggest that additional model capacity alone is unlikely to provide a complete solution. Data quality, alignment, meaningful targets and the validation criterion also require attention.
+
+The original direct-word learning curves are shown in Figure \ref{fig:curves_words}. They retain the same seeds and show that a decreasing training objective can coexist with a validation plateau. The original validation comparison in Figure \ref{fig:position_val} is retained separately from the consumed final-test result.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/curves_words.pdf}
+\caption[Original direct-word learning curves]{Original saved direct-word Model B curves. The architecture and evaluation split match the historical G0-input comparison.}\label{fig:curves_words}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/position_val.pdf}
+\caption[Original validation comparison]{Original validation comparison panels, arranged in two rows without changing plotted values or intervals.}\label{fig:position_val}
+\end{figure}
+
+\section{Lexical and Sentence-Level Error Analysis}
+
+The saved subgroup results show a strong association between lexical familiarity and Model A's agreement with G0. Test sentences without an out-of-vocabulary source token have mean corpus word error rate 2.492 percent, compared with 47.475 percent when an unseen token is present. The corresponding validation values are 8.230 and 58.712 percent. Table \ref{tab:strata} also reports motion error, which increases more moderately across the same groups.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-45.70pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.4300\TableAvail}|>{\raggedright\arraybackslash}p{0.1000\TableAvail}|>{\raggedright\arraybackslash}p{0.2100\TableAvail}|>{\raggedright\arraybackslash}p{0.2600\TableAvail}|}
+\caption{SAVED VOCABULARY AND TRAINING-SIBLING ERROR GROUPS.}\label{tab:strata}\\
+\hline
+{\centering\textbf{Split / group}\par} & {\centering\textbf{n}\par} & {\centering\textbf{A WER (\%)}\par} & {\centering\textbf{B body DTW (sw)}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Split / group}\par} & {\centering\textbf{n}\par} & {\centering\textbf{A WER (\%)}\par} & {\centering\textbf{B body DTW (sw)}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+Test: no OOV & 24 & 2.492 & 0.171 \\[10pt]\hline
+Test: OOV & 16 & 47.475 & 0.196 \\[10pt]\hline
+Validation: no OOV & 18 & 8.230 & 0.183 \\[10pt]\hline
+Validation: OOV & 22 & 58.712 & 0.204 \\[10pt]\hline
+Test: train sibling & 21 & 6.061 & 0.174 \\[10pt]\hline
+Test: no train sibling & 19 & 33.725 & 0.189 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} A: G0-reference corpus WER averaged over seeds. B: G0-input body DTW error. Groups overlap; no subgroup confidence intervals or causal interpretation.\par}
+
+The mean body dynamic-time-warped error for G0-input Model B is 0.171 shoulder widths for the twenty-four test examples without unseen tokens and 0.196 for the sixteen examples with them. The difference suggests that language familiarity is relevant to both stages. However, the two models were evaluated separately, so this is not a measurement of errors propagating through a deployed Model A-to-Model B chain.
+
+Related training sentences show another association. The twenty-one test examples with a flagged minimal-pair sibling in training have Model A word error rate 6.061 percent and body dynamic-time-warped error 0.174 shoulder widths. The nineteen examples without such a sibling have values 33.725 percent and 0.189 shoulder widths. These groups overlap with vocabulary and length categories. Their descriptive differences do not isolate a causal benefit of minimal-pair training.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/error_test.pdf}
+\caption[Original test error strata]{Length, question, negation and OOV panels cropped from the original test error-analysis plot. Blue: Model B/G0; grey: B0; green: B1. Panels share a vertical scale; small groups are descriptive.}\label{fig:error_test}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/error_val.pdf}
+\caption[Original validation error strata]{The corresponding selected panels from the original validation error-analysis plot. Blue: Model B/G0; grey: B0; green: B1. The complete original plot is included with the project.}\label{fig:error_val}
+\end{figure}
+
+The original saved error-analysis plots include sample counts because some categories are extremely small. Only two held-out examples belong to each question or negation group, while the shortest and longest test length buckets each contain one example. A large bar difference in such a panel cannot support a reliable category-wide conclusion. The plots are useful for identifying the next audit target, not for establishing robust performance on every linguistic construction.
+
+\section{Item-Level Improvements and Generalization Gap}
+
+Aggregate improvement does not imply that the learned model wins on every sentence. In the saved seed-averaged test records, G0-input Model B has lower body mean joint error than B0 on twenty-eight of forty items and than B1 on thirty-six. For body dynamic-time-warped error, the corresponding counts are twenty-nine and twenty-three. Temporal alignment can change the ranking because a retrieved recording may contain substantial movement with different timing.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-23.10pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.7400\TableAvail}|>{\raggedright\arraybackslash}p{0.2600\TableAvail}|}
+\caption{DESCRIPTIVE COUNTS FROM SAVED SEED-AVERAGED TEST METRICS.}\label{tab:item_counts}\\
+\hline
+{\centering\textbf{Comparison / diagnostic}\par} & {\centering\textbf{Number of test items}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Comparison / diagnostic}\par} & {\centering\textbf{Number of test items}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+B / G0 lower MPJPE body than B0 & 28 / 40 \\[10pt]\hline
+B / G0 lower MPJPE body than B1 & 36 / 40 \\[10pt]\hline
+B / G0 lower DTW body than B0 & 29 / 40 \\[10pt]\hline
+B / G0 lower DTW body than B1 & 23 / 40 \\[10pt]\hline
+B / G0 velocity ratio below 0.3 & 39 / 40 \\[10pt]\hline
+B / G0 wrist-energy ratio below 0.1 & 39 / 40 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Read-only counts of the existing per-item records, not a new test evaluation.\par}
+
+The movement problem is also widespread rather than confined to one poor example. Thirty-nine of forty saved item-level velocity ratios are below 0.3, and thirty-nine wrist-energy ratios are below 0.1. These descriptive counts use the existing diagnostic conventions and do not create a new evaluation. They reinforce the conclusion that the low movement amplitude is a systematic property of the selected model on this subset.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-45.70pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3200\TableAvail}|>{\raggedright\arraybackslash}p{0.1800\TableAvail}|>{\raggedright\arraybackslash}p{0.2500\TableAvail}|>{\raggedright\arraybackslash}p{0.2500\TableAvail}|}
+\caption{TRAINING-TO-VALIDATION POSITION ERRORS AT SELECTED CHECKPOINTS.}\label{tab:generalization}\\
+\hline
+{\centering\textbf{Input}\par} & {\centering\textbf{Body (sw)}\par} & {\centering\textbf{Left hand (mm)}\par} & {\centering\textbf{Right hand (mm)}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Input}\par} & {\centering\textbf{Body (sw)}\par} & {\centering\textbf{Left hand (mm)}\par} & {\centering\textbf{Right hand (mm)}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+G0: train & 0.187 & 42.3 & 47.7 \\[10pt]\hline
+G0: validation & 0.218 & 52.1 & 61.6 \\[10pt]\hline
+Words: train & 0.168 & 34.8 & 39.6 \\[10pt]\hline
+Words: validation & 0.216 & 52.4 & 62.3 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Source: original \nolinkurl{T8_train_val_test}.csv. The same validation-selected models are compared; training fit is not held-out evidence.\par}
+
+The direct-word motion model fits its training data more closely than the G0 variant, especially for the hands. Its left-hand mean joint error rises from 34.8 millimetres on training to 52.4 on validation, while the G0 variant rises from 42.3 to 52.1. The validation values are similar despite the larger training advantage. This is consistent with the learning-curve evidence: stronger training fit has not produced a proportionate held-out gain.
+
+\section{Qualitative Inspection of Saved Test Outputs}
+
+Figures \ref{fig:case1255} to \ref{fig:case3232} present actual outputs for five saved test examples. The upper row of each plate is a newly captured VRM rendering of the existing Model B and B1 motion JSON. The lower row is the corresponding frame decoded from the original three-panel skeleton video, including its MediaPipe reference. Both rows use the same frame index and fifteen-frame-per-second clock. No new model prediction was generated. The visual examples use seed 42, whereas the numerical method tables average three seeds.
+
+\subsection{Test Example 1255}
+
+Figure \ref{fig:case1255} presents the saved output for this example.
+
+The saved video for index 1255 contains 145 frames. Its predicted sequence has 113 frames, the retrieved sequence has 139 and the reconstructed reference has 145. B1 retrieves training clip 787, which belongs to a different sentence. The plate shows frame 71 at 4.67 seconds. The avatar and skeleton are synchronized by the export clock; this does not imply that the retrieved sentence is linguistically aligned with the requested sentence.
+
+The reference's recorded left- and right-hand coverage is 59.3 and 32.4 percent. Among the five exported examples this is the strongest simultaneous-hand coverage, but it is still incomplete. The reference panel should therefore not be read as a fully observed, error-free signing trajectory. The shorter prediction and its small movement range also help explain why duration and dynamics need to be reported alongside coordinate error.
+
+\subsection{Test Example 1863}
+
+Figure \ref{fig:case1863} presents the saved output for this example.
+
+For index 1863, the saved comparison lasts 136 frames and retrieves training clip 1663. The reference's left-hand coverage is 51.9 percent, while right-hand coverage is only 6.7 percent. This makes it particularly important not to confuse a missing reference hand with a stationary hand. An apparently calm reference panel can reflect tracking loss rather than an absence of signing movement.
+
+The retrieved recording remains an example of real measured movement from another sentence. Visual activity is not sufficient to decide that it communicates the requested content. A competent reviewer would need the requested meaning, an appropriate reference and a defined assessment task. Such a review has not yet been completed for these outputs.
+
+\subsection{Test Example 2513}
+
+Figure \ref{fig:case2513} presents the saved output for this example.
+
+The index-2513 video contains 114 frames and retrieves training clip 2492. Its reconstructed reference has left-hand coverage 76.5 percent but right-hand coverage only 3.1 percent. This imbalance is a concrete illustration of the aggregate quality-control findings. The visible comparison must be interpreted with that missing-data context rather than judged only by the appearance of the three skeletons.
+
+This case demonstrates a limitation of relying entirely on a vision-derived reference. Even a perfectly implemented evaluation function cannot compare a predicted finger configuration with a hand trajectory that was never detected. Better tracking or an independently reviewed subset is needed to assess those movements. Masking avoids a false numerical target but cannot create the missing evidence.
+
+\subsection{Test Example 3061}
+
+Figure \ref{fig:case3061} presents the saved output for this example.
+
+For index 3061, the reconstructed reference contains 67 frames, Model B predicts 71 and B1 retrieves 65 frames from training clip 3062. The seed-averaged body dynamic-time-warped error of Model B is 0.234385 shoulder widths and its right-hand mean joint error is 98.357 millimetres. The saved velocity ratio is 0.124394. These values make the example useful for discussing both large coordinate error and under-motion.
+
+The reconstruction has left- and right-hand coverage 80.6 and 14.9 percent. The close sequence lengths do not establish comparable movement or meaning. Duration agreement is only one component of the problem; hand location, orientation, articulation and the temporal ordering of movements remain necessary.
+
+\subsection{Test Example 3232}
+
+Figure \ref{fig:case3232} presents the saved output for this example.
+
+The index-3232 video contains 93 frames and retrieves training clip 3098. Its reference hand coverage is 78.5 percent on the left and 15.1 percent on the right. The plate shows an actual VRM render above the corresponding saved skeleton frame. The camera, rig and retargeting code are common across the five examples. No frame has been replaced with an illustrative pose.
+
+Together, the five plates show both the three-dimensional presentation and the underlying skeleton output. Their paired layout supports inspection of hand placement, body movement and missing reference tracking. These visual checks complement the numerical evaluation, while human intelligibility and full integration of the separately trained language model remain unresolved.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/case1255.pdf}
+\caption[Actual VRM and skeleton output 1255]{Actual output for test example 1255. A: VRM rendering of the saved Model B and B1 motions. B: the same frame from the original skeleton comparison, with MediaPipe reference at right.}\label{fig:case1255}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/case1863.pdf}
+\caption[Actual VRM and skeleton output 1863]{Actual output for test example 1863. A: VRM rendering of the saved Model B and B1 motions. B: the same frame from the original skeleton comparison, with MediaPipe reference at right.}\label{fig:case1863}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/case2513.pdf}
+\caption[Actual VRM and skeleton output 2513]{Actual output for test example 2513. A: VRM rendering of the saved Model B and B1 motions. B: the same frame from the original skeleton comparison, with MediaPipe reference at right.}\label{fig:case2513}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/case3061.pdf}
+\caption[Actual VRM and skeleton output 3061]{Actual output for test example 3061. A: VRM rendering of the saved Model B and B1 motions. B: the same frame from the original skeleton comparison, with MediaPipe reference at right.}\label{fig:case3061}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/case3232.pdf}
+\caption[Actual VRM and skeleton output 3232]{Actual output for test example 3232. A: VRM rendering of the saved Model B and B1 motions. B: the same frame from the original skeleton comparison, with MediaPipe reference at right.}\label{fig:case3232}
+\end{figure}
+
+\section{VRM Rendering of the Saved Motion Outputs}
+
+We loaded the five existing test exports into the project viewer and captured fifteen frames on 28 November 2026, using three times per example. The renderer loaded the shared \nolinkurl{Base_Female} VRM model and the existing \nolinkurl{motion_modelB}.json and \nolinkurl{motion_B1}.json files. The original bone-solving and expression-mapping functions were retained. A report-only control paused the playback clock at a specified frame and saved the displayed canvas as a PNG. The screenshots are therefore actual renderings of the model outputs rather than designed illustrations.
+
+Each image retains the requested Bangla sentence, the G0 sequence, the two method labels and the current frame counts. The B1 subtitle identifies the training sentence being replayed. This is essential because the B1 avatar may move more actively while expressing a different sentence. The header also shows that the current demonstration is driven by G0, rather than concealing the language stage behind a visually complete avatar.
+
+\begingroup\normalsize\setstretch{1.0}\setlength{\tabcolsep}{5.4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{templateinner}
+\setlength{\TableAvail}{\dimexpr\textwidth-57.00pt\relax}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.1500\TableAvail}|>{\raggedright\arraybackslash}p{0.1600\TableAvail}|>{\raggedright\arraybackslash}p{0.2400\TableAvail}|>{\raggedright\arraybackslash}p{0.1700\TableAvail}|>{\raggedright\arraybackslash}p{0.2800\TableAvail}|}
+\caption{ACTUAL VRM CAPTURE FRAMES AND CURRENT BODY ROUND-TRIP DIAGNOSTICS.}\label{tab:avatar_render}\\
+\hline
+{\centering\textbf{Test index}\par} & {\centering\textbf{Shown frame}\par} & {\centering\textbf{B / B1 frames}\par} & {\centering\textbf{B1 source}\par} & {\centering\textbf{Body angle B / B1}\par} \\[10pt]\hline
+\hline\endfirsthead
+{\centering\textbf{Test index}\par} & {\centering\textbf{Shown frame}\par} & {\centering\textbf{B / B1 frames}\par} & {\centering\textbf{B1 source}\par} & {\centering\textbf{Body angle B / B1}\par} \\[10pt]\hline
+\hline\endhead
+\hline\endfoot
+1255 & 71 & 113 / 139 & 787 & 0.497 / 0.554 \\[10pt]\hline
+1863 & 68 & 122 / 136 & 1663 & 0.514 / 0.442 \\[10pt]\hline
+2513 & 57 & 114 / 82 & 2492 & 0.623 / 0.604 \\[10pt]\hline
+3061 & 36 & 71 / 65 & 3062 & 0.492 / 0.298 \\[10pt]\hline
+3232 & 47 & 89 / 72 & 3098 & 0.665 / 0.682 \\[10pt]\hline
+\end{longtable}
+\endgroup
+{\footnotesize\setstretch{1.05} Frames are one-based; angles are in degrees. Common 15 fps clock, unmirrored VRM 0.x. Current rendering diagnostics, not new model test scores.\par}
+
+Table \ref{tab:avatar_render} identifies the selected frames used in the five paired plates. The reported angles are the current viewer's body round-trip diagnostic on the loaded VRM. The mean residual ranges from about half a degree to two-thirds of a degree for Model B. The check measures whether solved bone orientations reproduce their target directions on this rig; it does not compare the avatar with a human signer or evaluate the meaning of the signs. These current rendering diagnostics are kept separate from the frozen model-error tables and the earlier retargeting checks.
+
+Figure \ref{fig:avatar_temporal} shows two additional times from example 1255. The left and right panels remain Model B and B1 at both times. Keeping a common camera and displaying the frame counters makes it possible to inspect the temporal output without selecting a different view for each method. Three captured times per case provide a limited visual sample, not a substitute for watching the complete animation or conducting an intelligibility study.
+
+The lower skeleton row in each case plate serves a different purpose from the avatar. It exposes the coordinate-level movement and retains the reconstructed reference panel, whose missing-hand coverage was reported earlier. The VRM supplies a human-shaped presentation with articulated fingers and facial expression channels. A plausible avatar appearance can conceal an incorrect trajectory, while a noisy reference skeleton can limit the interpretation of coordinate error. Inspecting both representations together helps identify which stage requires improvement.
+
+Rendering these files did not retrain either model, regenerate the stored test motions or repeat final-test scoring. The report package includes the untouched PNG captures and records the source motion, viewer and VRM hashes. This provides a reproducible connection between each reported image and the project artifacts used to produce it.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth,height=535pt,keepaspectratio]{figures/avatar_temporal.pdf}
+\caption[Actual avatar playback at two times]{Two captured times from the existing test-1255 motion export. In both rows, Model B is on the left and B1 training retrieval is on the right. Frame counters and source labels are retained.}\label{fig:avatar_temporal}
+\end{figure}
+
+\section{Concrete Language and Missing-Data Cases}
+
+The item-level records reveal failures that are less visible in a global average. Index 3889 has the one-token G0 reference transliterated as dhyanbad. All three seeds produce a word error rate of 300 percent. This is possible because insertions add errors while the reference denominator contains only one token. Word error rate is not bounded by one hundred and must not be converted into a simple accuracy by subtraction.
+
+For index 921, the stored reference and predictions differ in kinship, time and negation content. The three seed-level word error rates are 40, 60 and 60 percent. These changes illustrate why lexical overlap alone is not a complete semantic evaluation. A fluent-looking sequence can change who participated, when something happened or whether it happened at all.
+
+Index 2823 illustrates another separation between stages. Model A matches G0 exactly in all three seeds, yet Model B has body mean joint error 0.137762 shoulder widths, velocity ratio 0.148986 and wrist-energy ratio 0.046108. B1 has lower body dynamic-time-warped error on this item, 0.122318 compared with 0.133764. Exact rule agreement therefore does not remove the motion-generation problem or guarantee a win over retrieval.
+
+Finally, index 3071 has no detected right hand and a recorded right-hand gap of 3.733 seconds. Its right-hand error is missing rather than zero. This explains the valid-item denominator of thirty-nine in the final right-hand comparison. Treating that missing value as a perfect prediction would bias both the aggregate score and any interpretation of hand quality.
+
+\section{Avatar Demonstration and Engineering Validation}
+
+The actual screenshots verify that the browser loads the shared VRM, applies the exported motion and draws the two labelled method panels. The corresponding frame counters and saved-capture records connect the visible avatar to the existing test exports. This confirms the rendering path, while comprehension remains a separate evaluation task. The skeleton reference is a reconstruction of detector output, not an original camera recording.
+
+The canonical retargeting round-trip checks produce very small internal angular residuals, while an earlier real-avatar pilot recorded a substantially larger mapping residual of about 3.4 degrees. These checks test different geometric conditions and should not be pooled. The report therefore treats them as engineering diagnostics rather than evidence of equivalent motion fidelity on an actual avatar.
+
+The current demonstration also has a pipeline limitation: it uses G0 to generate motion input and does not call the separately trained Model A. The report's target architecture describes where Model A belongs, while the implemented-path diagram makes the current route explicit. A full end-to-end Model A-to-Model B evaluation remains future work.
+
+\section{Final-Test History and Reproducibility}
+
+The first attempt of evaluation notebook 07 failed because the required SacreBLEU dependency was unavailable. The code had already read the test split and computed motion quantities in memory before failing at text-metric computation. No test values were printed or saved, and no final lock was written. One repeat was authorized with the same frozen runs and disclosure of this event. The second attempt produced the only saved final-test results.
+
+This history means the test split was accessed more than once, even though only one completed result set exists. A dependency preflight was subsequently added to that notebook. The retained final-test lock is consumed, and this report reuses the saved tables without rerunning evaluation. Future changed models require a genuinely separate, unexposed test allocation rather than another comparison against the consumed 40-clip test.
+
+The output archive check matched 2,447 of 2,448 files. The remaining STATE.json difference was explained by a finished event appended after the hash list was produced; removing that event reproduced the listed hash. This is a known packaging-order issue, not a reason to silently declare all hashes identical. The included provenance records identify the saved artifacts from which the report's numbers were taken.
+
+The original code snapshot is commit \nolinkurl{933e9032ac3a3664e447c4e658a335f0ed621ffa}. The frozen G0-input, direct-word and language runs are identified by their saved metadata. The main aggregate tables and the actual image provenance are retained with the report source. A read-only integrity audit matched eighteen frozen-experiment hash comparisons, forty-nine table and figure files, and the five qualitative export videos against their recorded evidence. These are stored-artifact integrity checks, not a rerun of training or final evaluation.
+
+\section{Threats to Validity and Discussion}
+
+There are four main threats to validity. The dataset does not establish signer-independent evaluation. The target trajectories are noisy vision estimates with strongly asymmetric hand availability. The historical language references are pseudo-glosses. Finally, the small held-out set and the documented failed evaluation attempt limit the independence and precision of the conclusions.
+
+The newer full-corpus direction addresses label provenance by using original Names targets and separately labelled synthetic inputs. It does not automatically resolve motion noise, signer overlap, sentence alignment or understanding by sign-language users. Reviewer availability has been reported, but no completed human study exists. The scientifically defensible conclusion is therefore a successful experimental integration with promising geometric improvements and an unresolved communication-quality problem.

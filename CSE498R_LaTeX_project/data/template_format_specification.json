@@ -1,0 +1,273 @@
+{
+  "sections": [
+    {
+      "footerReference": {
+        "type": "default",
+        "id": "rId9"
+      },
+      "pgSz": {
+        "w": "12240",
+        "h": "15840"
+      },
+      "pgMar": {
+        "top": "1440",
+        "right": "1440",
+        "bottom": "1440",
+        "left": "1440",
+        "header": "720",
+        "footer": "720",
+        "gutter": "0"
+      },
+      "pgNumType": {
+        "fmt": "lowerRoman",
+        "start": "1"
+      },
+      "cols": {
+        "space": "720"
+      },
+      "docGrid": {
+        "linePitch": "326"
+      }
+    },
+    {
+      "pgSz": {
+        "w": "12240",
+        "h": "15840"
+      },
+      "pgMar": {
+        "top": "1440",
+        "right": "1440",
+        "bottom": "1440",
+        "left": "1440",
+        "header": "720",
+        "footer": "720",
+        "gutter": "0"
+      },
+      "pgNumType": {
+        "start": "1"
+      },
+      "cols": {
+        "space": "720"
+      }
+    }
+  ],
+  "defaults": {
+    "rPrDefault": {
+      "rFonts": {
+        "ascii": "Times New Roman",
+        "eastAsia": "Times New Roman",
+        "hAnsi": "Times New Roman",
+        "cs": "Times New Roman"
+      },
+      "sz": {
+        "val": "24"
+      },
+      "szCs": {
+        "val": "24"
+      },
+      "lang": {
+        "val": "en-US",
+        "eastAsia": "en-US",
+        "bidi": "ar-SA"
+      }
+    },
+    "pPrDefault": {
+      "spacing": {
+        "after": "200",
+        "line": "360",
+        "lineRule": "auto"
+      },
+      "jc": {
+        "val": "both"
+      }
+    }
+  },
+  "styles": {
+    "Normal": {
+      "pPr": {},
+      "rPr": {
+        "rFonts": {
+          "cs": "Vrinda"
+        }
+      }
+    },
+    "Heading1": {
+      "pPr": {
+        "keepNext": {},
+        "keepLines": {},
+        "pageBreakBefore": {},
+        "spacing": {
+          "before": "240",
+          "after": "0"
+        },
+        "jc": {
+          "val": "center"
+        },
+        "outlineLvl": {
+          "val": "0"
+        }
+      },
+      "rPr": {
+        "rFonts": {
+          "eastAsiaTheme": "majorEastAsia",
+          "cstheme": "majorBidi"
+        },
+        "b": {},
+        "sz": {
+          "val": "36"
+        },
+        "szCs": {
+          "val": "32"
+        }
+      }
+    },
+    "Heading2": {
+      "pPr": {
+        "widowControl": {
+          "val": "0"
+        },
+        "autoSpaceDE": {
+          "val": "0"
+        },
+        "autoSpaceDN": {
+          "val": "0"
+        },
+        "spacing": {
+          "after": "0",
+          "line": "240",
+          "lineRule": "auto"
+        },
+        "ind": {
+          "left": "100"
+        },
+        "outlineLvl": {
+          "val": "1"
+        }
+      },
+      "rPr": {
+        "rFonts": {
+          "cs": "Times New Roman"
+        },
+        "bCs": {},
+        "sz": {
+          "val": "32"
+        }
+      }
+    },
+    "Heading3": {
+      "pPr": {
+        "keepNext": {},
+        "keepLines": {},
+        "spacing": {
+          "before": "40",
+          "after": "0"
+        },
+        "outlineLvl": {
+          "val": "2"
+        }
+      },
+      "rPr": {
+        "rFonts": {
+          "eastAsiaTheme": "majorEastAsia",
+          "cstheme": "majorBidi"
+        },
+        "sz": {
+          "val": "28"
+        },
+        "lang": {
+          "bidi": "bn-BD"
+        }
+      }
+    },
+    "Title": {
+      "pPr": {
+        "spacing": {
+          "after": "0",
+          "line": "240",
+          "lineRule": "auto"
+        },
+        "jc": {
+          "val": "center"
+        }
+      },
+      "rPr": {
+        "rFonts": {
+          "eastAsiaTheme": "minorHAnsi",
+          "cs": "Times New Roman"
+        },
+        "b": {},
+        "bCs": {},
+        "sz": {
+          "val": "20"
+        },
+        "szCs": {
+          "val": "28"
+        },
+        "lang": {
+          "bidi": "bn-BD"
+        }
+      }
+    },
+    "BodyText": {
+      "pPr": {
+        "spacing": {
+          "after": "120"
+        }
+      },
+      "rPr": {}
+    },
+    "TOCHeading": {
+      "pPr": {
+        "spacing": {
+          "line": "259",
+          "lineRule": "auto"
+        },
+        "outlineLvl": {
+          "val": "9"
+        }
+      },
+      "rPr": {}
+    },
+    "TOC1": {
+      "pPr": {
+        "spacing": {
+          "after": "100"
+        }
+      },
+      "rPr": {}
+    },
+    "TOC2": {
+      "pPr": {
+        "spacing": {
+          "after": "100"
+        },
+        "ind": {
+          "left": "220"
+        }
+      },
+      "rPr": {}
+    },
+    "Caption": {
+      "pPr": {
+        "spacing": {
+          "line": "240",
+          "lineRule": "auto"
+        }
+      },
+      "rPr": {
+        "i": {},
+        "iCs": {},
+        "color": {
+          "val": "44546A",
+          "themeColor": "text2"
+        },
+        "sz": {
+          "val": "18"
+        },
+        "szCs": {
+          "val": "18"
+        }
+      }
+    }
+  }
+}
