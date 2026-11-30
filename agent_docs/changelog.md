@@ -1,5 +1,17 @@
 # changelog.md — Session-by-Session History
 
+## Session 43 - 2026-11-30 - Scoped full-study commit pushed
+- Did: Committed 139 staged project files as `fcd649f` and pushed to `origin/main`.
+  Verified the remote branch points to the same commit. Staged whitespace and credential-pattern
+  checks passed; no runtime suite was run for this Git-only follow-up.
+- Decided: Excluded the CSE498R report bundle per owner selection, plus the unrelated CSE499 report,
+  private Kaggle recovery input, workspace AGENTS.md and generated report captures.
+- Broke / problem: None observed in commit/push. Other intentionally excluded local files remain
+  untracked and unchanged.
+- Deferred: Kaggle transport-repair/V2 execution remains NOT_RUN; follow the owner's next direction.
+- Next: Read current_task.md and wait for the next owner-selected task; if Kaggle is selected,
+  inspect actual inputs/outputs before the preflight.
+
 ## Session 42 - 2026-11-30 - Pause with transport repair and V2 still unrun
 - Did: Updated current task, milestone/progress, code map, open questions, implementation status
   and check ledger for the owner's requested end-of-session handoff. Located both kits and read

@@ -1,5 +1,15 @@
 # Project Progress
 
+## Scoped project changes committed and pushed - 2026-11-30
+
+- Committed 139 project files as `fcd649f46f45d27652228634f35aae1c3aa854e3` and pushed `main`
+  to `origin/main`; remote ref verified equal to local HEAD.
+- Excluded the CSE498R report bundle by owner choice, the unrelated CSE499 report, private Kaggle
+  recovery input, workspace AGENTS.md and generated report captures. These local files remain
+  untracked and unchanged.
+- Staged-path/credential checks and `git diff --cached --check` passed. No runtime tests were run.
+- Kaggle transport-repair/V2 actual execution remains **NOT_RUN**. Next: follow owner direction.
+
 ## Session closed; Kaggle repair and V2 unrun - 2026-11-30
 
 - Owner requested a memory update and stop here. `KAGGLE_TRANSPORT_REPAIR_20261129` and

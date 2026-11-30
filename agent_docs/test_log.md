@@ -1,5 +1,16 @@
 # test_log.md — What Was Tested + Results
 
+## 2026-11-30 - Scoped commit/push verification
+
+- Staged 139 files from the approved project scope. `git diff --cached --check` PASS after removing
+  trailing blank lines from eight newly staged Markdown files.
+- Credential-pattern scan found no matches. Staged-path/extension audit PASS: excluded report
+  bundles, private recovery input, AGENTS.md, report captures, data/workbook/video/checkpoint/model
+  artifacts were not staged.
+- `git commit` PASS: `fcd649f46f45d27652228634f35aae1c3aa854e3`; pushed `main` to `origin/main`.
+- Remote `refs/heads/main` matched the local HEAD exactly after push. No tests/runtime jobs were run
+  for this Git-only task. Kaggle repair/V2 remain NOT_RUN.
+
 ## 2026-11-30 - Documentation-only session close; Kaggle repair/V2 NOT_RUN
 
 - OWNER-REPORTED: neither `KAGGLE_TRANSPORT_REPAIR_20261129` nor

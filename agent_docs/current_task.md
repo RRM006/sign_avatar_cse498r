@@ -1,5 +1,23 @@
 # current_task.md — What We Are Doing RIGHT NOW
 
+## Authoritative Git publication follow-up - 2026-11-30 (Asia/Dhaka)
+
+Owner requested commit and push of the pending local project changes. Scoped project changes were
+committed as `fcd649f46f45d27652228634f35aae1c3aa854e3` and pushed to `origin/main`; a remote-ref
+check confirmed the same SHA. This follow-up made no implementation or data changes and ran no
+runtime tests.
+
+Per owner selection, the CSE498R report folder/ZIP is excluded. Also excluded: unrelated CSE499
+report, private Kaggle recovery input, workspace `AGENTS.md`, and generated report captures. These
+remain local and unchanged. 139 project files were committed. Staged credential-pattern and
+protected-path checks passed.
+
+### Single next-session step
+
+Read this handoff and follow the owner's next instruction. Kaggle transport repair/V2 are still
+NOT_RUN; if selected, inspect actual inputs/outputs before the preflight. No upload, installation,
+notebook execution, training, or final-test attempt is implied.
+
 ## Authoritative session close - 2026-11-30 (Asia/Dhaka)
 
 **Owner direction:** finish this session after updating project memory. The owner confirms that
