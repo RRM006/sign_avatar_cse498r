@@ -1,0 +1,18 @@
+# Known issues and risks
+
+| ID | Issue | Impact | Status / next action |
+|---|---|---|---|
+| KI-01 | The Ubuntu scripts (`run_all.sh`, `setup.sh`, installers) were syntax-checked and partly run before delivery, never on Ubuntu | A real Ubuntu difference may surface | Run `bash setup.sh` on the Lab PC; fix and log here |
+| KI-02 | Checked 2026-12-14 on download.pytorch.org: torch 2.14.1 cp312 Linux wheels exist for cu130 and cu126, not for cu128. NVIDIA: CUDA 13.x needs driver 580+, CUDA 12.x works on 525+ | The Lab PC has driver 580.196.07 (2026-12-15), so the installer tries the PyPI build first, then cu130. RTX 3090 (sm_86) support under CUDA 13 is expected (only pre-Turing GPUs were dropped) but proven only by the installer's GPU test | Confirm on the Lab PC with `./verify.sh --env` |
+| KI-03 | No GPU run yet: speed, peak memory and numerical behaviour on the RTX 3090 are unmeasured | Time estimates are guesses | `./train.sh --check`; record numbers in HARDWARE_AND_ENVIRONMENT.md |
+| KI-04 | Damped (too-still) motion is a known risk of L1-trained motion models | Avatar may barely move | Check after Model B seed 42 (`./evaluate.sh` PARTIAL: wrist_energy_ratio; app) |
+| KI-05 | MediaPipe left/right labels and possible mirroring are not validated | Avatar may use the wrong hand | Mirror switch in the app; owner validation needed |
+| KI-06 | Synthetic Bangla input, 59% exact copies; no human review | Model A results do not show real-Bangla ability | Reported in every summary; optional natural-input study is future work |
+| KI-07 | Progressive Transformer decoding recomputes the whole prefix each frame | Slow validation while the model is untrained (up to 900 frames per clip) | Acceptable on a GPU; key-value caching is a possible later optimization |
+| KI-08 | The app loads three.js from jsDelivr | Needs internet once | `bash scripts/vendor_web_libs.sh` for offline use (script not run before delivery) |
+| KI-09 | Features made on the Lab PC may differ slightly from the frozen research features (math libraries) | Tiny numeric differences | The report compares frame counts and coverage; the method is unchanged |
+| KI-11 | The Lab PC has two GPUs; the training code uses one (`cuda:0`) and saves one CUDA random-number state per visible GPU | Without pinning, GPU 0 (desktop) would be used and a run started with 2 visible GPUs could not resume with 1 | Fixed app-side 2026-12-15: `labpc/gpu.py` makes exactly one card visible (`hardware.gpu`, `--gpu`). Not yet run on the Lab PC |
+| KI-12 | The 2.7 TB drive is mounted under `/media/dhrubo/df` (desktop automount); its file system type is unknown | After a reboot without a desktop login the folder may be missing; NTFS/exFAT is slower and less safe after a power cut | Keep the live workspace on `/` (default); videos may stay on the drive (read-only). `./verify.sh --env` row "Workspace storage" warns. Owner to run `findmnt -T /media/dhrubo/df` |
+| KI-13 | GPU training is not bit-for-bit repeatable (cuDNN/atomic-add kernels; PyTorch's default TF32 use in cuDNN) | Re-running a seed on the GPU can give slightly different numbers; resume is exact on CPU, near-exact on GPU | Accepted; reported as seed variation. No determinism flags were added (they would change speed and numerics) |
+| KI-14 | Two training jobs at once (one per GPU) were tested only for locking and registry safety, without a GPU | A real two-GPU run is unmeasured | Start with one job; use two jobs after `./train.sh --check` and the first run look normal |
+| KI-10 | If any video yields no body (MediaPipe finds no person), the data freeze stops | Preparation cannot finish | It is reported per video; how to handle an unusable video is an owner decision |

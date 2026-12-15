@@ -1,5 +1,89 @@
 # test_log.md — What Was Tested + Results
 
+## 2026-12-15 (later) - One-command run and UI redesign (Windows desktop, CPU only)
+
+- `lab_pc` pytest: **142 passed**, 0 skipped, 29.2 s. New `tests/test_run_all.py` (8): worker count,
+  GPU plan (two cards, Progressive alone; busy card skipped; none), video search and config write
+  with comments kept, step order and resume with fake steps, stop at a failed step, no GPU, launcher
+  never uses `--final`/`--freeze`. `tests/test_app.py` updated for the new labels and messages.
+- Real `python -m labpc run-all` on the prepared 40-video subset (scratch workspace): step 1 skipped
+  (already prepared), step 2 started a real `train --check`, which failed with "PyTorch cannot see a
+  CUDA GPU" (expected here); the run stopped with the log tail; status showed `gpu_check: FAILED`.
+- `bash -n` on all 14 scripts PASS; `bash run_all.sh --status` without a .venv prints the setup hint;
+  an unknown option exits 2.
+- Browser (in-app pane, local server on port 8765, stopped afterwards): new top bar and status pill
+  ("Test models ready"), input card, loading state, three model cards with chips and progress bars,
+  Details tables, "Please enter text in Bangla." for English input, demo card.
+- PyPI check (read-only): mediapipe 0.10.35 has `py3-none-manylinux_2_28_x86_64`; newest 1.4.0 (2026-12-11).
+- `lab_pc/COPY_CHECK.sha256` regenerated: 130 files listed, COPY OK; 131 files, 25 folders, 40 MB.
+- NOT TESTED: anything on Ubuntu or a GPU; `run_all.sh` steps A-D on Linux.
+
+## 2026-12-15 - Lab PC audit fixes (Windows 11 desktop, CPU only)
+
+VERIFIED here = ran on the Windows build PC (`D:/sign_avatar_cse498r/.venv`, Python 3.12.13, torch
+2.14.1+cpu, mediapipe 0.10.35) and the result was seen. Nothing ran on Ubuntu or a GPU.
+
+- `lab_pc` pytest (`BDSL_VIDEO_DIR` = the Windows video folder): **132 passed, 0 skipped**, 2 warnings,
+  25.5 s. New `tests/test_lab_pc_hardware.py` (20 tests): GPU choice with synthetic two-RTX-3090
+  lists, settings validation, per-model locks, 3 concurrent registry writers, mount lookup, storage
+  check, browser guard, launcher/installer content.
+- Registry lock evidence: the same 3 writers x 25 rows without the lock kept 32 of 75 rows (one
+  permission error); with the lock 75 of 75.
+- `bash -n` on all 13 shell scripts: PASS. `scripts/check_system.sh` ran under Git Bash: storage and
+  tools sections print; GPU section says no nvidia-smi (expected here).
+- `python -m labpc check --quick` (scratch workspace): runs; new "Workspace storage" row PASS; WARN
+  only for "not Ubuntu" and "no CUDA". `train --help` lists `--gpu`.
+- `prepare --subset 40 --workers 4` with the real videos, scratch workspace: PASS; MediaPipe 1.8 min;
+  40/40 video bytes identical to the Windows list; 40/40 same frame counts; same mean coverage
+  (body 1.0, left hand 0.7774, right hand 0.462, face 0.9991). ENGINEERING SUBSET, not a result.
+- `train --quick --allow-cpu --device cpu --seeds 42` on that subset: all 4 models completed 3 epochs
+  (Progressive about 1.5 min per epoch on CPU); lock files released. Engineering only, never results.
+- App in the in-app browser (two local servers, ports 8765/8766, stopped afterwards): empty workspace
+  shows "DEMO ONLY: dataset not prepared yet" and the labelled demo; subset workspace shows
+  "ENGINEERING TEST MODELS ...", three MODEL PREDICTION panels, DATASET REFERENCE avatar and
+  REFERENCE VIDEO for validation Index 2601, the word table, a 60-second-limit notice for the 3-epoch
+  Progressive model, and "Please type Bangla text ..." for English input.
+- `lab_pc/COPY_CHECK.sha256` regenerated: 131 files listed; `sha256sum --quiet -c` COPY OK here;
+  132 files, 26 folders, about 40 MB; no `workspace`, `.venv` or `__pycache__` in the folder.
+- NOT TESTED: anything on Ubuntu, `nvidia-smi` with two GPUs, PyTorch CUDA, two jobs on two GPUs,
+  `/proc/mounts` on the Lab PC, Firefox, the full dataset.
+
+## 2026-12-14 - Lab PC folder build checks (Windows 11 desktop, CPU only)
+
+VERIFIED here means it ran on the Windows build PC and the result was seen. Nothing below ran on
+Ubuntu or a GPU. Details: `lab_pc/agent/VERIFICATION_STATUS.md`; saved evidence in
+`lab_pc/docs/verification_evidence/`.
+
+- `lab_pc` pytest: 112 passed, 0 skipped, 2 warnings, 26.33 s. Includes a real-clip MediaPipe test
+  and `bash -n` on 13 shell scripts. Import of all 51 modules (39 `bdsl`, 12 `labpc`): PASS.
+- Preparation chain on a 30-video real-data subset: PASS. 30/30 videos byte-identical to the
+  Windows list; frozen split kept (recomputing would move 0 rows); 30/30 features, 0 failures;
+  features identical to the Windows feature set (frame counts and coverage); MediaPipe about
+  1.2 min with 4 processes. ENGINEERING SUBSET, not a research result.
+- `train --check` (engineering check, 4 models, CPU): PASS, including resume to the exact step and
+  loading the best checkpoint. Progressive Transformer 310 s; the other models 2-4 s each.
+- `train --quick --seeds 42` on the subset: completed; validation scores identical over two runs.
+  Engineering only, not a result.
+- `verify --e2e` app server check with the subset models: 17/17 PASS.
+- Browser check in the in-app Chromium pane (demo, four panels plus the video, speed ratio,
+  pause/replay, error messages, layout): PASS. Git Bash run of the shell launchers: PASS.
+- After the Ubuntu guide edits: `test_portable` 31 passed. `git add --dry-run` showed that no data,
+  model or workspace file would be added.
+- NOT TESTED: Ubuntu installers (apt, uv, PyTorch selection), any GPU run, the full dataset,
+  Firefox, `scripts/vendor_web_libs.sh`.
+
+## 2026-12-14 - Session close checks
+
+- `sha256sum --quiet -c COPY_CHECK.sha256` in `lab_pc/`: COPY OK. Folder: 129 files, 26 folders.
+- SHA-256 rechecked: `dataset/initial_dataset/FinalSheet2.xlsx` and its copy in
+  `lab_pc/data/metadata/` are both 15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c;
+  `work/paired_dataset/FinalSheet2_paired.xlsx` and its copy are both
+  5344cff314c2cf1bef3630d540cc083abfb7ec54952907e14db48233672fed15. Source data unchanged.
+- Official sources checked (read only): PyTorch 2.14.1 Linux cp312 wheels exist for cu130 and
+  cu126, not cu128; CUDA 13.x needs NVIDIA driver 580 or newer; CUDA 12.x minor-version
+  compatibility needs 525 or newer.
+- The ignored `work/registry.csv` was not changed: these were engineering checks, not experiments.
+
 ## 2026-11-30 - Commit/push all visible pending files
 
 - Owner confirmed public release of report contributor names/IDs and font/report materials.

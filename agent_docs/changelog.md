@@ -1,5 +1,84 @@
 # changelog.md — Session-by-Session History
 
+## Session 48 - 2026-12-15 - Session close
+- Did: Explained in chat what each step of `bash run_all.sh` does, what I understood the owner wants
+  (copy only the code; no output can come back; start, run, open the UI; professional UI; no Windows
+  mentions in lab_pc; MediaPipe 0.10.35; ask when unclear), and the full manual route (copy, check
+  system, set `video_dir`, `bash setup.sh`, `./verify.sh`, subset trial, `./prepare_dataset.sh
+  --background --workers 12`, `./train.sh --check`, two training jobs `--gpu 1` / `--gpu 0`,
+  `./evaluate.sh`, `./run_ui.sh`, backup, freeze/final only by decision). No code changed after Session 47.
+- Decided: nothing new (ADR-0051 and ADR-0052 already recorded).
+- Broke / problem: none.
+- Deferred: whether to save the manual steps as `lab_pc/docs/MANUAL_STEPS.md` (G29). Everything on
+  the Lab PC. Kaggle repair/V2 still paused, NOT_RUN. Nothing committed.
+- Next: owner copies the new `lab_pc` to `~/lab_pc` and runs `bash run_all.sh` (or the manual steps),
+  then `./run_ui.sh`.
+
+## Session 47 - 2026-12-15 - One-command Lab PC run, professional UI, Lab-PC-only folder
+- Did: Asked the owner four questions and followed the answers (ADR-0052). Built `lab_pc/run_all.sh`
+  and `src/labpc/pipeline.py`: setup (`setup.sh --yes --no-check`), automatic search for the
+  0-5009.mp4 folder (saved in config), environment check and tests, then a background run
+  (preparation, GPU check, training on both GPUs with Progressive alone on one card, validation
+  report), resumable, `--status`/`--stop`/`--foreground`, sleep inhibited while running, never
+  freeze/final. Redesigned the app (top bar with status pill, cards with chips, progress bars,
+  loading state, Details panel, short messages). Removed Windows mentions from the lab_pc guide,
+  notes, settings and report text; renamed `data/reference_windows` to `data/research_reference`;
+  moved the build evidence and copied the old notes to `agent_docs/lab_pc_build_history/`.
+  Rewrote `lab_pc/docs/LAB_PC_EXECUTION_GUIDE.md` around the one command.
+- Found and fixed: `config/lab_pc.yaml` would still have pointed at the old reference folder after the
+  rename; the library install step no longer stops setup when sudo is unavailable.
+- Verified (this PC, CPU, no GPU): 142 tests passed (8 new for the one-command run); a real
+  `labpc run-all` on the prepared subset skipped preparation, started the real GPU check and stopped
+  with a clear message (no GPU here); new UI checked in the browser (empty, generating, results,
+  English input, demo). `COPY_CHECK.sha256`: 130 files + itself, COPY OK.
+- MediaPipe: kept 0.10.35 (owner: "use stable version"). PyPI shows 1.0.0-1.4.0 (newest 1.4.0,
+  2026-12-11), untested with this code; 0.10.35 has a manylinux_2_28_x86_64 wheel (works on 24.04).
+- Next: owner copies the new `lab_pc` (131 files) to `~/lab_pc` and runs `bash run_all.sh`; later `./run_ui.sh`.
+
+## Session 46 - 2026-12-15 - Lab PC audit against the real Lab PC; two-GPU and storage fixes
+- Did: Read the project memory, lab_pc notes and code; compared them with the owner's Lab PC output
+  (Ubuntu 24.04.5, 2x RTX 3090, driver 580.196.07, i9-14900K, 62 GiB, `/` 115 GB free, 2.7 TB drive
+  at /media/dhrubo/df, no uv, no nvcc). Made safe app-side fixes in `lab_pc/`: GPU choice before
+  PyTorch starts (`src/labpc/gpu.py`, `hardware.gpu`, `--gpu`), per-model training locks and a
+  registry file lock (two jobs on two GPUs), storage and multi-GPU rows in the environment check,
+  GPU numbers and storage in `check_system.sh`, `libportaudio2`, no text-mode browser over SSH, a
+  separate process file per background job. Wrote `lab_pc/docs/LAB_PC_EXECUTION_GUIDE.md` (15 parts)
+  and updated the lab_pc docs and agent notes. Regenerated `lab_pc/COPY_CHECK.sha256` (131 files + itself).
+- Decided (owner): ADR-0051 (audit and safe fixes authorised, with limits). Agent choices LPD-11
+  (one GPU per process), LPD-12 (optional two jobs), LPD-13 (storage layout) are not owner decisions.
+- Broke / problem: none open. Found and fixed before any Lab PC run: GPU 0 (the desktop card) would
+  have been used; a run started with two visible GPUs could not resume with one; two jobs could lose
+  registry rows (shown: 32 of 75 rows kept without the lock, 75 of 75 with it).
+- Verified (Windows, CPU): 132 tests passed (112 old + 20 new); 40-video subset preparation PASS
+  (1.8 min MediaPipe, 4 processes, identical to the Windows features); 3-epoch test models; app in the
+  browser (demo, model panels, reference avatar + video, English refused). No GPU or Ubuntu run.
+- Deferred: everything on the Lab PC. Kaggle repair/V2 still paused, NOT_RUN. Nothing committed.
+- Next: owner copies the new `lab_pc/` to USB; at the Lab PC: COPY OK, `bash scripts/check_system.sh`,
+  find the video folder and the big drive's file system (guide Part 4), then `bash setup.sh`.
+
+## Session 45 - 2026-12-14 - Lab PC folder built; guided Lab PC execution started
+- Did: Built `lab_pc/`, a self-contained copy of the pipeline for the owner's Ubuntu Lab PC
+  (RTX 3090, Core i9): MediaPipe preparation, training of Model A and the three motion families,
+  evaluation, and a local VRM avatar app on Python's built-in server. Added short pointers in
+  current_task, changelog and codebase_map (owner approved). Then started guided execution:
+  roadmap Phases 0-15, time estimates, risks and a preparation checklist; taught Phases 0 and 1;
+  added `lab_pc/COPY_CHECK.sha256` so the USB copy can be checked on Ubuntu; showed where the
+  preparation and training code lives. Phase tracker: `lab_pc/agent/LAB_PC_EXECUTION.md`.
+- Decided (owner): ADR-0049 (Lab PC track and its requirements) and ADR-0050 (plain English only;
+  the root CLAUDE.md Banglish line was changed to plain English on the owner's go).
+  The implementation choices LPD-02 to LPD-10 in `lab_pc/agent/DECISIONS.md` are agent choices,
+  not owner decisions.
+- Broke / problem: Nothing open. Bugs found by the checks during the build (for example empty
+  subset tables, unstable manifest column order, CRLF line endings in copied files) were fixed
+  before the final test run. Official sources show PyTorch 2.14.1 has no cu128 Linux wheel, so the
+  Ubuntu guide's PyTorch table was corrected (driver 580+: CUDA 13.0 build; 525-579: cu126).
+  RTX 3090 support in the CUDA 13 build is expected but not proven (`lab_pc` KI-02).
+- Deferred: Everything on Ubuntu and the GPU: setup, full MediaPipe preparation, training,
+  evaluation, the app with trained models. Kaggle repair/V2 stays paused and NOT_RUN. Main project
+  code unchanged; nothing committed (`lab_pc/` is untracked).
+- Next: Owner copies `lab_pc/` to a USB drive (Phase 0). At the Lab PC: copy it to `~/lab_pc`, run
+  the COPY_CHECK command and send the outputs plus the lab admin answers (Phase 1).
+
 ## Session 44 - 2026-11-30 - All visible pending files published
 - Did: Committed the remaining 169 visible files as `9918b78` and pushed to `origin/main`.
   Verified the remote ref equals local HEAD. Owner confirmed public release of report contributors'

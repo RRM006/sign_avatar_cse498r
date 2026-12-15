@@ -1,5 +1,49 @@
 # open_questions.md - Undecided Questions + Candidate Options
 
+## Lab PC track - 2026-12-14
+
+The open "next task" from the 2026-11-30 session close is answered by ADR-0049: the owner started
+the Lab PC track. Kaggle repair/V2 stays paused and NOT_RUN.
+
+### G27. Which platform gives the official full-study results and the one final-test attempt?
+
+Kaggle (paused, NOT_RUN) and the Lab PC (ADR-0049) each have a training path and a final-test
+ledger. The test set may be used once in total, not once per platform. LPD-10 is an agent default
+that makes the Lab PC ledger the authority; the owner has not confirmed it. Proposal, not a
+decision: the Lab PC gives the official results, Kaggle stays paused unless the owner revives it,
+and the final test is never run on both. Needs an answer before any freeze or final test.
+
+### Answered 2026-12-15 - Lab PC delivery (ADR-0052)
+
+Asked and answered in chat: MediaPipe version (keep stable 0.10.35), UI texts (clean professional
+redesign), Windows mentions (none inside lab_pc guide and notes), how the Lab PC steps run (one
+command `bash run_all.sh` + short guide). Recorded as ADR-0052.
+
+### G29. Save the manual steps as a file in lab_pc? (new, 2026-12-15)
+
+The full manual route (without `run_all.sh`) was given in chat on 2026-12-15. Should it be saved as
+`lab_pc/docs/MANUAL_STEPS.md` (then regenerate `COPY_CHECK.sha256`)? Owner has not answered yet.
+`lab_pc/docs/UBUNTU_GUIDE.md` already holds the single commands in detail.
+
+### G28. Lab PC facts still unknown (partly answered 2026-12-15)
+
+Update (2026-12-15, later): the raw video folder no longer has to be known in advance;
+`bash run_all.sh` finds it and saves it in `config/lab_pc.yaml`. Still unknown: sudo rights, proxy,
+home quota, the big drive's file system, overnight use, other GPU users.
+
+Answered by the owner's command output (2026-12-15): Ubuntu 24.04.5, kernel 6.17; two RTX 3090 24 GB;
+driver 580.196.07 ("CUDA Version: 13.0", so the CUDA 13 PyTorch build); i9-14900K, 32 threads;
+62 GiB RAM; `/` 115 GB free; a 2.7 TB drive at `/media/dhrubo/df`; Python 3.12.3; no uv; no nvcc.
+Still unknown: sudo rights, proxy, home quota, the raw video folder path and .mp4 count, the big
+drive's file system type, overnight use, other GPU users. Original text:
+
+To be collected by the owner at the Lab PC (Phases 1-3): Ubuntu version; sudo rights; internet or
+proxy; NVIDIA driver version (580+ allows the CUDA 13.0 PyTorch build, 525-579 the cu126 build,
+below 525 setup stops); CPU threads, RAM, free space and home quota; raw video folder path and
+.mp4 count; whether the PC may run unattended overnight; other GPU users. Also unmeasured: the RTX
+3090 with the CUDA 13 PyTorch build (expected to work, not proven), and extraction and training
+speed on the Lab PC. The time estimates given to the owner stay ESTIMATES until measured.
+
 ## Session-close status - 2026-11-30
 
 Owner confirms both repair kits (`KAGGLE_TRANSPORT_REPAIR_20261129` and

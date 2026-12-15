@@ -1,5 +1,28 @@
 # milestone_log.md — Big-Picture Status Board
 
+## 2026-12-15 (later) - One-command Lab PC run delivered; still not run there
+
+`lab_pc/run_all.sh` runs setup, checks, preparation, training on both GPUs and the validation report
+by itself (ADR-0052); the app was redesigned; the folder talks only about the Lab PC. 142 tests pass
+here (CPU). No Ubuntu, GPU, full-dataset, training or evaluation result yet.
+
+## 2026-12-15 - Lab PC folder adapted to the real Lab PC (two RTX 3090); still not run there
+
+Owner reported the Lab PC (Ubuntu 24.04.5, two RTX 3090, driver 580, i9-14900K, 62 GiB). The folder
+now picks one GPU per process, can run two training jobs on different models, and checks storage;
+a 15-part execution guide was written (ADR-0051). Re-verified on Windows/CPU: 132 tests, 40-video
+subset, app in the browser. Lab PC phases: 0 IN PROGRESS (copy the new version), 2-3 facts partly
+collected, others NOT STARTED. No Ubuntu, GPU, full-dataset, training or evaluation result yet.
+
+## 2026-12-14 - Lab PC track started; folder built, Ubuntu work not started
+
+The owner started a local Lab PC track (ADR-0049). `lab_pc/` was built and verified on the
+Windows desktop, CPU only: 112 tests pass; a 30-video real-data subset ran end to end with features
+identical to the Windows set; the app passed 17/17 end-to-end checks and a browser check.
+Guided execution started: Phase 0 (USB copy) IN PROGRESS, Phases 1-15 NOT STARTED
+(`lab_pc/agent/LAB_PC_EXECUTION.md`). No Ubuntu, GPU, full-dataset, training or evaluation result
+exists yet. Kaggle repair/V2 is paused, NOT_RUN. Full-study models, results and the paper remain open.
+
 ## 2026-11-30 - Session paused; repaired and V2 Kaggle runs NOT_RUN
 
 Owner confirms neither `KAGGLE_TRANSPORT_REPAIR_20261129` nor `KAGGLE_READY_V2_20261129`

@@ -1,0 +1,18 @@
+[project]
+name = "bdsl-lab-pc"
+version = "1.0.0"
+description = "Portable Lab PC system: MediaPipe preprocessing, training, evaluation and a local Bangla-to-BdSL avatar app."
+requires-python = ">=3.12,<3.13"
+# Dependencies are installed by scripts/install_python_env.sh from requirements/lab-linux.txt,
+# plus a PyTorch build chosen for the installed NVIDIA driver. This folder is not pip-installed:
+# the scripts put src/ on PYTHONPATH.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-p no:cacheprovider"
+markers = [
+    "mediapipe: runs the real MediaPipe Holistic model (CPU)",
+    "real_dataset: needs the real raw videos (skipped when they are not found)",
+    "gpu: needs a CUDA GPU (skipped when none is found)",
+]

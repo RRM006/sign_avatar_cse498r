@@ -1,5 +1,33 @@
 # Project Progress
 
+## One-command Lab PC run and professional UI - 2026-12-15 (later)
+
+- Owner answers recorded as ADR-0052. `lab_pc/run_all.sh` now does setup, finds the videos, checks
+  the PC, then prepares, trains (both GPUs) and writes the validation report in the background;
+  resumable; never freeze/final. App redesigned; lab_pc guide and notes talk only about the Lab PC.
+- Verified here (CPU): 142 tests; new UI in the browser. Nothing ran on the Lab PC. Nothing committed.
+- NEXT: owner copies the new `lab_pc` to `~/lab_pc` and runs `bash run_all.sh`, then `./run_ui.sh`.
+
+## Lab PC folder adapted to the real Lab PC - 2026-12-15
+
+- Owner reported the Lab PC: Ubuntu 24.04.5, two RTX 3090, driver 580.196.07 (CUDA 13.0), i9-14900K,
+  62 GiB RAM, `/` 115 GB free, 2.7 TB drive at `/media/dhrubo/df`, no `uv`, no `nvcc` (not needed).
+- Owner authorised safe code/config fixes (ADR-0051). Changed `lab_pc/` only: one GPU per process
+  (`hardware.gpu`, `--gpu`), optional two training jobs on different models, storage and GPU checks,
+  PortAudio library, no text browser over SSH, new `lab_pc/docs/LAB_PC_EXECUTION_GUIDE.md`.
+  Research method, split, models and training-code identity unchanged.
+- Verified on the Windows desktop (CPU): 132 tests passed; 40-video subset PASS; app checked in the
+  browser. Nothing ran on the Lab PC or a GPU yet. Nothing committed.
+- NEXT: owner copies the NEW `lab_pc/` (132 files) to USB, then COPY OK and Phase 2 at the Lab PC.
+
+## Lab PC track started - 2026-12-14
+
+- Built `lab_pc/` (129 files) for the owner's Ubuntu RTX 3090 Lab PC and verified it on the Windows
+  desktop, CPU only: 112 tests pass, 30-video subset end to end PASS, app 17/17 PASS (ADR-0049).
+- Guided execution started: Phase 0 (USB copy) in progress; tracker `lab_pc/agent/LAB_PC_EXECUTION.md`.
+- Nothing ran on Ubuntu or a GPU. Kaggle repair/V2 paused, NOT_RUN. Nothing committed.
+- NEXT: owner copies `lab_pc/` to USB, then runs the Phase 1 copy check at the Lab PC.
+
 ## All visible pending files committed and pushed - 2026-11-30
 
 - Committed 169 remaining non-ignored files as `9918b78ff2cbf03a6b1fa271c236655cfa3fdc6f` and

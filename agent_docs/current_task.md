@@ -1,5 +1,125 @@
 # current_task.md — What We Are Doing RIGHT NOW
 
+## Authoritative session close - 2026-12-15 - Lab PC one-command package ready
+
+**Read this block first.** All blocks below are historical (kept unchanged on the owner's 2026-11-11 request).
+
+| Item | State |
+|---|---|
+| Lab PC | Ubuntu 24.04.5, i9-14900K, 62 GiB, two RTX 3090, driver 580.196.07 (owner-reported) |
+| `lab_pc/` | Final for delivery: 131 files, 25 folders, about 40 MB; `COPY_CHECK.sha256` regenerated (COPY OK here). Untracked; nothing committed |
+| How it runs | `bash run_all.sh` does setup, video search, checks, then preparation, GPU check, training (both GPUs) and the validation report in the background; resumable; never freeze/final. Manual route explained in chat (Session 48) and in `lab_pc/docs/UBUNTU_GUIDE.md` |
+| Verified | Windows desktop, CPU only: 142 tests, 40-video subset, real run-all check, new UI in the browser. **Nothing ran on the Lab PC yet** |
+| Owner rules | ADR-0052: owner only copies the code and cannot send Lab PC output back; professional UI; no Windows mentions in lab_pc; MediaPipe 0.10.35; plain English (ADR-0050) |
+| Paused | Kaggle repair/V2 (NOT_RUN). Final test never used; G27 open |
+
+### The single next step
+
+Owner, at the Lab PC: copy the new `lab_pc` to `~/lab_pc`, check `sha256sum --quiet -c COPY_CHECK.sha256`
+→ `COPY OK`, run `bash run_all.sh`; check with `bash run_all.sh --status`; when it says finished,
+`./run_ui.sh`. Guide: `lab_pc/docs/LAB_PC_EXECUTION_GUIDE.md`.
+
+### AI, next session
+
+Do not ask the owner for Lab PC output. If the owner reports a problem in words, fix it inside
+lab_pc so it checks itself, regenerate `COPY_CHECK.sha256`, and tell the owner to copy again.
+Ask about G29 (save the manual steps as `lab_pc/docs/MANUAL_STEPS.md`?) if relevant. Freeze and
+final test only on the owner's explicit decision.
+
+## Historical handoff - 2026-12-15 (later) - one command delivered
+
+**Read this block first.** Owner decisions ADR-0052: the owner only copies the code and cannot send
+Lab PC output back; one command + short guide; professional UI; no Windows mentions inside lab_pc;
+MediaPipe 0.10.35 kept.
+
+Single next step (owner, at the Lab PC): copy the new `lab_pc` (131 files, 25 folders, about 40 MB) to
+`~/lab_pc`, check `COPY OK`, run `bash run_all.sh`, later `./run_ui.sh`. Guide:
+`lab_pc/docs/LAB_PC_EXECUTION_GUIDE.md`. Do not ask the owner for Lab PC output; any future fix
+must be self-checking inside lab_pc. Nothing has run on the Lab PC; nothing committed.
+
+## Earlier handoff - 2026-12-15 - Lab PC audit done; owner copies the new folder
+
+The table below is still accurate except: the folder now has 131 files and the one command.
+
+| Item | State on 2026-12-15 |
+|---|---|
+| Lab PC (owner-reported) | Ubuntu 24.04.5, kernel 6.17, i9-14900K (32 threads), 62 GiB RAM, **two RTX 3090**, driver 580.196.07 (CUDA 13.0), Python 3.12.3, `/` 115 GB free, 2.7 TB drive at `/media/dhrubo/df`, no `uv`, no `nvcc` |
+| `lab_pc/` | Updated for that PC (ADR-0051): GPU choice, optional two jobs, storage checks, guide. 132 files, 26 folders, about 40 MB; COPY_CHECK.sha256 regenerated. Untracked; nothing committed |
+| Verified | Windows desktop, CPU only: 132 tests, 40-video subset, app in the browser. **Nothing ran on the Lab PC or a GPU yet** |
+| Kaggle repair / V2 | Paused, NOT_RUN |
+| Final test | Not used. Freeze and final test need the owner's go; G27 still open |
+
+### The single next step
+
+Owner, on this Windows PC: copy the **new** `D:\sign_avatar_cse498r\lab_pc` to a USB drive (an older
+copy from 2026-12-14 lacks the two-GPU handling). At the Lab PC follow
+`lab_pc/docs/LAB_PC_EXECUTION_GUIDE.md` Part 4: copy to `~/lab_pc`, `COPY OK` and 132 files, then
+`bash scripts/check_system.sh`, `findmnt -T /media/dhrubo/df`, find the video folder (`5009.mp4`),
+and send all outputs. Then Part 5 (`bash setup.sh`).
+
+AI next session: check those outputs, record the facts (video path, drive file system) in
+`lab_pc/agent/HARDWARE_AND_ENVIRONMENT.md` and `LAB_PC_EXECUTION.md`, then guide setup and the GPU
+check one stage at a time. Do not start full preparation or training without showing the owner the
+command, time, disk use, logs, stop and resume steps first.
+
+## Previous handoff - 2026-12-14 - Lab PC track, Phase 0
+
+**Read this block first.** Every block below it is a historical handoff. The older blocks were
+kept, not deleted, because the owner asked on 2026-11-11 that old entries stay unchanged.
+
+### Where we are
+
+| Item | State on 2026-12-14 |
+|---|---|
+| Active track | Lab PC (ADR-0049): Ubuntu PC with an RTX 3090 and a Core i9; the raw videos are already there |
+| `lab_pc/` folder | Built and verified on the Windows desktop, CPU only. 129 files, 26 folders, about 41 MB. Untracked in Git; nothing committed |
+| Lab PC phases (tracker: `lab_pc/agent/LAB_PC_EXECUTION.md`) | Phase 0 (USB copy) IN PROGRESS; Phases 1-15 NOT STARTED |
+| Ubuntu setup, GPU, full preparation, training, evaluation, app with trained models | NOT RUN. Nothing has run on Ubuntu or a GPU yet |
+| Kaggle repair / V2 | Paused and still NOT_RUN (see the 2026-11-30 block below). Not cancelled |
+| Final test | Not used for the full study. Freeze and final test need the owner's go. Which platform owns the one attempt is open (G27) |
+
+### What to read first next session
+
+1. `lab_pc/CLAUDE.md`
+2. `lab_pc/agent/LAB_PC_EXECUTION.md` (phase table and session log)
+3. `lab_pc/agent/SESSION_HANDOFF.md` and `lab_pc/agent/KNOWN_ISSUES.md` (KI-02: PyTorch and driver)
+4. The outputs the owner sends from the Lab PC
+
+### The single next step
+
+Owner, Phase 0 (on this Windows PC): copy the whole folder `D:\sign_avatar_cse498r\lab_pc` to a
+USB drive. Expect 129 files and 26 folders. There must be no `workspace` or `.venv` folder in it.
+
+Owner, Phase 1 (at the Lab PC): copy it to `~/lab_pc` (`lab_pc/docs/UBUNTU_GUIDE.md`, step 1),
+then run these commands and send the full output:
+
+    cd ~/lab_pc
+    pwd
+    ls
+    du -sh .
+    sha256sum --quiet -c COPY_CHECK.sha256 && echo "COPY OK"
+    df -h ~
+
+Also send the lab admin's answers: sudo rights, internet proxy, may the PC run overnight, other GPU
+users, the raw video folder path, home folder quota (open question G28).
+
+AI, next session: check the outputs against the expected values. Mark Phase 1 DONE, or explain
+the failure and how to fix it. Then teach Phase 2 (`bash scripts/check_system.sh`) and Phase 3
+(`nvidia-smi`, and which PyTorch build the driver allows). Wait for the owner's output after each
+phase.
+
+### Rules for the next session
+
+- Plain, easy English only (ADR-0050). Teach step by step. Do not assume a step was done until the
+  owner confirms it with output.
+- If any file inside `lab_pc/` changes, regenerate `lab_pc/COPY_CHECK.sha256` and tell the owner to
+  copy the folder again. COPY OK was rechecked at session close on 2026-12-14.
+- No NVIDIA driver change, no full training, no freeze and no final test without the owner's go.
+- Do not change the split, the 208-value representation, the study settings or the model code
+  without explaining the research effect and getting the owner's approval.
+
+## Historical handoffs below (superseded by the 2026-12-14 block above)
+
 ## Authoritative all-visible-files follow-up - 2026-11-30 (Asia/Dhaka)
 
 Owner broadened the earlier scoped request to all visible pending local files. The remaining 169

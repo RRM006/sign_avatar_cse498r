@@ -1,5 +1,7 @@
 # decisions.md - Decision Record (ADR style)
 
+> Latest (2026-12-14): ADR-0049 Lab PC track; ADR-0050 plain English only.
+
 > Latest owner amendments: ADR-0032 to ADR-0047 (2026-11-28). These supersede conflicting older
 > gloss-source and administrative-blocker policies as specified; historical experiment evidence remains.
 
@@ -799,3 +801,65 @@ The owner-approved local consolidation has been implemented and its requested du
   or move uncertain/reparse targets to force completion. No model/split/seed/research design change.
 - Status: accepted owner cleanup authorization. Actual item counts/results belong in the test log
   and cleanup manifest. The proposed Kaggle dataset title is not recorded as an accepted decision.
+
+## ADR-0049 - 2026-12-14 - Local Lab PC track for preparation, training, evaluation and the avatar app
+
+- Owner instruction (chat, 2026-12-14): build a portable `lab_pc/` folder that is copied by USB to an
+  Ubuntu Lab PC with an RTX 3090, a Core i9 and internet, where the raw videos already are.
+- Decision (owner): MediaPipe preparation runs again on the Lab PC; training, evaluation and a local
+  avatar app run there too. App: English UI, Bangla input through the Ubuntu keyboard, Python's
+  built-in web server on localhost, no Gradio, FastAPI or cloud, exact dataset-reference matching
+  only. Demo, dataset-reference and trained-model outputs must be clearly labelled, and the app must
+  work before and after training. Human evaluation is optional and never blocking. No Git steps in
+  the Lab PC documents. No blind NVIDIA driver upgrade. Any change to the research method, split or
+  models must be explained and approved first.
+- Effect: amends ADR-0016 (compute) by adding the Lab PC as a training platform. Kaggle repair/V2 is
+  paused, not cancelled. Which platform gives the official full-study results and owns the single
+  final-test attempt is not decided (open question G27).
+- Not owner decisions: the implementation choices LPD-02 to LPD-10 in `lab_pc/agent/DECISIONS.md`
+  (for example keeping the frozen Windows split by default, and the RTX 3090 batch settings). They
+  can be changed; research-affecting ones need the owner's approval.
+- Status: Accepted (owner).
+## ADR-0050 - 2026-12-14 - Plain English only
+
+- Owner instruction (chat, 2026-12-14): "Do not write anything in Banglish. Use plain, easy English
+  in all explanations and project documentation."
+- Decision: chat and all project documents use plain, easy English. Bangla is used only for app
+  input/output and dataset content.
+- Supersedes: the "Simple Banglish chat" rule in ADR-0034 and the "Speak in simple Banglish in chat"
+  line in the root CLAUDE.md. On the owner's go (2026-12-14) that CLAUDE.md line now says plain
+  English only.
+- Status: Accepted (owner).
+
+## ADR-0051 - 2026-12-15 - Lab PC audit and safe fixes authorised
+
+- Owner instruction (chat, 2026-12-15): audit `lab_pc/` against the actual Lab PC (Ubuntu 24.04.5,
+  two RTX 3090, driver 580.196.07, no nvcc), "I explicitly authorize you to inspect and make
+  necessary, safe changes to the project code and configuration", then guide setup, training,
+  evaluation and the app step by step.
+- Limits stated by the owner: no unnecessary rewrite; no change to architectures, labels, the
+  evaluation protocol, the splits or hyperparameters without explanation; no test-set use without
+  explicit approval; keep MediaPipe; delete no files or results; do not modify videos; no commit or
+  push without asking; no package install, driver upgrade or full training before showing the plan;
+  ask first for destructive, research-altering, expensive or irreversible steps.
+- Effect: the 2026-12-15 changes in `lab_pc/` (GPU choice, two-job locking, storage checks, guide)
+  were made under this authorisation. GPU strategy and storage layout are agent choices LPD-11 to
+  LPD-13 in `lab_pc/agent/DECISIONS.md`, not owner decisions.
+- Status: Accepted (owner).
+
+## ADR-0052 - 2026-12-15 - Lab PC delivery: one command, professional UI, Lab-PC-only folder, MediaPipe 0.10.35
+
+- Owner instructions and answers (chat, 2026-12-15): the owner only copies the `lab_pc` code and does
+  all setup on the Lab PC, and **cannot send Lab PC output back**, so everything must be delivered at
+  once. Answers to four questions: (1) MediaPipe: "use stable version" (0.10.35 kept; the newest
+  release is 1.4.0); (2) UI: clean professional redesign without the "not verified as correct BdSL"
+  subtitle, the "trained on Bangla only" error and the "ENGINEERING TEST MODELS ... meaningless"
+  banner; a short input message and a model-status pill instead; (3) no Windows-PC mentions in the
+  `lab_pc` guide and notes; (4) one command plus a short guide.
+- Effect: `lab_pc/run_all.sh` + `src/labpc/pipeline.py` (setup, automatic video search, checks and
+  tests, then preparation, GPU check, training on both GPUs and the validation report in the
+  background; resumable; never freeze or final test); redesigned `web/app`; `data/reference_windows`
+  renamed `data/research_reference`; build-PC notes and evidence kept in
+  `agent_docs/lab_pc_build_history/`. Research method, split, models and settings unchanged.
+- The study freeze and the one-time final test stay separate owner decisions.
+- Status: Accepted (owner).

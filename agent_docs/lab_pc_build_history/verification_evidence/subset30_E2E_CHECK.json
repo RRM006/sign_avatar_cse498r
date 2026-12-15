@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "check": "Server answers /api/status",
+      "detail": "workspace kind engineering_subset, device cpu",
+      "status": "PASS"
+    },
+    {
+      "check": "Dataset prepared",
+      "detail": "",
+      "status": "PASS"
+    },
+    {
+      "check": "All four models loaded (Model A + 3 motion families)",
+      "detail": "loaded: ['model_a', 'model_b', 'attn_bigru', 'progressive']",
+      "status": "PASS"
+    },
+    {
+      "check": "App page served with import map",
+      "detail": "",
+      "status": "PASS"
+    },
+    {
+      "check": "Demo motion is labelled and valid",
+      "detail": "",
+      "status": "PASS"
+    },
+    {
+      "check": "Example sentences available",
+      "detail": "none in this engineering subset; 3 TRAINING sentences used instead",
+      "status": "PASS"
+    },
+    {
+      "check": "Generate 'অক্টোবর মাসে আমি চীনে যাব।'",
+      "detail": "gloss 'আমি আমার', frames [70, 3, 900], 20.1 s",
+      "status": "PASS"
+    },
+    {
+      "check": "  exact dataset reference found",
+      "detail": "index 165",
+      "status": "PASS"
+    },
+    {
+      "check": "  reference video streams with seeking",
+      "detail": "bytes 0-1023/14072803",
+      "status": "PASS"
+    },
+    {
+      "check": "Generate 'আগস্ট মাসে আমি জাপানে যাব।'",
+      "detail": "gloss 'আমি আমি আমি আমি', frames [70, 5, 900], 21.0 s",
+      "status": "PASS"
+    },
+    {
+      "check": "  exact dataset reference found",
+      "detail": "index 175",
+      "status": "PASS"
+    },
+    {
+      "check": "  reference video streams with seeking",
+      "detail": "bytes 0-1023/18881211",
+      "status": "PASS"
+    },
+    {
+      "check": "Generate 'আমি আগস্টের শ্রীলঙ্কায় যাব।'",
+      "detail": "gloss 'আমি আমি আমার', frames [71, 4, 900], 20.6 s",
+      "status": "PASS"
+    },
+    {
+      "check": "  exact dataset reference found",
+      "detail": "index 176",
+      "status": "PASS"
+    },
+    {
+      "check": "  reference video streams with seeking",
+      "detail": "bytes 0-1023/17771763",
+      "status": "PASS"
+    },
+    {
+      "check": "Non-Bangla input gets a clear error (400)",
+      "detail": "",
+      "status": "PASS"
+    },
+    {
+      "check": "Requests from other web pages are refused (403)",
+      "detail": "",
+      "status": "PASS"
+    }
+  ],
+  "started": "2026-12-14 13:02:27",
+  "status_overall": "PASS"
+}

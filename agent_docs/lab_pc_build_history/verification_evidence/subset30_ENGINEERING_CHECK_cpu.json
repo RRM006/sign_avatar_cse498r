@@ -1,0 +1,46 @@
+{
+  "models": {
+    "attn_bigru": {
+      "best_checkpoint_loaded": true,
+      "device": "cpu",
+      "first_call": "interrupted",
+      "parameters": 1374417,
+      "peak_gpu_mib": null,
+      "resumed_call": "interrupted",
+      "seconds": 2.2,
+      "steps_after_resume": 6
+    },
+    "model_a": {
+      "best_checkpoint_loaded": true,
+      "device": "cpu",
+      "first_call": "interrupted",
+      "parameters": 1681342,
+      "peak_gpu_mib": null,
+      "resumed_call": "interrupted",
+      "seconds": 3.5,
+      "steps_after_resume": 6
+    },
+    "model_b": {
+      "best_checkpoint_loaded": true,
+      "device": "cpu",
+      "first_call": "interrupted",
+      "parameters": 2846609,
+      "peak_gpu_mib": null,
+      "resumed_call": "interrupted",
+      "seconds": 3.1,
+      "steps_after_resume": 6
+    },
+    "progressive": {
+      "best_checkpoint_loaded": true,
+      "device": "cpu",
+      "first_call": "interrupted",
+      "parameters": 1775186,
+      "peak_gpu_mib": null,
+      "resumed_call": "interrupted",
+      "seconds": 310.2,
+      "steps_after_resume": 6
+    }
+  },
+  "purpose": "engineering check only; these runs are never used as results",
+  "status": "PASS"
+}

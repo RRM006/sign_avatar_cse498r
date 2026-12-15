@@ -1,5 +1,38 @@
 # codebase_map.md - Where Everything Lives
 
+## 2026-12-15 (later) - one-command run
+
+- `lab_pc/run_all.sh` (the owner's one command) and `lab_pc/src/labpc/pipeline.py` (video search,
+  worker/GPU plan, resumable step runner, `RUN_ALL.json` / `RUN_ALL_SUMMARY.md`).
+- `lab_pc/data/research_reference/` (renamed from `reference_windows`).
+- `agent_docs/lab_pc_build_history/`: build-PC notes and evidence kept outside lab_pc.
+
+## 2026-12-15 - Lab PC additions
+
+- `lab_pc/docs/LAB_PC_EXECUTION_GUIDE.md`: the owner's main guide for the real Lab PC (15 parts).
+- `lab_pc/src/labpc/gpu.py`: chooses one NVIDIA card per command before PyTorch starts
+  (`hardware.gpu` in `lab_pc/config/lab_pc.yaml`, `--gpu N`).
+- `lab_pc/tests/test_lab_pc_hardware.py`: tests for GPU choice, locks, registry, storage, browser guard.
+
+## 2026-12-14 - Lab PC folder
+
+- `lab_pc/`: self-contained Lab PC system (Ubuntu, RTX 3090); untracked in Git. Entry points
+  `lab_pc/README.md`, `lab_pc/CLAUDE.md`, `lab_pc/docs/UBUNTU_GUIDE.md`.
+- Launchers in `lab_pc/`: `setup.sh`, `prepare_dataset.sh`, `train.sh`, `evaluate.sh`, `run_ui.sh`,
+  `verify.sh`, `status.sh`; helpers in `lab_pc/scripts/`. Settings in `lab_pc/config/`
+  (`lab_pc.yaml` machine, `study.yaml` research, `extraction.yaml` MediaPipe).
+- Preparation code: `lab_pc/src/labpc/prepare.py` (step order); `lab_pc/src/bdsl/full/data.py`
+  (pairs, manifest, split); `lab_pc/src/bdsl/full/features.py` (parallel MediaPipe, QC, freeze,
+  preprocessing); `lab_pc/src/bdsl/features/extract.py` and `normalize.py` (208 values per frame).
+- Training code: `lab_pc/src/labpc/train.py` (launcher); `lab_pc/src/bdsl/full/training.py`
+  (training loop, checkpoints, resume), `motion_models.py`, `dataset.py`;
+  `lab_pc/src/bdsl/models/text2gloss.py` (Model A) and `gloss2motion.py` (Model B).
+- App: `lab_pc/src/labpc/server.py` and `lab_pc/web/`. Tests: `lab_pc/tests/`.
+- `lab_pc/src/bdsl` is a copy of the research code; differences in `lab_pc/docs/CHANGES_FROM_MAIN.md`.
+- `lab_pc/COPY_CHECK.sha256`: file list for checking the USB copy; regenerate it after any change.
+- Notes: `lab_pc/agent/` (phase tracker `LAB_PC_EXECUTION.md`). Data, models and outputs inside
+  `lab_pc/` are ignored by `lab_pc/.gitignore`.
+
 ## 2026-11-30 - Paused Kaggle repair/V2 restart map
 
 Both kits are prepared but NOT_RUN on Kaggle, confirmed by the owner at session close.

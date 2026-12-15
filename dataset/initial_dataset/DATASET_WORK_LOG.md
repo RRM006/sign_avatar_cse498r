@@ -1,5 +1,32 @@
 # Dataset Work Log
 
+## 2026-12-15 - 40-video read-only engineering check for the Lab PC folder
+
+- Read only: 40 raw videos from `dataset/initial_dataset/SIGN_LANGUAGE_DATA/` (`prepare --subset 40`),
+  outputs in a temporary scratch workspace outside the project. 40/40 byte-identical to the Windows
+  list; 40/40 same frame counts and coverage as the Windows features. No video was copied, moved or
+  changed. The app showed validation video Index 2601 as a reference in a local browser check (not saved).
+- Hashes rechecked: FinalSheet2.xlsx original and lab_pc copy both
+  15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c; paired workbook original and
+  copy both 5344cff314c2cf1bef3630d540cc083abfb7ec54952907e14db48233672fed15. Source unchanged.
+
+## 2026-12-14 - Lab PC folder: metadata copies and a 30-video read-only check
+
+- Copied (not moved) into `lab_pc/data/metadata/`: FinalSheet2.xlsx, FinalSheet2_paired.xlsx,
+  paired_split.csv, manual_review_sample.csv. Copied into `lab_pc/data/reference_windows/` ten saved
+  Windows reference files (split, manifest, feature index, data freeze, split/QC/preprocess reports,
+  paired manifest, coverage, segment candidates). No feature arrays, videos, raw images or face mesh
+  were copied. Both folders are ignored by `lab_pc/.gitignore`.
+- Read only: 30 raw videos from `dataset/initial_dataset/SIGN_LANGUAGE_DATA/` for the subset
+  engineering check (30/30 byte-identical to the Windows list; 5,010 numbered .mp4 files counted).
+  A 12-video hand-absence spot check is recorded in LPD-03. No video was copied, moved or changed.
+  The temporary subset workspace was removed afterwards.
+- Hashes rechecked at session close: FinalSheet2.xlsx original and copy both
+  15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c; paired workbook original and
+  copy both 5344cff314c2cf1bef3630d540cc083abfb7ec54952907e14db48233672fed15. Source unchanged.
+- On the Lab PC the raw videos are already present; their folder is set in
+  `lab_pc/config/lab_pc.yaml` (`dataset.video_dir`). No dataset step has run there yet.
+
 ## 2026-11-28 - Consolidated planning review bundle
 
 - Copied existing derived paired artifacts into an ignored local review bundle with proposal 06.

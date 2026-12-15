@@ -1,0 +1,60 @@
+# =====================================================================================
+# Lab PC settings. This is the ONE file you normally edit.
+# Relative paths are relative to the lab_pc folder. Absolute paths (starting with /) also work.
+# After editing, run:  ./status.sh   (it re-reads this file and shows what it found)
+# =====================================================================================
+
+dataset:
+  # Folder that holds the raw videos, named <Index>.mp4 (0.mp4 ... 5009.mp4), all in one folder.
+  # Either put the videos (or a symbolic link to their folder) at lab_pc/data/raw_videos,
+  # or write the folder's full path here, for example: ~/datasets/SIGN_LANGUAGE_DATA
+  video_dir: data/raw_videos
+
+  # Spreadsheets shipped inside lab_pc. Leave these unless you replace the files.
+  source_workbook: data/metadata/FinalSheet2.xlsx          # original Index -> Names (gloss)
+  paired_workbook: data/metadata/FinalSheet2_paired.xlsx   # Index -> synthetic Bangla sentence
+  draft_split: data/metadata/paired_split.csv              # draft blocks / prior exposure
+  review_sample: data/metadata/manual_review_sample.csv    # optional
+  reference_dir: data/research_reference                   # the frozen research split, QC and feature list
+
+  # How the final train / validation / test assignment is made:
+  #   frozen_reference  keep the frozen research split (data/research_reference) (recommended;
+  #                     research-preserving). New leakage links found here are reported loudly.
+  #   recompute         recompute the split from this machine's QC (may move videos between sets).
+  split_policy: frozen_reference
+
+# Every generated file (manifest, features, checkpoints, reports, logs) goes here.
+# Default: lab_pc/workspace (in your home folder: always mounted, ext4). Needs about 5-15 GB
+# (ESTIMATE). A full path such as /media/<user>/<drive>/bdsl_workspace also works, but such a drive
+# must be mounted whenever you run a command; ./verify.sh --env warns about that.
+# Do not change this after training started (the runs and checkpoints live inside it).
+workspace_dir: workspace
+
+hardware:
+  device: auto            # auto | cuda | cpu  (auto = use the GPU when PyTorch can see one)
+  # Which NVIDIA card a command uses, numbered as in nvidia-smi (0, 1, ...). Each command uses ONE
+  # card (the training code has no multi-GPU training). auto = the card with the least memory in
+  # use when the command starts (with a desktop on GPU 0 this picks GPU 1). Override once with
+  # --gpu N, e.g. ./train.sh --gpu 0 --models attn_bigru progressive (a second job, other models).
+  gpu: auto
+  extract_workers: 6      # parallel MediaPipe processes (CPU). Core i9: 6-10. Each needs ~1.5 GB RAM.
+  manifest_workers: 4     # parallel video hashing/probing threads (disk speed bound)
+  # Memory knobs for training. They change how clips are grouped into one GPU forward pass.
+  # The optimizer still averages over effective_batch = 8 clips (config/study.yaml), so they
+  # do not change the research method. RTX 3090 (24 GB): the defaults below are safe.
+  physical_batch: 8       # clips per forward pass
+  frame_budget: 7200      # (longest clip in the pass) x (clips in the pass) must stay below this
+  validation_batch: 16    # clips per batch during validation inference (speed only, exact results)
+
+training:
+  models: [model_a, model_b, attn_bigru, progressive]   # trained in this order
+  seeds: [42, 43, 44]                                   # the study needs all three
+  session_hours: 0        # 0 = no time limit. Training always saves and can resume after a crash.
+
+app:
+  host: 127.0.0.1         # localhost only. Do not change unless you understand the risk.
+  port: 8765
+  seed: 42                # which trained seed the app shows (the study's qualitative seed)
+  device: auto            # auto | cuda | cpu for inference in the app
+  max_input_chars: 500
+  open_browser: true      # run_ui.sh opens the default browser

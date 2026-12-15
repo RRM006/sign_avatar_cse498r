@@ -57,7 +57,8 @@ These instructions supersede conflicting older policy text below and historical 
   step at a time, and the Kaggle package. See `agent_docs/full_dataset_workflow_requirements.md`.
 - The owner's explicit permissions for install/download/upload/commit/push are still required;
   source data stays unchanged, test is used once, and public artifact exclusions still apply.
-- Speak in simple Banglish in chat; write files, code and plans in English.
+- Use plain, easy English in chat and in all files, code and plans; never Banglish (ADR-0050).
+  Bangla is only for app input/output and dataset content.
 - Update `PROGRESS.md` and project memory after each step; record commands/results in
   `agent_docs/test_log.md` and runs in the ignored `work/registry.csv`.
 - Phase 0 changes documentation/tracking only. Existing executable guards and historical results
