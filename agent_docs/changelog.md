@@ -1,5 +1,12 @@
 # changelog.md — Session-by-Session History
 
+## Session 49 - 2026-12-15 - Lab PC package committed and pushed
+- Did: Committed 140 source, test, documentation and verification files as `2e229659ac43eab68f5871d953cbf0f5bcb96136` and pushed to `origin/main`; verified the remote ref matches local HEAD. Credential-pattern and staged whitespace checks passed.
+- Decided: Per owner choice, `lab_pc/COPY_CHECK.sha256` stays local because it lists names and hashes of Git-ignored metadata and model assets. Those local-only assets remain uncommitted.
+- Broke / problem: No Git error. No tests were run in this Git-only step.
+- Deferred: Lab PC copy and execution remain for the owner; Ubuntu/GPU work is not verified here.
+- Next: Owner copies the local `lab_pc/` folder (including its local checksum file and assets) to the Lab PC and follows the current handoff.
+
 ## Session 48 - 2026-12-15 - Session close
 - Did: Explained in chat what each step of `bash run_all.sh` does, what I understood the owner wants
   (copy only the code; no output can come back; start, run, open the UI; professional UI; no Windows

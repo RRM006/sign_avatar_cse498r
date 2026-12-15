@@ -7,7 +7,7 @@
 | Item | State |
 |---|---|
 | Lab PC | Ubuntu 24.04.5, i9-14900K, 62 GiB, two RTX 3090, driver 580.196.07 (owner-reported) |
-| `lab_pc/` | Final for delivery: 131 files, 25 folders, about 40 MB; `COPY_CHECK.sha256` regenerated (COPY OK here). Untracked; nothing committed |
+| `lab_pc/` | Source, tests and docs committed/pushed as `2e229659ac43eab68f5871d953cbf0f5bcb96136`; local copy still has 131 files, 25 folders, about 40 MB and `COPY_CHECK.sha256` (COPY OK here). The checksum manifest stays uncommitted because it lists local-only asset and metadata hashes |
 | How it runs | `bash run_all.sh` does setup, video search, checks, then preparation, GPU check, training (both GPUs) and the validation report in the background; resumable; never freeze/final. Manual route explained in chat (Session 48) and in `lab_pc/docs/UBUNTU_GUIDE.md` |
 | Verified | Windows desktop, CPU only: 142 tests, 40-video subset, real run-all check, new UI in the browser. **Nothing ran on the Lab PC yet** |
 | Owner rules | ADR-0052: owner only copies the code and cannot send Lab PC output back; professional UI; no Windows mentions in lab_pc; MediaPipe 0.10.35; plain English (ADR-0050) |
