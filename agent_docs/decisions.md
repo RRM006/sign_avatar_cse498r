@@ -1,6 +1,8 @@
 # decisions.md - Decision Record (ADR style)
 
-> Latest (2026-12-14): ADR-0049 Lab PC track; ADR-0050 plain English only.
+> Latest (2026-12-17): ADR-0054 the Lab PC starts from the raw videos and FinalSheet2 only (fresh
+> split, input sentences made there); ADR-0055 folder `bdsl_avatar_lab/`, short README and docs.
+> Earlier: ADR-0053 Lab PC = official platform (2026-12-16); ADR-0049 Lab PC track; ADR-0050 plain English only.
 
 > Latest owner amendments: ADR-0032 to ADR-0047 (2026-11-28). These supersede conflicting older
 > gloss-source and administrative-blocker policies as specified; historical experiment evidence remains.
@@ -862,4 +864,97 @@ The owner-approved local consolidation has been implemented and its requested du
   renamed `data/research_reference`; build-PC notes and evidence kept in
   `agent_docs/lab_pc_build_history/`. Research method, split, models and settings unchanged.
 - The study freeze and the one-time final test stay separate owner decisions.
+- Status: Accepted (owner).
+
+## ADR-0053 - 2026-12-16 - Lab PC is the official full-study platform; data locations; manual guide
+
+- Owner instructions (chat, 2026-12-16, "Lab PC - Complete Local Training, Backup, UI Setup, and
+  End-to-End Project Requirements"):
+  - **G27:** the Lab PC is the platform for the complete official workflow: training, evaluation,
+    the final test and result generation. The owner asked to verify this against the records and
+    not to change the final-test protocol or the one-attempt rule.
+  - **G28:** the owner copies the raw videos by hand into a folder of the Lab PC project; the AI names
+    the folder and the place of FinalSheet2.
+  - **G29:** "Save for now": keep the manual setup steps as a file in `lab_pc`; do not execute the
+    Lab PC setup for the owner.
+  - The `lab_pc/Keggel 400/` folder (kaggle400 run 1 notebooks and outputs) is a reference for the
+    earlier training; the full Kaggle V1 workflow is not repeated.
+- Verification against the records: ADR-0049 had left G27 open; LPD-10 (agent default) already
+  made the Lab PC ledger the authority; the Kaggle full-study repair and V2 kits are NOT_RUN and the
+  full-study final test was never attempted, so no test attempt was used and no Kaggle result
+  competes; the kaggle400 test (2026-10-23, ADR-0029) belongs to a separate, earlier experiment.
+- Decision: G27 answered as above. The protocol is unchanged: the test set is used once in total,
+  after the study freeze, never for tuning; validation is used for every choice. The Kaggle
+  full-study path stays paused and never runs a final test for this study. G28: the videos go into
+  `lab_pc/data/raw_videos/` (all 5,010 `<Index>.mp4` files, directly in the folder; the default
+  `video_dir`); `FinalSheet2.xlsx` and its companion spreadsheets already ship in
+  `lab_pc/data/metadata/`. G29: `lab_pc/docs/MANUAL_SETUP_GUIDE.md`.
+- Implementation choices made under ADR-0051 to support this (agent, `lab_pc/agent/DECISIONS.md`
+  LPD-17 to LPD-19, not owner decisions): a second final-test record outside lab_pc
+  (`~/.local/share/bdsl_lab_pc/final_test_attempts/`, refusal only); a read-only "Study results"
+  view in the app and `./export_results.sh`; expected video names read from the shipped spreadsheets
+  (fixes a bug: the code expected `0.mp4 ... 5009.mp4`, but the Index numbers are 0-332 and
+  784-5460); an SHA-256 check of the shipped spreadsheets. Research method, split, models, settings
+  and training-code identity unchanged.
+- Status: Accepted (owner).
+
+## ADR-0054 - 2026-12-17 - Lab PC starts from the raw videos and FinalSheet2 only; fresh split; junk folder
+
+- Owner instructions and answers (chat, 2026-12-17):
+  - "FinalSheet2.xlsx is real meaning for each video": the `Names` column is the meaning of each
+    video (the study's gloss). No new human-written Bangla meanings will be supplied.
+  - The dataset is only the raw videos and FinalSheet2.xlsx; all preprocessing happens on the Lab PC
+    ("i dont want do anything here all things happens in lab pc"). If a new column is needed, the
+    Bangla sentence for each line is generated; it need not follow the November 2026 rules ("you can
+    make unique sentence for each sentence to matching").
+  - Split: "no keep previous one make sure all things clean way can do in lab pc": the Lab PC makes
+    its own split; the November 2026 split (`data/research_reference`) is not kept.
+  - Files no program needs go into `lab_pc/junk_lab_pc/`, to be deleted before the folder is given to
+    the owner's RA: the `Keggel 400` folder and its note, the older overlapping guides
+    (`UBUNTU_GUIDE.md`, `LAB_PC_EXECUTION_GUIDE.md`), the Lab PC AI notes (`CLAUDE.md`, `agent/`), and
+    the November data files.
+  - FinalSheet2.xlsx stays exactly as it is (SHA-256 `15348b36...ad64c`); any other version is refused.
+- Implementation (agent, within these answers):
+  - `lab_pc/src/labpc/sentences.py` + `sentence_rewrites.json`: one Bangla input sentence per
+    different meaning, made by fixed rules that never add words. They are the November 2026 rules
+    ported to Python; the port reproduces all 3,378 November sentences and types exactly. New:
+    different meanings always get different sentences (37 near-duplicate meanings keep their own
+    words), and such near-duplicates are linked so the split keeps them in one set. 348 hand-written
+    fixes are keyed by the meaning text. Result: 1,541 expanded / 3,469 same_as_gloss rows; fingerprint
+    `a36a390f...e970`, checked on the Lab PC by `./verify.sh --env` (row "Model A input sentences").
+  - `lab_pc/src/labpc/inputs.py`: new first preparation step "inputs"; writes `inputs/pairs.xlsx`,
+    `inputs/draft.csv` and `inputs/INPUTS.json` in the workspace; the research modules read them
+    unchanged. `split_policy: recompute` (default changed in `bdsl/settings.py`).
+  - Earlier-experiment exclusion kept (research-preserving default, explained to the owner):
+    `lab_pc/config/prior_exposure.yaml` lists the 485 videos used by kaggle400 (400), pilot50 (50) and
+    the public 50-clip sample (50); a group containing one never goes to the test set.
+  - Engineering subset chosen from FinalSheet2 and video durations (one video per meaning, at most
+    6 s), no reference file needed. Export also copies `inputs/` and `config/prior_exposure.yaml`.
+  - The lab_pc AI notes were copied to `agent_docs/lab_pc_build_history/agent_notes_2026-12-16/`
+    before they moved to the junk folder.
+- Not changed: models, losses, settings (`config/study.yaml`), MediaPipe settings, the 208-value
+  representation, the evaluation, and the test-once protocol (ADR-0053). The November split was
+  never used for any result, so no test data was used up.
+- Status: Accepted (owner).
+## ADR-0055 - 2026-12-17 - Lab PC folder names; Kaggle 400 reference kept; short README
+
+- Owner answers (chat, 2026-12-17): rename "both and also lab_pc"; keep the Kaggle 400 folder and
+  move it out of the junk folder; keep the rest of the junk folder for now (nothing deleted); replace
+  the README with a short one (what to do, which command, where to type it).
+- Done (names chosen by the agent, as the owner asked "give a good name"):
+  - `lab_pc/` -> `bdsl_avatar_lab/` (the Lab PC path becomes `~/bdsl_avatar_lab`). No program depends
+    on the folder name (the root is found by `pyproject.toml`, name `bdsl-lab-pc`); all guide, message
+    and comment text updated. Not renamed: `config/lab_pc.yaml`, the `labpc` code package, the
+    home-folder final-test record `~/.local/share/bdsl_lab_pc/`.
+  - `lab_pc/junk_lab_pc/` -> `bdsl_avatar_lab/old_unused_files/` (git-ignored; every file in it also
+    exists elsewhere: agent_docs/lab_pc_build_history, work/paired_dataset, versions/full_v1, Git).
+  - `Keggel 400` -> `bdsl_avatar_lab/kaggle400_run1_reference/` (out of the junk folder; git-ignored;
+    the former `docs/KAGGLE_400_REFERENCE.md` is now its README).
+  - `bdsl_avatar_lab/README.md` rewritten as a short start page; the manual guide stays the detail.
+- The Lab PC guide tells an owner with an older copy to run `mv ~/lab_pc ~/bdsl_avatar_lab` once.
+- Later the same day (owner: "remove what not need make it short"): `docs/` reduced to 5 guides
+  (`MANUAL_SETUP_GUIDE.md`, `TROUBLESHOOTING.md`, a new short `APP_GUIDE.md` for Ubuntu, a new one-page
+  `HOW_IT_WORKS.md`, `OFFICIAL_RESULTS_AND_FINAL_TEST.md`); the longer guides went to
+  `old_unused_files/docs/` (nothing deleted); `CHANGES_FROM_MAIN.md` and `COPIED_FROM_MAIN.json` moved
+  to `src/bdsl/`. `tests/` stays: `./verify.sh` and `bash run_all.sh` step C run it on the Lab PC.
 - Status: Accepted (owner).

@@ -1,5 +1,42 @@
 # Project Progress
 
+## Lab PC folder renamed `bdsl_avatar_lab` - 2026-12-17 (later)
+
+- Owner decisions (ADR-0055): `lab_pc/` is now `bdsl_avatar_lab/` (Lab PC path `~/bdsl_avatar_lab`);
+  the old Kaggle run is kept as `kaggle400_run1_reference/`; old files wait in `old_unused_files/`;
+  `README.md` is a short start page (what to do, which command, where to type it).
+- Verified here (CPU): 168 tests and the environment check in the renamed folder; COPY OK.
+- `docs/` cut to 5 short guides (new `APP_GUIDE.md` for Ubuntu, one-page `HOW_IT_WORKS.md`); the README
+  now starts with where to type and gives the copy commands; its commands were run in a Linux-style
+  shell on a fresh copy (COPY OK, all scripts parse, clear message before setup). Open: G30, G31.
+- NEXT: owner copies `bdsl_avatar_lab` and the videos and follows its README at the Lab PC.
+
+## Lab PC starts from raw videos + FinalSheet2 only - 2026-12-17
+
+- Owner decisions (ADR-0054): FinalSheet2 `Names` is the real meaning of each video; the dataset is
+  the raw videos and FinalSheet2 only; the Lab PC makes the Model A input sentences, a fresh split
+  and the features itself; unneeded files go to `lab_pc/junk_lab_pc/` (to be deleted before the RA
+  gets the folder).
+- Built: sentence generator (`src/labpc/sentences.py`, exact port of the November rules plus unique
+  sentences), the "inputs" preparation step, `config/prior_exposure.yaml`, new checks, updated guides.
+- Verified here (CPU): 168 tests; the real dataset gives 3,378 different sentences and a leak-free
+  split (train 3,940 / val 612 / test 458, earlier-used videos never in test); a 40-video chain and
+  the app end-to-end check. Nothing ran on the Lab PC. Nothing committed.
+- NEXT: owner copies `lab_pc` and the videos and follows `lab_pc/docs/MANUAL_SETUP_GUIDE.md`.
+
+## Complete local Lab PC workflow - 2026-12-16
+
+- Owner decisions (ADR-0053): the Lab PC is the official platform for training, evaluation, the one
+  final test and results (G27, protocol unchanged); videos go into `lab_pc/data/raw_videos` (G28);
+  manual steps saved as `lab_pc/docs/MANUAL_SETUP_GUIDE.md` (G29).
+- Fixed the video-name check (Index 0-332 and 784-5460); added a spreadsheet hash check, a second
+  final-test record, the app's Study results view, `./export_results.sh`, official-results and
+  Kaggle-reference documents.
+- Verified here (CPU): 156 tests; the real 5,010-video folder counted correctly; a 40-video chain
+  (prepare, quick training, validation report, export, final test refused for a subset); the app in
+  the browser. Nothing ran on the Lab PC. Nothing committed.
+- NEXT: owner copies `lab_pc` and the videos and follows the manual guide (or `bash run_all.sh`).
+
 ## One-command Lab PC run and professional UI - 2026-12-15 (later)
 
 - Owner answers recorded as ADR-0052. `lab_pc/run_all.sh` now does setup, finds the videos, checks

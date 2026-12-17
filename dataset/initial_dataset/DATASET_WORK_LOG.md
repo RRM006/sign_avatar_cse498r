@@ -1,5 +1,27 @@
 # Dataset Work Log
 
+## 2026-12-17 - Lab PC inputs from the videos and FinalSheet2 only (read-only)
+
+- Read only: `FinalSheet2.xlsx` (SHA-256 still 15348b36e11ea8f0c6f03098268a4c8b94f57d53503bee0b314afb6d6f8ad64c;
+  its Index/Names were read to make the Model A input sentences in scratch workspaces; never written).
+- Read only: all 5,010 videos of `SIGN_LANGUAGE_DATA/` hashed (SHA-256) and test-opened once for the
+  fresh-split check (275 s, 3,456 different recordings), and 40 videos through MediaPipe for the
+  engineering subset (plus header-only duration reads to choose them). Reference videos 2879 and 192
+  were streamed by the local app check. All outputs in scratch folders outside the project.
+- Read only: `dataset/pilot50_v1/pilot50_manifest.csv` and the 50 file names in `videos/` (with the
+  kaggle400 subset manifest) to build `bdsl_avatar_lab/config/prior_exposure.yaml` (485 Index numbers).
+- Moved within the Lab PC folder (no dataset source touched): its copies of the November derived files
+  (paired workbook, paired_split, review sample, research reference) went to
+  `bdsl_avatar_lab/old_unused_files/`; the originals in `work/paired_dataset/` and `versions/full_v1/`
+  are unchanged. No video was copied, moved or changed.
+
+## 2026-12-16 - Lab PC workflow checks (read-only)
+
+- Read only: the real video folder counted by name (5,010 of 5,010; names 0-332 and 784-5460; 71,206,505,652
+  bytes, all lower-case `.mp4`); `FinalSheet2.xlsx` original, the copy in the video folder and the Lab
+  PC copy all have SHA-256 15348b36...ad64c. 40 videos went through MediaPipe for the engineering
+  subset, and the app streamed reference videos in a local browser check (not saved). Outputs in
+  scratch folders outside the project. No video was copied, moved or changed.
 ## 2026-12-15 - 40-video read-only engineering check for the Lab PC folder
 
 - Read only: 40 raw videos from `dataset/initial_dataset/SIGN_LANGUAGE_DATA/` (`prepare --subset 40`),

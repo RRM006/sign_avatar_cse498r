@@ -3,15 +3,41 @@
 ## Lab PC track - 2026-12-14
 
 The open "next task" from the 2026-11-30 session close is answered by ADR-0049: the owner started
-the Lab PC track. Kaggle repair/V2 stays paused and NOT_RUN.
+the Lab PC track. Kaggle repair/V2 stays paused and NOT_RUN. Since ADR-0055 (2026-12-17) the Lab PC
+folder is `bdsl_avatar_lab/` (formerly `lab_pc/`); older entries below keep the old name.
 
-### G27. Which platform gives the official full-study results and the one final-test attempt?
+### G30. Keep the rule that videos used by earlier experiments never go into the test set? - OPEN (asked 2026-12-17)
 
-Kaggle (paused, NOT_RUN) and the Lab PC (ADR-0049) each have a training path and a final-test
-ledger. The test set may be used once in total, not once per platform. LPD-10 is an agent default
-that makes the Lab PC ledger the authority; the owner has not confirmed it. Proposal, not a
-decision: the Lab PC gives the official results, Kaggle stays paused unless the owner revives it,
-and the final test is never run on both. Needs an answer before any freeze or final test.
+`bdsl_avatar_lab/config/prior_exposure.yaml` lists the 485 videos that kaggle400 (400), pilot50 (50)
+and the public 50-clip sample (50) used. The Lab PC split keeps every group containing one of them
+out of the test set (798 rows with their groups; 0 in test on the real data). It is kept as the
+research-preserving default and was explained to the owner twice; the owner has not answered
+("Keep the rule" / "Remove the rule"). Removing it would change the split (a method change).
+
+### G31. Commit and push the Lab PC changes? - DEFERRED by the owner (2026-12-16: "Not now")
+
+All Lab PC work since commit `2e22965` is uncommitted (Git sees `lab_pc/` as deleted and
+`bdsl_avatar_lab/` as new). Commit only when the owner asks; `kaggle400_run1_reference/`,
+`old_unused_files/`, `data/metadata/` and `src/labpc/sentence_rewrites.json` stay git-ignored.
+
+### Answered 2026-12-17 - Lab PC data and folders (ADR-0054, ADR-0055)
+
+- What does FinalSheet2 hold, and where do Model A's Bangla inputs come from? `Names` is the real
+  meaning of each video; no new human meanings are coming; the Lab PC makes one input sentence per
+  meaning itself (ADR-0054).
+- Ship the November split and paired files, or make everything on the Lab PC? Everything on the Lab
+  PC from the raw videos and FinalSheet2 only; fresh split (ADR-0054).
+- Folder names, the Kaggle 400 folder, the junk folder, a short README and short docs (ADR-0055).
+
+### G27. Which platform gives the official full-study results and the one final-test attempt? - ANSWERED 2026-12-16 (ADR-0053)
+
+Owner: the Lab PC, for the complete official workflow (training, evaluation, final test, results).
+Checked against the records; the protocol is unchanged (test once in total, after the freeze). The
+Kaggle full-study path stays paused and never runs a final test for this study. LPD-10 is now
+owner-confirmed. Details: `lab_pc/docs/OFFICIAL_RESULTS_AND_FINAL_TEST.md`.
+
+Original question: Kaggle (paused, NOT_RUN) and the Lab PC (ADR-0049) each have a training path
+and a final-test ledger. The test set may be used once in total, not once per platform.
 
 ### Answered 2026-12-15 - Lab PC delivery (ADR-0052)
 
@@ -19,13 +45,17 @@ Asked and answered in chat: MediaPipe version (keep stable 0.10.35), UI texts (c
 redesign), Windows mentions (none inside lab_pc guide and notes), how the Lab PC steps run (one
 command `bash run_all.sh` + short guide). Recorded as ADR-0052.
 
-### G29. Save the manual steps as a file in lab_pc? (new, 2026-12-15)
+### G29. Save the manual steps as a file in lab_pc? - ANSWERED 2026-12-16 (ADR-0053)
 
-The full manual route (without `run_all.sh`) was given in chat on 2026-12-15. Should it be saved as
-`lab_pc/docs/MANUAL_STEPS.md` (then regenerate `COPY_CHECK.sha256`)? Owner has not answered yet.
-`lab_pc/docs/UBUNTU_GUIDE.md` already holds the single commands in detail.
+Owner: "Save for now." Saved as `lab_pc/docs/MANUAL_SETUP_GUIDE.md` (17 steps, every command with
+where / what / expected output / what to do on errors); the Lab PC setup is not executed for the owner.
 
-### G28. Lab PC facts still unknown (partly answered 2026-12-15)
+### G28. Lab PC facts still unknown (partly answered 2026-12-15; data locations answered 2026-12-16)
+
+Update (2026-12-16, ADR-0053): the owner copies the raw videos by hand into
+`lab_pc/data/raw_videos/` (all 5,010 files); `FinalSheet2.xlsx` already ships in
+`lab_pc/data/metadata/`. Still unknown: sudo rights, proxy, home quota, the big drive's file
+system, overnight use, other GPU users.
 
 Update (2026-12-15, later): the raw video folder no longer has to be known in advance;
 `bash run_all.sh` finds it and saves it in `config/lab_pc.yaml`. Still unknown: sudo rights, proxy,

@@ -1,0 +1,26 @@
+# MediaPipe feature extraction settings (research setting: change only with the owner's OK).
+# These values are the project's approved extraction settings (the same as in the main project's
+# configs/base.yaml). Any change produces a new feature version, so features made with different
+# settings can never be mixed.
+mediapipe:
+  version: "0.10.35"
+  model_file: assets/models/holistic_landmarker.task
+  # SHA-256 of the exact model file used for the research features. Extraction refuses a different file.
+  model_sha256: e2dab61191e2dcd0a15f943d8e3ed1dce13c82dfa597b9dd39f562975a50c3f8
+  # Official download location (the setup script only uses it if the file above is missing, and
+  # then still requires the same SHA-256).
+  model_url: https://storage.googleapis.com/mediapipe-models/holistic_landmarker/holistic_landmarker/float16/latest/holistic_landmarker.task
+  running_mode: video       # tracking between frames on a uniform 15 fps time grid
+  # HolisticLandmarker thresholds: the documented MediaPipe defaults.
+  landmarker:
+    min_face_detection_confidence: 0.5
+    min_face_suppression_threshold: 0.3
+    min_face_landmarks_confidence: 0.5
+    min_pose_detection_confidence: 0.5
+    min_pose_suppression_threshold: 0.3
+    min_pose_landmarks_confidence: 0.5
+    min_hand_landmarks_confidence: 0.5
+  # A pose wrist counts as "inside the picture" for the hand-absence report when its image
+  # coordinates are inside [margin, 1 - margin] and its visibility is at least this value.
+  wrist_in_frame_margin: 0.02
+  wrist_min_visibility: 0.5

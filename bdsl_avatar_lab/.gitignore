@@ -1,0 +1,25 @@
+# bdsl_avatar_lab lives inside a public repository. These files must stay local (they are still copied to
+# the USB drive, because a USB copy ignores this file).
+.venv/
+workspace/
+workspace*/
+data/raw_videos/*
+!data/raw_videos/README.md
+data/metadata/
+# Derived from the dataset (348 meanings with hand-written sentence fixes): copied by USB, not published
+# without the owner's OK. The tests and ./verify.sh need it, so keep it in every USB copy.
+src/labpc/sentence_rewrites.json
+assets/models/
+assets/avatar/
+web/vendor/
+*.pt
+*.npz
+*.webm
+*.log
+__pycache__/
+# Old files no program needs (safe to delete before handing bdsl_avatar_lab on): old notes and the
+# November 2026 dataset files. Never publish.
+old_unused_files/
+# The earlier kaggle400 run (reference only): its notebook outputs show a Kaggle user name and its
+# motion_real.json files are derived from real signers' recordings. Never publish.
+kaggle400_run1_reference/

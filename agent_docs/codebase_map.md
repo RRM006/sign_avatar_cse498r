@@ -1,5 +1,34 @@
 # codebase_map.md - Where Everything Lives
 
+## 2026-12-17 (later) - Lab PC folder names (ADR-0055)
+
+- `bdsl_avatar_lab/` = the Lab PC folder (formerly `lab_pc/`; every `lab_pc/...` path below means
+  `bdsl_avatar_lab/...` now). Start page `bdsl_avatar_lab/README.md`; detail
+  `bdsl_avatar_lab/docs/MANUAL_SETUP_GUIDE.md`.
+- `bdsl_avatar_lab/kaggle400_run1_reference/` (formerly `Keggel 400`, with a README): old Kaggle run,
+  reference only, git-ignored.
+- `bdsl_avatar_lab/old_unused_files/` (formerly `junk_lab_pc/`): old files, safe to delete, git-ignored
+  (also the long docs set aside on 2026-12-17).
+- `bdsl_avatar_lab/docs/`: 5 guides (MANUAL_SETUP_GUIDE, TROUBLESHOOTING, APP_GUIDE, HOW_IT_WORKS,
+  OFFICIAL_RESULTS_AND_FINAL_TEST). Developer records of the copied research code:
+  `bdsl_avatar_lab/src/bdsl/CHANGES_FROM_MAIN.md` and `COPIED_FROM_MAIN.json` (checked by `tests/test_portable.py`).
+
+## 2026-12-17 - Lab PC inputs from raw videos + FinalSheet2 only (ADR-0054)
+
+- `lab_pc/src/labpc/sentences.py` + `sentence_rewrites.json`: Model A input sentence per meaning
+  (rules, 348 hand-written fixes, uniqueness, `EXPECTED_FINGERPRINT`).
+- `lab_pc/src/labpc/inputs.py`: preparation step "inputs" -> `workspace/inputs/pairs.xlsx`,
+  `draft.csv`, `INPUTS.json`; points the research modules at them.
+- `lab_pc/config/prior_exposure.yaml`: the 485 videos earlier experiments used (never in test).
+- `lab_pc/tests/test_inputs.py`: tests for the above (incl. the real FinalSheet2 and a fresh split).
+- `lab_pc/junk_lab_pc/`: files no program needs (Keggel 400, `UBUNTU_GUIDE.md`,
+  `LAB_PC_EXECUTION_GUIDE.md`, `KAGGLE_400_REFERENCE.md`, lab_pc `CLAUDE.md` and `agent/`, the November
+  paired workbook, draft split, review sample and `research_reference/`); git-ignored; to be deleted
+  before handing lab_pc on. Entries below that name these files are historical.
+- `lab_pc/data/metadata/` now holds only `FinalSheet2.xlsx` + README. Main guide:
+  `lab_pc/docs/MANUAL_SETUP_GUIDE.md` (Appendix A one-command route, E browser check, F checklist).
+- `agent_docs/lab_pc_build_history/agent_notes_2026-12-16/`: the last lab_pc AI notes.
+
 ## 2026-12-15 (later) - one-command run
 
 - `lab_pc/run_all.sh` (the owner's one command) and `lab_pc/src/labpc/pipeline.py` (video search,
@@ -29,7 +58,17 @@
   `lab_pc/src/bdsl/models/text2gloss.py` (Model A) and `gloss2motion.py` (Model B).
 - App: `lab_pc/src/labpc/server.py` and `lab_pc/web/`. Tests: `lab_pc/tests/`.
 - `lab_pc/src/bdsl` is a copy of the research code; differences in `lab_pc/docs/CHANGES_FROM_MAIN.md`.
-- `lab_pc/COPY_CHECK.sha256`: file list for checking the USB copy; regenerate it after any change.
+- `lab_pc/COPY_CHECK.sha256`: file list for checking the USB copy; regenerate it after any change
+  (it excludes the optional `lab_pc/Keggel 400/` reference folder).
+- 2026-12-16: `lab_pc/docs/MANUAL_SETUP_GUIDE.md` (the owner's step-by-step manual, G29),
+  `lab_pc/docs/OFFICIAL_RESULTS_AND_FINAL_TEST.md` (G27), `lab_pc/docs/KAGGLE_400_REFERENCE.md`,
+  `lab_pc/data/metadata/README.md`, `lab_pc/data/raw_videos/README.md` (the video place, G28);
+  `lab_pc/export_results.sh` + `lab_pc/src/labpc/export.py` (results and evidence export);
+  `lab_pc/src/labpc/results.py` (the app's Study results, `/api/results`);
+  `lab_pc/src/labpc/final_ledger.py` (home-folder record of the one final test);
+  `lab_pc/tests/test_results_export.py`.
+- `lab_pc/Keggel 400/`: the kaggle400 run 1 notebooks and part of its outputs (reference only,
+  git-ignored in `lab_pc/.gitignore`; no program reads it).
 - Notes: `lab_pc/agent/` (phase tracker `LAB_PC_EXECUTION.md`). Data, models and outputs inside
   `lab_pc/` are ignored by `lab_pc/.gitignore`.
 

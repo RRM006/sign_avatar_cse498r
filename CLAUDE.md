@@ -6,6 +6,16 @@
 ## Active owner instructions - 2026-11-28 (ADR-0032 to ADR-0047)
 
 These instructions supersede conflicting older policy text below and historical handoffs.
+- Latest 2026-12-17 (ADR-0054, ADR-0055): the Lab PC folder is now `bdsl_avatar_lab/` (was
+  `lab_pc/`; Lab PC path `~/bdsl_avatar_lab`). It starts from the raw videos and FinalSheet2.xlsx
+  ONLY (`Names` = the real meaning) and makes the Model A input sentences, a fresh split and the
+  features itself. Never ship derived data files in it again. `kaggle400_run1_reference/` (old Kaggle
+  run, kept) and `old_unused_files/` (safe to delete) are git-ignored; Lab PC AI notes live in
+  agent_docs/lab_pc_build_history.
+- 2026-12-16 (ADR-0053): the Lab PC (`lab_pc/`) is the official platform for training,
+  evaluation, the ONE final test and results; never run a Kaggle full-study final test. Videos go
+  into `lab_pc/data/raw_videos`; owner guide `lab_pc/docs/MANUAL_SETUP_GUIDE.md`. Read
+  `agent_docs/current_task.md` first. Nothing has run on the Lab PC yet.
 - Latest 2026-11-29 Kaggle source_snapshot.zip transport error: original local package hashes PASS.
   Exact-byte code supplement + ten wrappers at versions/full_v1/notebooks_transport_recovery ready;
   14 local tests PASS. Keep immutable data/package; user attaches original feature data plus private

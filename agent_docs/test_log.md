@@ -1,5 +1,97 @@
 # test_log.md — What Was Tested + Results
 
+## 2026-12-17 (later) - Renamed Lab PC folder `bdsl_avatar_lab` (Windows desktop, CPU only)
+
+- Audit (read-only script): no Python module of the package is unused; no broken file reference in
+  the guides (the few unmatched paths are test inputs, optional files or a main-project comment);
+  every file of the old junk folder has an identical copy in agent_docs/lab_pc_build_history,
+  work/paired_dataset or versions/full_v1, or (the two old guides) an older version in Git `2e22965`.
+- After the moves and renames: `pytest` in `bdsl_avatar_lab` **168 passed, 0 failed** (31.9 s);
+  `python -m labpc check --quick`: Settings, MediaPipe, Raw dataset folder (5010 of 5010), Dataset
+  spreadsheet, Model A input sentences (3378 -> 3378, as tested), Avatar all PASS (Overall WARN only for
+  Windows/no CUDA). Old names left only where intended. `COPY_CHECK.sha256`: 117 files, COPY OK.
+- After shortening `docs/` (12 -> 5 files) and moving the developer records to `src/bdsl/`: pytest
+  **168 passed** (30.6 s); `COPY_CHECK.sha256` 112 files, COPY OK; no workspace or cache folder left
+  in the package. Web files checked for Windows-only parts: none (Bangla fonts start with Noto Sans
+  Bengali / Lohit Bengali; libraries from jsDelivr or `web/vendor`).
+- README commands in Git Bash (GNU bash + coreutils; WSL is not installed here) on a fresh copy of the
+  112 listed files: step 1 `COPY OK`; step 2 chmod exit 0; `bash -n` OK for all 15 scripts; steps 4,
+  5, 6, 8, 9, 10, 11, 13 without setup each exit 1 with "bdsl_avatar_lab/.venv is missing. Run
+  ./setup.sh first."; `bash run_all.sh --status` -> "Nothing has been set up yet"; one appended byte
+  -> `README.md: FAILED`. NOT run: `setup.sh` and anything after it on real Ubuntu. Then pytest 168
+  passed; COPY_CHECK 112 files, COPY OK.
+
+## 2026-12-17 - Lab PC inputs from raw videos + FinalSheet2 only (Windows desktop, CPU only)
+
+VERIFIED here = ran on the Windows build PC (`D:/sign_avatar_cse498r/.venv`, Python 3.12.13, torch
+2.14.1+cpu, mediapipe 0.10.35) and the result was seen. Nothing ran on Ubuntu or a GPU.
+
+- Sentence generator port (`lab_pc/src/labpc/sentences.py`) against the November 2026 output
+  (`work/paired_dataset/FinalSheet2_paired.csv`), per meaning before the new uniqueness step:
+  3,378 meanings, 0 different sentences, 0 different types, 0 different final marks. After the
+  uniqueness step: 3,378 different sentences; 37 meanings keep their own words; 33 near-duplicate
+  groups; 348 hand-written fixes used; 67 meanings flagged for a video check; rows 1,541 expanded /
+  3,469 same_as_gloss; fingerprint `a36a390fcc5d2de31523f42903b27f5351024b3297196ecf964bfdfd7284e970`.
+- Exposure list: kaggle400 subset 400 + pilot50 50 + public sample 50 = 485 different videos; all
+  flagged in the November draft (798 rows after grouping).
+- Real dataset, scratch workspace, no MediaPipe (inputs -> pairs -> manifest -> split): 5,010 videos
+  hashed and probed in 275 s; 3,456 different recordings; 3,339 groups; split train 3,940 / val 612 /
+  test 458; 0 groups across sets (video hash, meaning, input sentence, group); 798 rows in groups with
+  earlier-used videos, 0 of them in test; colour cluster 3456-3458 (+ copies 5096, 5100, 5102) all in
+  one set.
+- 40-video chain (scratch workspace, CPU): prepare --subset 40 PASS in 2.6 min (inputs step, 40/40
+  MediaPipe, 0 failed, split 32/8/0); train --quick seed 42: 4 runs completed in 5.2 min; evaluate:
+  PARTIAL report in 3.1 min; export 73 files incl. `inputs/`, `sha256sum -c` EXPORT OK; `--final`
+  refused for the subset; status OK. `labpc verify --e2e` on the subset: PASS (page, demo, Study
+  results, examples, Generate with all three families, reference + video streaming, 400 for
+  non-Bangla, 403 for other origins). Browser not re-opened (app code unchanged since 2026-12-16).
+- `lab_pc` pytest (Git Bash on PATH, `BDSL_VIDEO_DIR` = the video folder): **168 passed, 0 failed,
+  0 skipped**, twice (34.1 s, 31.8 s). New: `tests/test_inputs.py` (12 tests) and a test that nothing
+  outside `junk_lab_pc` refers to the moved files; one test about the old shipped reference split retired.
+- `COPY_CHECK.sha256` rebuilt: 117 files, junk excluded, LF; `sha256sum -c` COPY OK. Real home ledger
+  `~/.local/share/bdsl_lab_pc` absent (tests never touched it).
+
+## 2026-12-16 - Complete local workflow: video names, final-test record, results view, export (Windows desktop, CPU only)
+
+VERIFIED here = ran on the Windows build PC (`D:/sign_avatar_cse498r/.venv`, Python 3.12.13, torch
+2.14.1+cpu, mediapipe 0.10.35) and the result was seen. Nothing ran on Ubuntu or a GPU.
+
+- Inspection: `lab_pc/Keggel 400/` = kaggle400 run 1 (11 notebooks with outputs, 1,285 files, 558 MB);
+  1,266 output files byte-identical to `OUTPUT_HASHES_run1.csv` (0 differences, 1,182 listed files
+  not in the folder); `RESULTS_SUMMARY.md` identical to `versions/k400/outputs/RESULTS_SUMMARY.md`.
+- Bug found and fixed: the raw video folder holds 5,010 `.mp4` files named by Index 0-332 and
+  784-5460 (measured: 4,559 of the names `0.mp4`...`5009.mp4` exist; 451 files are `5010.mp4`...
+  `5460.mp4`). `pipeline.numbered_mp4` counted `range(5010)`, so `bash run_all.sh` step B would
+  have reported 4559 of 5010. After the fix `python -m labpc find-videos` on the real folder:
+  "5010 of 5010 dataset videos found"; `check --quick` rows "Raw dataset folder ... 5010 of 5010"
+  PASS and "Dataset spreadsheets ... owner-confirmed versions (SHA-256 checked)" PASS.
+- Measured: video folder 71,206,505,652 bytes (66.3 GiB); all names lower-case `.mp4`; shipped
+  `FinalSheet2.xlsx` SHA-256 `15348b36...` = the original and the copy in the video folder.
+- `lab_pc` pytest (Git Bash on PATH, `BDSL_VIDEO_DIR` = the Windows video folder): **156 passed,
+  0 skipped**, 27.5 s (baseline before the changes: 142 passed). New tests: real video names from
+  the shipped manifest, incomplete copy stops with the missing names, dataset/spreadsheet checks,
+  the home-folder final-test record (refuses a second attempt, never overwrites), study results
+  (test hidden until COMPLETE), figure routes (incl. `+` names and traversal attempts), export with
+  checksums, status lines, new launcher and guides present.
+- Engineering chain on a 40-video subset (scratch workspace, scratch final-test record): prepare
+  PASS 1.6 min (MediaPipe 40/40, 0 failed, 4 processes); `train --quick --allow-cpu --seeds 42`:
+  4 runs completed in 4.3 min (Progressive 4.1 min); `evaluate`: PARTIAL validation report (4 of 12
+  runs) in 3.3 min; `export`: 70 files, 89.4 MiB, `sha256sum -c` EXPORT OK; `evaluate --final`:
+  refused ("An engineering subset workspace never uses the test set"); `status`: new lines shown.
+  ENGINEERING SUBSET, never results.
+- Browser (in-app pane, app on port 8771 with the subset models, stopped afterwards): found and
+  fixed a second bug (learning-curve figure names contain `+0000`; the route returned 404); after
+  the fix all 13 figures 200; Study results: status chips, Validation tab (motion table with
+  intervals, Model A table, figures), Final test tab ("has not been run" message), training table
+  (4 of 12 completed); Generate on the example sentence: three Model output panels (Test model),
+  Reference panel, Details, Progressive 60-second-limit notice (expected for 3-epoch models).
+- No test wrote the real home-folder record (`~/.local/share/bdsl_lab_pc` absent). Cache folders from
+  the runs removed; `lab_pc/COPY_CHECK.sha256` regenerated: 139 files listed, Git Bash
+  `sha256sum --quiet -c` COPY OK; 140 files, 25 folders, 39.7 MB without `Keggel 400`
+  (1,425 files, 571.7 MB with it).
+- NOT TESTED: anything on Ubuntu or a GPU; setup on the Lab PC; full preparation, training,
+  validation, freeze and final test.
+
 ## 2026-12-15 (later) - One-command run and UI redesign (Windows desktop, CPU only)
 
 - `lab_pc` pytest: **142 passed**, 0 skipped, 29.2 s. New `tests/test_run_all.py` (8): worker count,

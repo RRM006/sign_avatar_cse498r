@@ -1,5 +1,25 @@
 # milestone_log.md — Big-Picture Status Board
 
+## 2026-12-17 - Lab PC needs only the raw videos and FinalSheet2 (ADR-0054, ADR-0055)
+
+Owner decisions: FinalSheet2 `Names` is the real meaning of each video; the Lab PC makes the Model A
+input sentences, a fresh train / validation / test split and the features itself. On the real data
+here: 3,378 different input sentences (rules identical to November), a leak-free split (3,940 / 612
+/ 458) with no earlier-used video in the test set; 168 tests, a 40-video chain and the app
+end-to-end check pass (CPU). ADR-0055: the folder is now `bdsl_avatar_lab/` (Lab PC path
+`~/bdsl_avatar_lab`), with `kaggle400_run1_reference/` kept and `old_unused_files/` set aside; `docs/`
+is 5 short guides and the README gives every command in order; the README commands were checked in
+a Linux-style shell. Still nothing on the Lab PC.
+
+## 2026-12-16 - Complete local Lab PC workflow delivered; Lab PC is the official platform (ADR-0053)
+
+Owner decisions: the Lab PC does the official training, evaluation, the one final test and the
+results (G27); the videos go into `lab_pc/data/raw_videos` (G28); the manual guide is saved (G29).
+`lab_pc` gained a fixed video-name check (Index 0-332/784-5460), a spreadsheet hash check, a second
+final-test record, a Study results view in the app, a results export and
+`docs/MANUAL_SETUP_GUIDE.md`. 156 tests and a 40-video chain pass here (CPU). Still nothing on the
+Lab PC: no Ubuntu, GPU, full-dataset, training, evaluation or final-test result yet.
+
 ## 2026-12-15 (later) - One-command Lab PC run delivered; still not run there
 
 `lab_pc/run_all.sh` runs setup, checks, preparation, training on both GPUs and the validation report

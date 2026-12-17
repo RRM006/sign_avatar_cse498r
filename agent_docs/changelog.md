@@ -1,5 +1,87 @@
 # changelog.md — Session-by-Session History
 
+## Session 51 close - 2026-12-17 - Lab PC folder `bdsl_avatar_lab`: raw videos + FinalSheet2 only
+- Did: Made the Lab PC start from the raw videos and FinalSheet2 only (sentence generator, "inputs"
+  step, fresh split with the earlier-experiment exclusion, new checks); renamed `lab_pc/` to
+  `bdsl_avatar_lab/`, `Keggel 400` to `kaggle400_run1_reference/` and the junk folder to
+  `old_unused_files/`; cut `docs/` to 5 guides; wrote a short README with the copy commands; checked
+  the README commands in a Linux-style shell. Details in the two Session 51 entries below.
+- Decided: ADR-0054 and ADR-0055 (owner). No change to the models, settings, MediaPipe settings or
+  the test-once protocol.
+- Broke / problem: none open. Fixed on the way: an early misreading of "Bangla meaning" (corrected by
+  asking) and a test workspace left inside the package (removed).
+- Deferred: everything on the Lab PC (setup, GPU, full preparation, training, evaluation, final
+  test); G30 (keep or remove the earlier-experiment test exclusion) unanswered; commit/push (owner:
+  "Not now"); deleting `old_unused_files/` (owner: keep for now).
+- Next: owner copies `bdsl_avatar_lab` and the 5,010 videos to the Lab PC and follows its README.
+
+## Session 51 (later) - 2026-12-17 - Folder names, Kaggle 400 kept, short README
+- Did: Double-checked the package (no unused Python module, no broken file reference in the guides;
+  every junk item has a copy elsewhere). On the owner's answers: moved `Keggel 400` out of the junk
+  folder as `kaggle400_run1_reference/` (its note became its README); renamed `junk_lab_pc/` to
+  `old_unused_files/` (kept, nothing deleted); renamed `lab_pc/` to `bdsl_avatar_lab/` and updated 140
+  text places (not `config/lab_pc.yaml`, the `labpc` package or the `bdsl_lab_pc` record folder);
+  replaced `README.md` with a short start page; added a rename tip for an older Lab PC copy.
+  168 tests pass in the renamed folder; `check --quick` rows PASS; `COPY_CHECK.sha256` rebuilt (117).
+- Decided: ADR-0055 (owner).
+- Broke / problem: a `check --quick` run made a `workspace/` folder with one report inside the
+  package; removed (it was this session's test output).
+- Next: owner copies `bdsl_avatar_lab` and the videos; Lab PC path `~/bdsl_avatar_lab`.
+- Later the same session (owner request "remove what not need, make it short"): kept `tests/` (used by
+  `./verify.sh` and `bash run_all.sh` step C); `docs/` reduced from 12 to 5 files: new short
+  `APP_GUIDE.md` (the app on Ubuntu) and `HOW_IT_WORKS.md` (one page incl. limitations), settings
+  table as Appendix G of the manual; the long docs moved to `old_unused_files/docs/`;
+  `CHANGES_FROM_MAIN.md` and `COPIED_FROM_MAIN.json` moved to `src/bdsl/` (tests updated). Explained
+  `assets/` (MediaPipe model, CC0 avatar) and that the web app has no Windows-only parts. 168 tests
+  pass; `COPY_CHECK.sha256` rebuilt (112 files), COPY OK.
+- Then (owner: "is command work for linux"): no WSL on this PC, so the README commands were run in
+  Git Bash on a fresh test copy: COPY OK, chmod OK, all 15 scripts parse, every launcher stops with
+  the ".venv is missing. Run ./setup.sh first." guard before setup, `run_all.sh --status` answers, a
+  damaged file is caught. README now starts with "where to type" and gives the copy commands; the
+  manual's update box warns that an update also replaces `config/lab_pc.yaml`.
+
+## Session 51 - 2026-12-17 - Lab PC starts from raw videos + FinalSheet2 only; junk folder
+- Did: Answered owner questions (no commit yet; why scripts instead of notebooks; nothing trained or
+  prepared for the Lab PC here except a 40-video test; why `data/metadata` and `data/research_reference`
+  existed). Then, after two question rounds, changed lab_pc so that the Lab PC needs only the raw
+  videos and FinalSheet2.xlsx: new `src/labpc/sentences.py` (the November rules ported to Python:
+  reproduces all 3,378 November sentences exactly; plus one different sentence per different meaning
+  and near-duplicate links) with `sentence_rewrites.json`; new `src/labpc/inputs.py` (first
+  preparation step "inputs", writes `inputs/` in the workspace); `config/prior_exposure.yaml` (485
+  earlier-used videos never in test); split made on the Lab PC (`split_policy: recompute`); engineering
+  subset chosen without reference files; checks for FinalSheet2 and for the sentence fingerprint;
+  export includes `inputs/`. Moved to `lab_pc/junk_lab_pc/` (owner's choice, nothing deleted): `Keggel 400`,
+  `KAGGLE_400_REFERENCE.md`, `UBUNTU_GUIDE.md`, `LAB_PC_EXECUTION_GUIDE.md`, lab_pc `CLAUDE.md` and
+  `agent/`, the November paired workbook, draft split, review sample and research reference. Their
+  unique guide content moved into `MANUAL_SETUP_GUIDE.md` (Appendices E, F) and `TROUBLESHOOTING.md`.
+  Copied the lab_pc AI notes to `agent_docs/lab_pc_build_history/agent_notes_2026-12-16/`. Rebuilt
+  `lab_pc/COPY_CHECK.sha256` (117 files, junk excluded).
+- Decided: ADR-0054 (owner): FinalSheet2 `Names` is the real meaning; dataset = raw videos +
+  FinalSheet2; all preprocessing on the Lab PC; generated input sentences need not follow November;
+  fresh split; junk folder. Kept by default and explained: the earlier-experiment test exclusion.
+- Broke / problem: none. A misread first: the owner's "for each video each Bangla meaning will be
+  provide" meant FinalSheet2 already gives the meaning, not new human writing; corrected by asking.
+- Deferred: everything on the Lab PC. Nothing committed (owner said "Not now" to the earlier commit question).
+- Next: owner copies the new `lab_pc` (without `junk_lab_pc` if desired) and the videos, then follows
+  `docs/MANUAL_SETUP_GUIDE.md`.
+
+## Session 50 - 2026-12-16 - Complete local Lab PC workflow; G27-G29 answered
+- Did: Inspected `lab_pc/Keggel 400/` (kaggle400 run 1; byte-identical to its hash list) and the
+  whole `lab_pc` package against the owner's requirements. Fixed a first-run bug (video names are
+  the Index numbers 0-332 and 784-5460, not 0-5009). Added: spreadsheet SHA-256 check; a second
+  final-test record in the home folder; the app's Study results section (`/api/results`, figures);
+  `./export_results.sh`; `docs/MANUAL_SETUP_GUIDE.md` (17 steps), `docs/OFFICIAL_RESULTS_AND_FINAL_TEST.md`,
+  `docs/KAGGLE_400_REFERENCE.md`, data-folder READMEs; updated guides and agent notes. Regenerated
+  `lab_pc/COPY_CHECK.sha256`.
+- Decided: ADR-0053 (owner): Lab PC = official platform for training, evaluation, the one final test
+  and results (protocol unchanged); videos into `lab_pc/data/raw_videos`; manual guide saved.
+  Agent choices LPD-17 to LPD-19 under ADR-0051.
+- Broke / problem: found and fixed during the browser check: learning-curve figures with `+` in the
+  name returned 404. No other failure. 156 tests pass.
+- Deferred: everything on the Lab PC (setup, GPU, full preparation, training, evaluation, final test).
+  Nothing committed.
+- Next: owner copies `lab_pc` and the videos, then follows `docs/MANUAL_SETUP_GUIDE.md` (or `bash run_all.sh`).
+
 ## Session 49 - 2026-12-15 - Lab PC package committed and pushed
 - Did: Committed 140 source, test, documentation and verification files as `2e229659ac43eab68f5871d953cbf0f5bcb96136` and pushed to `origin/main`; verified the remote ref matches local HEAD. Credential-pattern and staged whitespace checks passed.
 - Decided: Per owner choice, `lab_pc/COPY_CHECK.sha256` stays local because it lists names and hashes of Git-ignored metadata and model assets. Those local-only assets remain uncommitted.

@@ -1,8 +1,68 @@
 # current_task.md — What We Are Doing RIGHT NOW
 
-## Authoritative session close - 2026-12-15 - Lab PC one-command package ready
+## Authoritative handoff - 2026-12-17 - Lab PC folder `bdsl_avatar_lab`: raw videos + FinalSheet2 only (ADR-0054, ADR-0055)
 
 **Read this block first.** All blocks below are historical (kept unchanged on the owner's 2026-11-11 request).
+Older blocks call the folder `lab_pc`; since ADR-0055 it is `bdsl_avatar_lab/` (Lab PC path `~/bdsl_avatar_lab`).
+
+| Item | State |
+|---|---|
+| Owner decisions | ADR-0054: FinalSheet2 `Names` = the real meaning; dataset = raw videos + FinalSheet2 only; the Lab PC makes the Model A input sentences, a fresh split and the features. ADR-0055: folder names, Kaggle 400 kept as `kaggle400_run1_reference/`, old files kept in `old_unused_files/` for now, short README. ADR-0053 still holds (Lab PC = official platform; test once) |
+| `bdsl_avatar_lab/` | 113 files, 29.5 MB without the two archive folders: `kaggle400_run1_reference/` (1,286 files, 532 MB, optional reference) and `old_unused_files/` (old notes, long docs, November data; safe to delete); both git-ignored. `docs/` = 5 guides (MANUAL_SETUP_GUIDE, TROUBLESHOOTING, APP_GUIDE, HOW_IT_WORKS, OFFICIAL_RESULTS_AND_FINAL_TEST); developer records `src/bdsl/CHANGES_FROM_MAIN.md` + `COPIED_FROM_MAIN.json`. `COPY_CHECK.sha256`: 112 files, COPY OK here. Uncommitted (Git sees the old `lab_pc/` files as deleted) |
+| New | `src/labpc/sentences.py` + `sentence_rewrites.json`, `src/labpc/inputs.py` (preparation step "inputs"), `config/prior_exposure.yaml` (485 videos never in test), `split_policy: recompute`, checks "Dataset spreadsheet" and "Model A input sentences", guides updated (Appendices E, F) |
+| Verified | Windows desktop, CPU only: 168 tests; real data: 3,378 different sentences (port exact vs November), split 3,940 / 612 / 458 with 0 leaks and 0 earlier-used videos in test; 40-video chain; app e2e check. **Nothing ran on the Lab PC yet** |
+| Records | Lab PC AI notes now only in `agent_docs/lab_pc_build_history/agent_notes_2026-12-16/` |
+| Checked last | README commands in Git Bash on a fresh copy (COPY OK, all 15 scripts parse, every launcher stops with the `.venv` message before setup). No WSL here, so `setup.sh` and later steps are untested on Ubuntu |
+| Open | G30: keep or remove the rule that the 485 earlier-used videos never go into the test set (unanswered; kept). G31: commit/push (owner: "Not now"). `old_unused_files/` kept until the owner deletes it |
+
+### The single next step
+
+Owner: copy `D:\sign_avatar_cse498r\bdsl_avatar_lab` (deleting `old_unused_files/` first is fine;
+`kaggle400_run1_reference/` is optional) and the 5,010 `.mp4` files of
+`dataset/initial_dataset/SIGN_LANGUAGE_DATA` to a USB drive of at least 128 GB. At the Lab PC follow
+`~/bdsl_avatar_lab/README.md`: copy commands, `COPY OK`, `bash setup.sh`, `./verify.sh`, the 40-video
+test, then the full run.
+
+### AI, next session
+
+Read this block, then `bdsl_avatar_lab/README.md`. The Lab PC must stay "raw videos + FinalSheet2
+in, everything else made there": never ship derived data files in the folder again, and keep
+`docs/` at its 5 guides. Any edit in `bdsl_avatar_lab/`: run its tests (Git Bash on PATH,
+`BDSL_VIDEO_DIR` = the video folder), rebuild `COPY_CHECK.sha256` (both archive folders excluded),
+tell the owner to copy again in place. If the sentence rules change, update
+`sentences.EXPECTED_FINGERPRINT` and its test. If the owner reports a Lab PC problem in words, fix it
+here so it checks itself. Ask G30 again only if the owner raises it. Freeze and final test only on
+the owner's decision. Commit/push only when the owner asks.
+
+## Historical session close - 2026-12-16 - Complete local Lab PC workflow ready (ADR-0053)
+
+All blocks below are historical (kept unchanged on the owner's 2026-11-11 request).
+
+| Item | State |
+|---|---|
+| Owner decisions | ADR-0053: Lab PC = official platform for training, evaluation, the one final test and results (G27; protocol unchanged; Kaggle full-study path paused, never runs a final test); videos into `lab_pc/data/raw_videos` (G28); manual guide saved (G29) |
+| `lab_pc/` | 140 files, 25 folders, 39.7 MB (+ the optional `Keggel 400/` reference, 1,285 files, 558 MB); `COPY_CHECK.sha256` regenerated (139 listed, COPY OK here). Uncommitted changes since `2e22965` |
+| New | video names from the spreadsheets (bug fix), spreadsheet SHA-256 check, home-folder final-test record, app Study results, `./export_results.sh`, `docs/MANUAL_SETUP_GUIDE.md`, `docs/OFFICIAL_RESULTS_AND_FINAL_TEST.md`, `docs/KAGGLE_400_REFERENCE.md` |
+| Verified | Windows desktop, CPU only: 156 tests; real 5,010-video folder "5010 of 5010"; 40-video chain incl. export; app in the browser. **Nothing ran on the Lab PC yet** |
+| Paused | Kaggle repair/V2 (NOT_RUN). Final test never used |
+
+### The single next step
+
+Owner: copy the whole `lab_pc` folder and the 5,010 `.mp4` files of `SIGN_LANGUAGE_DATA` to a USB
+drive (at least 128 GB). At the Lab PC follow `lab_pc/docs/MANUAL_SETUP_GUIDE.md` from step 2:
+`~/lab_pc`, `COPY OK`, videos into `~/lab_pc/data/raw_videos` (5010), `bash setup.sh`, GPU check,
+40-video smoke test, then the full run (manual steps or `bash run_all.sh`).
+
+### AI, next session
+
+Do not ask the owner for Lab PC output. If the owner reports a problem in words, fix it inside
+lab_pc so it checks itself, regenerate `COPY_CHECK.sha256`, and tell the owner to copy again (in
+place: `cp -r .../lab_pc/. ~/lab_pc/`, so videos and workspace stay). Freeze and final test only on
+the owner's explicit decision. Commit/push only when the owner asks (`Keggel 400/` is git-ignored).
+
+## Historical session close - 2026-12-15 - Lab PC one-command package ready
+
+All blocks below are historical (kept unchanged on the owner's 2026-11-11 request).
 
 | Item | State |
 |---|---|
